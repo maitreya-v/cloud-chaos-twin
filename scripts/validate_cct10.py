@@ -106,11 +106,15 @@ def main():
                    help="Reserve fresh test IDs only; use a separately completed validation run without reclassifying it")
     p.add_argument("--prior-validation", type=Path,
                    help="Passed validation run from an earlier restored attempt, retained as validation in the new split")
+    p.add_argument("--test-count", type=int, choices=(1,2), default=2,
+                   help="Number of fresh test IDs in a test-only retry (default: 2)")
     a=p.parse_args()
     if a.test_only and (not a.near_limit or not a.reuse_healthy or not a.prior_validation):
         raise ValueError("Test-only retry requires --near-limit, --reuse-healthy and --prior-validation")
     if a.prior_validation and not a.test_only:
         raise ValueError("--prior-validation requires --test-only")
+    if not a.test_only and a.test_count != 2:
+        raise ValueError("--test-count=1 requires --test-only")
     a.after_pair=a.after_pair.resolve()
     paired=load(a.after_pair/"receipt.json")
     if not paired["passed"] or paired["restoration_errors"]:raise ValueError("Paired measurement has not passed/restored")
@@ -121,6 +125,7 @@ def main():
           "test":[f"cct-probe-cct10-test-{a.campaign}-01",f"cct-probe-cct10-test-{a.campaign}-02"]}
     prior=None
     if a.test_only:
+        plan['test']=plan['test'][:a.test_count]
         a.prior_validation=a.prior_validation.resolve()
         prior=load(a.prior_validation/'receipt.json')
         prior_campaign=load(a.prior_validation.parent.parent/'receipt.json')

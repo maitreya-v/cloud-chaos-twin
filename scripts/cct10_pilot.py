@@ -60,11 +60,24 @@ def save(path, value):
 
 
 def kube(args, obj=None):
-    result = subprocess.run(KUBE + args, input=json.dumps(obj) if obj is not None else None,
-                            capture_output=True, text=True, timeout=8)
-    if result.returncode:
-        raise RuntimeError(result.stderr.strip() or "Kubernetes request failed")
-    return result.stdout
+    read_only = 'get' in args[:3] and obj is None
+    for attempt in range(2 if read_only else 1):
+        try:
+            result = subprocess.run(KUBE + args, input=json.dumps(obj) if obj is not None else None,
+                                    capture_output=True, text=True, timeout=8)
+        except subprocess.TimeoutExpired:
+            if not read_only or attempt:
+                raise
+            print('Retrying read-only Kubernetes GET after transport timeout', flush=True)
+            continue
+        if result.returncode:
+            message = result.stderr.strip() or "Kubernetes request failed"
+            transient = 'context deadline exceeded' in message or 'Client.Timeout exceeded' in message
+            if read_only and not attempt and transient:
+                print('Retrying read-only Kubernetes GET after transport timeout', flush=True)
+                continue
+            raise RuntimeError(message)
+        return result.stdout
 
 
 def kjson(args, obj=None):

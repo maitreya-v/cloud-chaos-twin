@@ -147,3 +147,23 @@ change, fixed before the new test IDs; healthy calibration still comes from the
 original 12-worker capture. It may change resource contention, so the new test
 results should be interpreted with that limitation. The forecast rule, five
 baselines, labels and outcome policy are not tuned on the failed test.
+
+`near07` produced one valid fresh test, `cct-probe-cct10-test-20261128j-01`:
+50 timely decisions, full independent capture coverage, and a measured catalog
+latency change of 0.274 → 105.2155 → 0.283 ms. Under the frozen 30-second
+observed-pending-v2 outcome policy, three cutoffs contained scorable new impacts
+(nine service-onset instances). The near-limit candidate had 0 true positives,
+3 false positives and 9 false negatives; each of the five baselines had 0 true
+positives, 0 false positives and 9 false negatives. All six scored F1 0.0.
+The second `near07` test failed during warm-up on a Kubernetes transport
+timeout, before fault injection. The [partial receipt](evidence/CCT-10-near07-partial-20261128.json)
+separates the valid result from that failure and confirms clean restoration.
+
+`near08` reserved one replacement test with the same forecast, health, scoring,
+reference-coverage and workload source hashes, plus a single retry for read-only
+Kubernetes GETs. The fault and automatic recovery occurred, but 24 of 5,454
+workload traces were absent from the saved trace archive. Independent coverage
+therefore failed. Its [receipt](evidence/CCT-10-near08-failed-20261128.json)
+excludes that test from all forecast scores and confirms clean restoration.
+The separately retained `near03` validation, valid `near07` test and failed
+`near08` replacement must not be pooled into one passed campaign.

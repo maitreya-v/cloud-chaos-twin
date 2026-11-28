@@ -1,0 +1,22 @@
+{
+  "artifact_sha256": {
+    "near-limit-plan.json": "d9f3806265a250511e06f3379719939b048897cf385fd8afed17f509ce795bfc",
+    "receipt.json": "a8c676099852097ab981a692868c8e3127221afae706c76afc0f28383ec91f81",
+    "runs/cct-probe-cct10-test-20261128k-01/coverage-review.json": "746f83f54e13cf84d61dd65edc369d57e1c44280e437a928d00135731a6a742c",
+    "runs/cct-probe-cct10-test-20261128k-01/receipt.json": "02f5afd6acc02f8f072f9be15de74ae7550359bafce800e06072c87f4a1a1f10"
+  },
+  "automatic_recovery_observed": true,
+  "campaign": "cct-validation-20261128-near08",
+  "capture_passed": true,
+  "cleanup_errors": [],
+  "coverage_failure_reason": "workload traces were not fully archived",
+  "coverage_verified": false,
+  "fault_injected": true,
+  "passed": false,
+  "reason": "Capture or independent coverage failed: cct-probe-cct10-test-20261128k-01; see its retained receipt",
+  "restoration_errors": [],
+  "run_id": "cct-probe-cct10-test-20261128k-01",
+  "saved_traces": 5430,
+  "used_for_forecast_scores": false,
+  "workload_traces": 5454
+}

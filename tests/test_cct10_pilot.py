@@ -6,6 +6,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+import subprocess
 from unittest.mock import patch
 
 
@@ -76,6 +77,17 @@ class PilotSafetyTests(unittest.TestCase):
             with self.assertRaises(TimeoutError):
                 pilot.http('http://localhost', '/api')
             self.assertEqual(read.call_count, 2)
+
+    def test_kubernetes_read_retries_one_timeout_but_mutation_does_not(self):
+        failed = subprocess.CompletedProcess([], 1, '', 'Unable to connect: context deadline exceeded')
+        passed = subprocess.CompletedProcess([], 0, '{"items": []}', '')
+        with patch.object(pilot.subprocess, 'run', side_effect=[failed, passed]) as call:
+            self.assertEqual(pilot.kjson(['get', 'pods', '-o', 'json']), {'items': []})
+            self.assertEqual(call.call_count, 2)
+        with patch.object(pilot.subprocess, 'run', side_effect=[failed, passed]) as call:
+            with self.assertRaisesRegex(RuntimeError, 'context deadline exceeded'):
+                pilot.kube(['patch', 'deployment', 'frontend'])
+            self.assertEqual(call.call_count, 1)
 
     def test_repeated_poll_is_not_a_second_failed_scrape(self):
         previous = {}

@@ -6,6 +6,14 @@ replay now pass their technical checks. Teammate personal acceptance has not
 been recorded. The current forecasting baselines did not demonstrate successful
 advance warning in the separately scored final trial.
 
+A later [fresh held-out test](CCT-10_VALIDATION.md#remote-collector-retry-november-28)
+compared the frozen near-limit candidate with all five baselines on 50 timely
+cutoffs. All scored 30-second F1 0.0; the candidate added three false positives.
+A second attempt and its replacement failed separate capture gates and are
+excluded. A [shipping-service fault trial](evidence/CCT-07-shipping-trial-20261128.json)
+passed effect, recovery and policy-restoration checks, extending the tested
+fault target without establishing better forecasting accuracy.
+
 ## Independent healthy capture and frozen thresholds
 
 Campaign `cct-validation-20261128-03` completed healthy training run

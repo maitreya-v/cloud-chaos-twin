@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -35,6 +36,16 @@ def expanded_policy(current):
 
 def admission_checks(run):
     good = pilot.fault_manifest(run, 'shippingservice')
+    # Admission policy updates are observed asynchronously by the API server.
+    # Require the new allowance to become effective before checking variants.
+    for attempt in range(10):
+        try:
+            pilot.kube(['create', '--dry-run=server', '-f', '-'], good)
+            break
+        except RuntimeError as exc:
+            if POLICY not in str(exc) or 'denied' not in str(exc).lower() or attempt == 9:
+                raise
+            time.sleep(1)
     checks = [('shipping allowed', good, True), ('catalog allowed', pilot.fault_manifest(run), True)]
     variants = [
         ('other target', ('selector', 'labelSelectors', 'app'), 'paymentservice'),

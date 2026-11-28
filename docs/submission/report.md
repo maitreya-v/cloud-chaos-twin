@@ -107,9 +107,13 @@ The saved-run command rebuilds the final trial shown on the next page. The fixtu
 
 Table 1. Median caller RPC latency in milliseconds. Only calls wholly within each phase contribute. The final test includes 5,415, 1,350 and 5,400 calls in the three phases. Across healthy training and all three trials, the independent ledger reconciled 265,212 SERVER calls including warm-up. All 2,190 measured service-windows passed coverage checks [10].
 
+A separate shipping-service trial passed its fault/recovery gate: median caller RPC latency 0.2115 → 108.8 → 0.217 ms; all 15 admission checks passed and the temporary policy was restored [14].
+
 ## Health labels and warnings
 
 Across the three reserved trials, native and independent rules agreed on 46 affected and 1,502 healthy service-windows. An additional 52 were unknown or censored. In the final supplementary test, each of five forecasting methods scored 0.0 mean F1 at 30 seconds with 86.7% mean scorable coverage. Of 53 decisions, 42 had empty predictions and outcomes under the no-additional baseline. The other 11 had a scorable new impact. The original conservative scoring policy censored pending first breaches and gave undefined F1 for this baseline [10].
+
+One fresh held-out test compared a frozen near-limit candidate with all five baselines on 50 timely cutoffs. Mean scorable coverage was 65%; nine service-onset instances occurred across three cutoffs. All six scored 30-second F1 0.0: the candidate added three false positives and missed all nine; each baseline missed all nine without false positives. A second attempt failed during warm-up and its replacement failed trace coverage; neither enters this score [13].
 
 ## Tracing cost and graph ablation
 
@@ -129,7 +133,7 @@ The off/on pair is sequential and has no replication. Recorded fault replay pass
 
 ## Conclusion and next test
 
-The shared testbed can show a measured fault, its verified request paths, the latency change and recovery in one saved run. The 30-second baselines missed the scorable onsets in the final test. A new prospective comparator warns when a still-healthy service reaches 80% of its latency or error limit, even if no graph neighbor is already affected. It awaits fresh runs and comparison on identical cutoffs. Proposed next tests vary the target and fault type, preserve missing evidence, and record lead time and false alarms alongside F1.
+The shared testbed can show a measured fault, its verified request paths, the latency change and recovery in one saved run. The 30-second baselines missed the scorable onsets in the original final test. A new prospective comparator warns when a still-healthy service reaches 80% of its latency or error limit, even if no graph neighbor is already affected. In one fresh verified test it did not improve F1 and introduced three false positives. Further tests should vary the target and fault type, preserve missing evidence, and record lead time and false alarms alongside F1.
 
 ---
 
@@ -158,3 +162,7 @@ The shared testbed can show a measured fault, its verified request paths, the la
 11. [Group 1. Matched tracing overhead, measured summaries and limitations](https://github.com/maitreya-v/cloud-chaos-twin/blob/6499bd8cee286c6b485418a4f8091de2919de470/docs/CCT-04_PAIRED_OVERHEAD.md).
 
 12. [Group 1. Recorded Kafka/Spark fault replay, rebuild checks and versions](https://github.com/maitreya-v/cloud-chaos-twin/blob/6499bd8cee286c6b485418a4f8091de2919de470/docs/CCT-10_PIPELINE_REPLAY.md).
+
+13. [Group 1. Fresh near-limit comparison and excluded retry receipts](../CCT-10_VALIDATION.md#remote-collector-retry-november-28).
+
+14. [Group 1. Shipping-service fault and restoration receipt](../evidence/CCT-07-shipping-trial-20261128.json).

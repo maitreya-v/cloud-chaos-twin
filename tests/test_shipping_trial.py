@@ -41,6 +41,15 @@ class ShippingTrialTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Unexpected admission result: other target'):
                 admission_checks('cct-probe-check')
 
+    def test_waits_for_policy_propagation_before_variant_checks(self):
+        denied = RuntimeError('admission webhook "cct-networkchaos-scope" denied the request')
+        with patch('scripts.shipping_trial.time.sleep') as sleep, patch(
+                'scripts.shipping_trial.pilot.kube', side_effect=[denied, ''] + [''] * 2 + [denied] * 13) as kube:
+            checks = admission_checks('cct-probe-check')
+        self.assertEqual(len(checks), 15)
+        self.assertEqual(sleep.call_count, 1)
+        self.assertEqual(kube.call_count, 17)
+
 
 if __name__ == '__main__':
     unittest.main()

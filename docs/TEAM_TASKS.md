@@ -4,7 +4,7 @@
 
 PR #18 is merged at `a49aaf5`. The saved real-run demo reproduced byte for byte
 on Mithil's PC, and the independent recorded replay audit matched all 36 SERVER
-spans, 42 metric points and 14 selected logs. All 105 tests pass, including the
+spans, 42 metric points and 14 selected logs. All 112 tests pass, including the
 live-ingestion, comparison and concurrent reference checks. These automated results do not invent individual
 teammate sign-offs.
 
@@ -16,15 +16,20 @@ trace/log streaming and feature-publication latency remain outside this scope.
 Owner-authorized experiment access and the original November 28 campaign are
 now available on this PC. All 210 retained artifact hashes match the published
 manifest. The [detailed saved demo](demo-detail/index.html) displays the exact
-53-by-10 independent health-label matrix. The fresh six-method comparison's
-first remote attempt stopped before injection and restored cleanly after
-collection missed its deadlines. Its second attempt stopped before workload:
-adservice changed outside the session and Kubernetes revoked experiment access
-during cleanup. A subsequent read-only verification confirms all original
-deployment templates and service ports restored externally, eleven healthy app
-pods, and no reference sidecars. Experiment access is still pending. See the [collector fix](CCT-10_VALIDATION.md#remote-collector-retry-november-28)
-and [access interruption](evidence/CCT-10-access-interruption-20261128.json).
-The shipping-target extension passes offline tests; its live trial is pending.
+53-by-10 independent health-label matrix. A fresh six-method comparison has
+one independently verified held-out test with 50 timely decisions. The new
+near-limit warning rule scored F1 0.0, with 0 true positives, 3 false positives
+and 9 false negatives; all five frozen baselines also scored F1 0.0, with
+0 true positives and 9 false negatives. A second test failed during warm-up;
+its replacement completed a fault/recovery cycle but failed the final trace
+coverage gate, so neither contributes forecast scores. See the
+[protocol and attempt record](CCT-10_VALIDATION.md#remote-collector-retry-november-28).
+The [shipping-target live trial](evidence/CCT-07-shipping-trial-20261128.json)
+passed: median caller RPC latency 0.2115 → 108.8 → 0.217 ms, all 15 admission
+checks behaved as expected, and the temporary policy was restored. Final
+read-only verification found eleven healthy single-container application pods,
+no active faults and a working private HTTPS endpoint. No personal teammate
+sign-off is claimed. The owner-authorized access grant remains.
 
 ## Owner-run integration update — November 28, 2026
 
