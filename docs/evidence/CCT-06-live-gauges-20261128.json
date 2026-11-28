@@ -1,0 +1,181 @@
+{
+  "runs": [
+    {
+      "acknowledged_messages": 330,
+      "api_read_ms": {
+        "max_ms": 627.999,
+        "median_ms": 290.5765,
+        "min_ms": 222.636,
+        "n": 30,
+        "p95_ms": 569.854
+      },
+      "artifact_sha256": {
+        "acknowledgements.json": "3e7cb40245cf6aa539175c37344cdc9220a785f6ebb42511f82501efabc40c6e",
+        "polls.json": "b2d937006bb9af0f02ff94c8dad8fce618ea31a4e46e6cbd008d9678dca39bb7",
+        "receipt.json": "a91a7779b27619e20626ee7befbede01d9195d69ac008c74326d7c3e3b750459"
+      },
+      "batches": 28,
+      "broker_to_parquet_ms": {
+        "max_ms": 5753.56591796875,
+        "median_ms": 1979.5980224609375,
+        "min_ms": 1433.103759765625,
+        "n": 660,
+        "p95_ms": 5410.103759765625
+      },
+      "checkpoint_restart_no_duplicates": true,
+      "collection_span_seconds": 57.93535,
+      "content_sha256": "c4e98fdd0a5e0e9bd207445914438be1aaf5925b972acfd2d51fa9c820d8e864",
+      "exact_content_reconciliation": true,
+      "exact_offset_reconciliation": true,
+      "finished_ns": 1795897119472728000,
+      "historical_live_forecast_valid": false,
+      "host": {
+        "architecture": "arm64",
+        "cpu_count": 8,
+        "os": "Darwin",
+        "python": "3.11.14"
+      },
+      "independent_persisted_content_rehash_passed": true,
+      "interval_seconds": 2,
+      "limits": [
+        "Pod gauges only; no application trace/log ingestion claim.",
+        "Event timestamps describe local API observations, not state-transition times.",
+        "Local broker and Spark; remote Kubernetes API over Tailscale.",
+        "Bounded low-volume run, not a maximum-throughput or fault experiment.",
+        "Readiness/restart gauges alone cannot establish complete health windows."
+      ],
+      "mode": "live-pod-gauges-structured-streaming",
+      "observation_to_ack_ms": {
+        "max_ms": 230.835,
+        "median_ms": 26.425,
+        "min_ms": 5.176,
+        "n": 330,
+        "p95_ms": 134.446
+      },
+      "observation_to_parquet_ms": {
+        "max_ms": 5802.357,
+        "median_ms": 1991.8025,
+        "min_ms": 1483.575,
+        "n": 660,
+        "p95_ms": 5430.692
+      },
+      "passed": true,
+      "persisted_metrics": 660,
+      "run_id": "cct-live-gauges-20261128-01",
+      "samples": 30,
+      "samples_requested": 30,
+      "schema_version": "1.0",
+      "services": [
+        "adservice",
+        "cartservice",
+        "checkoutservice",
+        "currencyservice",
+        "emailservice",
+        "frontend",
+        "paymentservice",
+        "productcatalogservice",
+        "recommendationservice",
+        "redis-cart",
+        "shippingservice"
+      ],
+      "spark_version": "4.0.1",
+      "started_ns": 1795897035168908000,
+      "synthetic": false,
+      "trigger_seconds": 2
+    },
+    {
+      "acknowledged_messages": 330,
+      "api_read_ms": {
+        "max_ms": 385.804,
+        "median_ms": 208.57600000000002,
+        "min_ms": 162.692,
+        "n": 30,
+        "p95_ms": 378.171
+      },
+      "artifact_sha256": {
+        "acknowledgements.json": "7846512b5fa176174103db9d6cdade1334712d3d7025d79a3974d78cc1282328",
+        "polls.json": "bbcc58705d50965ad9e31d0f9a8138a1f976b85db848d60f29506aa3d0db049a",
+        "receipt.json": "5110bcd957508da9720f5d62abecc595902798dc5d0234d206af9d228c2a2780"
+      },
+      "batches": 28,
+      "broker_to_parquet_ms": {
+        "max_ms": 4393.456787109375,
+        "median_ms": 1268.1358642578125,
+        "min_ms": 1027.951904296875,
+        "n": 660,
+        "p95_ms": 4004.10791015625
+      },
+      "checkpoint_restart_no_duplicates": true,
+      "collection_span_seconds": 57.927962,
+      "content_sha256": "196d3d3a587e23d64bb1f4f3649e8e8774c48c0f01d693f9af907b3df416e63e",
+      "exact_content_reconciliation": true,
+      "exact_offset_reconciliation": true,
+      "finished_ns": 1795897955052037000,
+      "historical_live_forecast_valid": false,
+      "host": {
+        "architecture": "arm64",
+        "cpu_count": 8,
+        "os": "Darwin",
+        "python": "3.11.14"
+      },
+      "implementation_sha256": {
+        "ingestion/contract.py": "4a948d66e14ce355d6f6754a93e027a5d73e6127ad952ffe44ccb71fc0399fa6",
+        "ingestion/kafka_io.py": "5dab8254e914a17a207165a291c19384949f3581b2ce2c706205ee093ea38b14",
+        "observability/signals.py": "5467344e3e44082b868722934925a480c2435e3d0f8e5145daeed7052f5ea4e0",
+        "processing/live_benchmark.py": "6dbce5b48eb2be720e21e93a2903ab19cef83961a52032840210f69c9a165fa1",
+        "processing/normalize.py": "a08af539e55b4ca69a9b93b1f36edbd24a1ae95ad1c543f8d5814a011949cb8a"
+      },
+      "independent_persisted_content_rehash_passed": true,
+      "interval_seconds": 2,
+      "limits": [
+        "Pod gauges only; no application trace/log ingestion claim.",
+        "Event timestamps describe local API observations, not state-transition times.",
+        "Local broker and Spark; remote Kubernetes API over Tailscale.",
+        "Bounded low-volume run, not a maximum-throughput or fault experiment.",
+        "Readiness/restart gauges alone cannot establish complete health windows."
+      ],
+      "mode": "live-pod-gauges-structured-streaming",
+      "observation_to_ack_ms": {
+        "max_ms": 80.868,
+        "median_ms": 21.102,
+        "min_ms": 2.693,
+        "n": 330,
+        "p95_ms": 45.092
+      },
+      "observation_to_parquet_ms": {
+        "max_ms": 4401.62,
+        "median_ms": 1287.876,
+        "min_ms": 1080.738,
+        "n": 660,
+        "p95_ms": 4019.924
+      },
+      "passed": true,
+      "persisted_metrics": 660,
+      "run_id": "cct-live-gauges-20261128-02",
+      "samples": 30,
+      "samples_requested": 30,
+      "schema_version": "1.0",
+      "services": [
+        "adservice",
+        "cartservice",
+        "checkoutservice",
+        "currencyservice",
+        "emailservice",
+        "frontend",
+        "paymentservice",
+        "productcatalogservice",
+        "recommendationservice",
+        "redis-cart",
+        "shippingservice"
+      ],
+      "source_revision": "a49aaf5cf233e6a531b832b34ed45557a1a59acb",
+      "spark_version": "4.0.1",
+      "started_ns": 1795897878694225000,
+      "synthetic": false,
+      "trigger_seconds": 2
+    }
+  ],
+  "schema_version": "1.0",
+  "scope": "live pod-gauge ingestion and normalization only",
+  "verification_source_sha256": "3390de67dbd80c722506c7d2d73cdffe226f336df1c1b6f0367da9fad9dc67c7"
+}

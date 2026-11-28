@@ -103,7 +103,7 @@ def slides():
     for y, label, detail in [
         (365,"Telemetry &amp; service graph","Ten application services traced. All 15 required browse, cart and checkout relationships verified."),
         (278,"Fault &amp; recovery","Three catalog-delay trials recovered. The final trial’s median catalog RPC time rose from 0.274 to 106.930 ms, then fell to 0.282 ms."),
-        (182,"Ingestion &amp; replay","Spark rebuilt 11 Parquet tables from recorded Kafka messages. Continuous ingestion delay still needs measurement."),
+        (182,"Ingestion &amp; replay","Recorded replay rebuilt 11 tables. Two live pod-gauge runs each persisted 660 metrics; observation-to-Parquet p95 was 5.43 and 4.02 s."),
         (99,"Health &amp; forecasts","The two channels agreed on 1,548 of 1,600 service-windows. The other 52 were unscorable. Five warning methods missed the final test.")]:
         bottom = paragraph(doc,label,48,y,275,19,"VeraB",ACCENT)
         end = paragraph(doc,detail,340,y,570,18)
@@ -128,4 +128,3 @@ if __name__ == "__main__":
     pdfmetrics.registerFontFamily("Vera",normal="Vera",bold="VeraB",italic="VeraI",boldItalic="VeraB")
     report()
     slides()
-

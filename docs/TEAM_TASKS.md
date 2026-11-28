@@ -1,5 +1,24 @@
 # Team task board
 
+## Shared-PC reproduction — November 28, 2026
+
+PR #18 is merged at `a49aaf5`. The saved real-run demo reproduced byte for byte
+on Mithil's PC, and the independent recorded replay audit matched all 36 SERVER
+spans, 42 metric points and 14 selected logs. All 100 tests pass, including four
+new live-ingestion checks. These automated results do not invent individual
+teammate sign-offs.
+
+Two [continuous pod-gauge measurements](CCT-06_LIVE_INGESTION.md) each reconciled
+330 Kafka messages with 660 persisted metric rows and passed a clean checkpoint
+restart. Observation-to-Parquet p95 was 5.43 and 4.02 seconds. Application
+trace/log streaming and feature-publication latency remain outside this scope.
+
+The connected Tailscale identity can read the healthy shared application but
+currently cannot change deployments or forward monitoring ports. Fresh reserved
+forecast comparisons and another fault target still require owner-authorized
+experiment access. The original November 28 campaign folder is also absent on
+this PC, so the exact private five-second label matrix remains pending.
+
 ## Owner-run integration update — November 28, 2026
 
 The technical follow-up to the pilot is complete; these checks do not record
