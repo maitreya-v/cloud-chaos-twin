@@ -104,6 +104,7 @@ def main():
     p.add_argument("--near-limit", action="store_true",
                    help="Reserve a fresh campaign for the 30-second near-limit comparison")
     p.add_argument("--test-target",choices=("productcatalogservice","shippingservice"),default="productcatalogservice")
+    p.add_argument("--workers",type=int,choices=(12,32),default=12)
     a=p.parse_args()
     a.after_pair=a.after_pair.resolve()
     paired=load(a.after_pair/"receipt.json")
@@ -131,6 +132,7 @@ def main():
             "method": "near_limit", "score_threshold": 0.8, "horizon_ms": 30000,
             "outcome_policy": "observed-pending-v2", "comparators": "all five existing methods",
             "fault_targets":fault_targets,"personal_joint_signoff_recorded":False,
+            "max_workers":a.workers,"arrival_schedule":"25 journeys per 5s over 2.8s; 500ms backlog abort unchanged",
             "implementation_sha256": {f: hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in sources},
         })
     save(directory/"split.json",plan)
@@ -147,7 +149,7 @@ def main():
         def collect(run,mode,calibration=None):
             out=directory/"runs"/run
             observer=LiveWindows(calibration, near_limit=a.near_limit)
-            result=capture.run_protocol(run,out,profile="balanced",mode=mode,reference=reference,observer=observer,target=fault_targets.get(run,"productcatalogservice"))
+            result=capture.run_protocol(run,out,profile="balanced",mode=mode,reference=reference,observer=observer,target=fault_targets.get(run,"productcatalogservice"),workers=a.workers)
             receipt["runs"][run]={"passed":result["passed"],"coverage_review":result.get("coverage_review"),"error":result.get("error")}
             save(directory/"progress.json",receipt)
             if not result["passed"] or not result.get("coverage_review",{}).get("verified"):
@@ -175,7 +177,7 @@ def main():
                 for key in ('latency_limits_ms','sample_counts','calibration_sha256'):
                     if frozen[channel][key]!=retained[1][channel][key]:
                         raise ValueError('Retry changed healthy threshold values or training observations')
-            frozen['retry_scope']='unchanged healthy thresholds and observations; new reserved run IDs after a pre-injection aborted baseline'
+            frozen['retry_scope']='unchanged healthy thresholds and observations; fresh reserved run IDs with archived training provenance'
         save(directory/"calibration.frozen.json",frozen)
         if not retained and len(observer.frames)<3:raise ValueError("Healthy live coverage produced fewer than three timely verified frames")
         print("Training-only thresholds frozen for all ten services in both channels",flush=True)
