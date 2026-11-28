@@ -136,3 +136,14 @@ scoring source hashes match. It reserves two fresh test IDs. The prior
 validation stays a separate result; it is not silently rescored under the new
 split digest. The two new tests use the unchanged 0.8 candidate, all five
 baselines and the same observed-pending-v2 outcome policy.
+
+`near06` used that split correctly but its first test exceeded the fixed
+arrival-schedule lag during the injected delay; the [failed receipt](evidence/CCT-10-near06-failed-20261128.json)
+records zero failed HTTP requests, fault cleanup and exclusion from scoring.
+For the next retry the load generator has 24 worker slots instead of 12 while
+keeping the same five-journey/second schedule, 2.8-second launch burst, warm-up,
+fault and recovery times, and 500 ms lag abort. This is a workload-capacity
+change, fixed before the new test IDs; healthy calibration still comes from the
+original 12-worker capture. It may change resource contention, so the new test
+results should be interpreted with that limitation. The forecast rule, five
+baselines, labels and outcome policy are not tuned on the failed test.

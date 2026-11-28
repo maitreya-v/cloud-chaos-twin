@@ -1,0 +1,16 @@
+{
+  "artifact_sha256": {
+    "near-limit-plan.json": "1725285fa7a84003e2feef8b07708d2d39a2a7912ec0b4ba2d0e6921bad512ae",
+    "runs/cct-probe-cct10-test-20261128i-01/receipt.json": "f81fe332dfdbdc8d12b0f46f3a759553b5861030cff7024f5ec992ba6016fedb"
+  },
+  "campaign": "cct-validation-20261128-near06",
+  "cleanup_errors": [],
+  "failures": 0,
+  "fault_injected": true,
+  "passed": false,
+  "reason": "arrival backlog exceeds 500ms",
+  "requests": 3447,
+  "run_id": "cct-probe-cct10-test-20261128i-01",
+  "used_for_forecast_scores": false,
+  "workers": 12
+}

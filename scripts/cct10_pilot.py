@@ -390,7 +390,7 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
                             "healthy_seconds":120,"fault_seconds":30,"recovery_seconds":120}}
     receipt.update(profile=profile,mode=mode,target_service=target_service if mode=="fault" else None)
     if profile=="balanced":
-        receipt["protocol"]={"workers":12,"seed":42,"target_journeys_per_second":5,"warmup_seconds":120,
+        receipt["protocol"]={"workers":24,"seed":42,"target_journeys_per_second":5,"warmup_seconds":120,
             "arrival_schedule":"25 journeys over 2.8s per epoch-aligned 5s interval, then drain",
             "warmup_rates":[[0,30,2],[30,60,3],[60,120,5]],"healthy_seconds":300 if mode=="healthy" else 120,
             "fault_seconds":30 if mode=="fault" else 0,"recovery_seconds":120 if mode=="fault" else 0}
