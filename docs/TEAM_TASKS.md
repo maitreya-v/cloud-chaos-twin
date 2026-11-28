@@ -122,4 +122,4 @@ Maitreya installed the pinned native Chaos Mesh 2.8.8 controller/daemon and cons
 
 ### November 28 saved-run demo and independent review
 
-Merul packaged the final delay trial and independently verified the November 25 replay and paired overhead arithmetic. The public demo covers the verified graph, phase/control health timeline and recovery. The hash-checked, five-second service-label view requires the private November 28 handoff. The new 30-second candidate awaits joint review and fresh runs. [Reproduction and ownership](CCT-11_SAVED_RUN.md)
+Merul packaged the final delay trial and independently verified the November 25 replay and paired overhead arithmetic. The owner subsequently supplied the original hash-checked five-second labels in `data/recorded/`; the default public demo now includes the full service matrix and reproduces byte-for-byte. The new 30-second candidate still requires fresh runs; personal joint review is not implied. [Reproduction and ownership](CCT-11_SAVED_RUN.md)

@@ -8,10 +8,18 @@ from analytics.demo import BASE, SERVICES, fixture
 from analytics.forecast import predict
 from analytics.health import fit
 from analytics.io import read_json
-from analytics.saved_run import EVIDENCE, build, render
+from analytics.saved_run import EVIDENCE, PACKAGED_CAMPAIGN, build, render
 
 
 class SavedRunTests(unittest.TestCase):
+    def test_packaged_labels_match_original_receipt_and_include_every_service(self):
+        summary=build(read_json(EVIDENCE),PACKAGED_CAMPAIGN)
+        frames=summary['five_second_labels']
+        self.assertEqual(len(frames),53)
+        self.assertEqual({b['end_ms']-a['end_ms'] for a,b in zip(frames,frames[1:])},{5000})
+        self.assertTrue(all(len(f['independent_reference_labels'])==10 for f in frames))
+        self.assertEqual(summary['label_counts'],{'true_negative':478,'true_positive':16,'unknown_or_censored':36})
+
     def test_saved_receipt_and_private_timeline_provenance(self):
         receipt = read_json(EVIDENCE)
         summary = build(receipt)

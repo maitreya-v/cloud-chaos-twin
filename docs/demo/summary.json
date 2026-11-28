@@ -102,7 +102,1439 @@
       ]
     }
   ],
-  "five_second_labels": null,
+  "five_second_labels": [
+    {
+      "end_ms": 1795846120000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846125000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846130000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846135000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846140000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846145000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846150000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846155000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846160000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846165000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846170000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846175000,
+      "independent_reference_labels": {
+        "adservice": "unknown",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846180000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "unknown",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "affected",
+        "paymentservice": "unknown",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "unknown",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846185000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846190000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846195000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846200000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846205000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846210000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846215000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "unknown",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846220000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846225000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846230000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846235000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846240000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "unknown",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "affected",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "unknown",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "unknown",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "affected",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "unknown",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846245000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "affected",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "affected",
+        "paymentservice": "unknown",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "affected",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "affected",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "affected",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "affected",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846250000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "affected",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "affected",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "affected",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "affected",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "affected",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "affected",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846255000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "affected",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "affected",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "affected",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "affected",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "affected",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "affected",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846260000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "affected",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "affected",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "affected",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "affected",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "affected",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "affected",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846265000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "affected",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "affected",
+        "paymentservice": "unknown",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "affected",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "affected",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "affected",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "affected",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846270000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846275000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "unknown",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846280000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846285000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846290000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846295000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846300000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "unknown",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "unknown",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846305000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846310000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846315000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846320000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846325000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846330000,
+      "independent_reference_labels": {
+        "adservice": "unknown",
+        "cartservice": "unknown",
+        "checkoutservice": "unknown",
+        "currencyservice": "unknown",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "unknown",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "unknown",
+        "cartservice": "unknown",
+        "checkoutservice": "unknown",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "unknown",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846335000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846340000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846345000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "unknown",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "unknown",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "unknown",
+        "cartservice": "healthy",
+        "checkoutservice": "unknown",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846350000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846355000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846360000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846365000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "unknown",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "unknown",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846370000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    },
+    {
+      "end_ms": 1795846375000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "unknown",
+        "checkoutservice": "unknown",
+        "currencyservice": "unknown",
+        "emailservice": "unknown",
+        "frontend": "unknown",
+        "paymentservice": "unknown",
+        "productcatalogservice": "unknown",
+        "recommendationservice": "unknown",
+        "shippingservice": "unknown"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "unknown",
+        "checkoutservice": "unknown",
+        "currencyservice": "unknown",
+        "emailservice": "healthy",
+        "frontend": "unknown",
+        "paymentservice": "healthy",
+        "productcatalogservice": "unknown",
+        "recommendationservice": "unknown",
+        "shippingservice": "unknown"
+      }
+    },
+    {
+      "end_ms": 1795846380000,
+      "independent_reference_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      },
+      "native_rule_labels": {
+        "adservice": "healthy",
+        "cartservice": "healthy",
+        "checkoutservice": "healthy",
+        "currencyservice": "healthy",
+        "emailservice": "healthy",
+        "frontend": "healthy",
+        "paymentservice": "healthy",
+        "productcatalogservice": "healthy",
+        "recommendationservice": "healthy",
+        "shippingservice": "healthy"
+      }
+    }
+  ],
   "flagged_during_injection": 6,
   "forecasts": [
     {
