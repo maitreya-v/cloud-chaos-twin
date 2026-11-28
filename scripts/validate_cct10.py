@@ -102,7 +102,15 @@ def main():
     p.add_argument("--reuse-healthy",type=Path,help="Reconcile an existing passed healthy run; retain thresholds unchanged and reserve fresh fault IDs")
     p.add_argument("--near-limit", action="store_true",
                    help="Reserve a fresh campaign for the 30-second near-limit comparison")
+    p.add_argument("--test-only", action="store_true",
+                   help="Reserve fresh test IDs only; use a separately completed validation run without reclassifying it")
+    p.add_argument("--prior-validation", type=Path,
+                   help="Passed validation run from an earlier restored attempt, retained as validation in the new split")
     a=p.parse_args()
+    if a.test_only and (not a.near_limit or not a.reuse_healthy or not a.prior_validation):
+        raise ValueError("Test-only retry requires --near-limit, --reuse-healthy and --prior-validation")
+    if a.prior_validation and not a.test_only:
+        raise ValueError("--prior-validation requires --test-only")
     a.after_pair=a.after_pair.resolve()
     paired=load(a.after_pair/"receipt.json")
     if not paired["passed"] or paired["restoration_errors"]:raise ValueError("Paired measurement has not passed/restored")
@@ -111,12 +119,35 @@ def main():
     plan={"train":[f"cct-probe-cct10-train-{a.campaign}-01"],
           "validation":[f"cct-probe-cct10-validation-{a.campaign}-01"],
           "test":[f"cct-probe-cct10-test-{a.campaign}-01",f"cct-probe-cct10-test-{a.campaign}-02"]}
+    prior=None
+    if a.test_only:
+        a.prior_validation=a.prior_validation.resolve()
+        prior=load(a.prior_validation/'receipt.json')
+        prior_campaign=load(a.prior_validation.parent.parent/'receipt.json')
+        prior_plan=load(a.prior_validation.parent.parent/'near-limit-plan.json')
+        prior_frozen=load(a.prior_validation.parent.parent/'calibration.frozen.json')
+        if (prior['run_id']!=a.prior_validation.name or prior['mode']!='fault' or not prior['passed'] or
+                not prior.get('coverage_review',{}).get('verified') or
+                not load(a.prior_validation/'phase-latency.json')['effect_and_recovery_passed'] or
+                prior_campaign['restoration_errors'] or prior_plan['method']!='near_limit' or
+                prior['run_id'] not in prior_plan['split']['validation'] or
+                not (a.prior_validation/'near-limit-evaluations.v2.json').exists()):
+            raise ValueError('Prior validation must have passed capture, coverage, effect and restoration')
+        plan['validation']=[prior['run_id']]
     lock=load(ROOT/"configs/reference.local.lock.json")
     retained=None
     if a.reuse_healthy:
         a.reuse_healthy=a.reuse_healthy.resolve()
         retained=retained_training(a.reuse_healthy,lock['image'])
         plan['train']=[retained[0]['run_id']]
+    if prior:
+        for channel in ('native','independent_reference'):
+            if any(prior_frozen[channel][key]!=retained[1][channel][key] for key in
+                   ('latency_limits_ms','sample_counts','calibration_sha256')):
+                raise ValueError('Prior validation used different healthy training observations or thresholds')
+        for name in ('analytics/forecast.py','analytics/health.py','analytics/evaluate.py'):
+            if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=prior_plan['implementation_sha256'][name]:
+                raise ValueError('Prior validation used a different forecast or scoring implementation')
     if a.near_limit:
         previous = load(ROOT/"docs/evidence/CCT-10-validation-20261128.json")["runs"]
         if set(plan["test"] + plan["validation"]) & previous.keys():
@@ -129,13 +160,19 @@ def main():
             "frozen_utc": dt.datetime.now(dt.timezone.utc).isoformat(), "split": plan,
             "method": "near_limit", "score_threshold": 0.8, "horizon_ms": 30000,
             "outcome_policy": "observed-pending-v2", "comparators": "all five existing methods",
+            "test_only_retry": a.test_only,
+            "prior_validation_source": str(a.prior_validation.relative_to(ROOT)) if prior else None,
+            "prior_validation_evaluations_sha256": hashlib.sha256((a.prior_validation/'near-limit-evaluations.v2.json').read_bytes()).hexdigest() if prior else None,
             "implementation_sha256": {f: hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in sources},
         })
     save(directory/"split.json",plan)
     receipt={"passed":False,"actor":"owner-assisted validation","paired_evidence":str(a.after_pair.relative_to(ROOT)),
+             "test_only_retry":a.test_only,
              "split":plan,"runs":{},"restoration_errors":[],"teammate_signoff_recorded":False}
     expected_original=load(a.reuse_healthy.parent.parent/'reference-state.json')['original_deployments'] if retained else None
     reference=ReferenceSession(directory,a.session_id,lock["image"],expected_original)
+    if prior:
+        receipt['prior_validation_source']=str(a.prior_validation.relative_to(ROOT))
     spec=importlib.util.spec_from_file_location("cct_capture",ROOT/"scripts/cct10_pilot.py")
     capture=importlib.util.module_from_spec(spec);spec.loader.exec_module(capture)
     try:
@@ -175,7 +212,7 @@ def main():
         save(directory/"calibration.frozen.json",frozen)
         if not retained and len(observer.frames)<3:raise ValueError("Healthy live coverage produced fewer than three timely verified frames")
         print("Training-only thresholds frozen for all ten services in both channels",flush=True)
-        for run in plan["validation"]+plan["test"]:
+        for run in ([] if a.test_only else plan["validation"])+plan["test"]:
             out,result,observer=collect(run,"fault",frozen["native"])
             native,independent=read_windows(out,run)
             comparison=evaluate_labels(native,independent,run,frozen)

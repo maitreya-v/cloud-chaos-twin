@@ -112,3 +112,27 @@ records the interruption separately; it provides no forecast evaluation.
 Recovery must use the saved original templates and ownership checks. Do not
 start another campaign until cleanup has completed and exclusive experiment
 access is restored.
+
+A later remote campaign, `cct-validation-20261128-near03`, completed one fresh
+validation trial with verified independent coverage, 36 timely decisions and
+catalog RPC medians of 0.278 → 105.424 → 0.279 ms. Its first test stopped during
+warm-up after a read timed out, before injection. The valid validation result
+has no scorable new impacts at its observed cutoffs; its F1 is therefore
+undefined, not evidence of successful advance warning. The
+[partial receipt](evidence/CCT-10-near03-partial-20261128.json) keeps the two
+runs separate.
+
+`cct-validation-20261128-near04` stopped during the fault because the workload
+fell behind its fixed arrival schedule. The configured fault was removed and
+original settings restored. Its [failure receipt](evidence/CCT-10-near04-failed-20261128.json)
+is excluded from all scores. `near05` stopped even earlier because the training
+split validator requires a nonempty validation partition; it started no
+workload or fault and [restored cleanly](evidence/CCT-10-near05-setup-stop-20261128.json).
+
+The test-only retry option retains the passed `near03` validation run by name
+and evaluation hash in a new frozen plan, checks that both channels' training
+observations and limits are unchanged, and verifies that forecast, health and
+scoring source hashes match. It reserves two fresh test IDs. The prior
+validation stays a separate result; it is not silently rescored under the new
+split digest. The two new tests use the unchanged 0.8 candidate, all five
+baselines and the same observed-pending-v2 outcome policy.

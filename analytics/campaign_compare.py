@@ -84,7 +84,7 @@ def build(directory, source_root):
     frozen_at = dt.datetime.fromisoformat(plan['frozen_utc']).timestamp()
     calibration = load(directory/'calibration.frozen.json')
     runs, hashes = [], {}
-    for run in plan['split']['validation']+plan['split']['test']:
+    for run in ([] if plan.get('test_only_retry') else plan['split']['validation'])+plan['split']['test']:
         folder = directory/'runs'/run
         capture = load(folder/'receipt.json')
         if not capture['passed'] or dt.datetime.fromisoformat(capture['started_at'].replace('Z', '+00:00')).timestamp() <= frozen_at:
@@ -102,7 +102,7 @@ def build(directory, source_root):
         runs.append(result)
     return dict(schema_version='1.0', plan=plan, runs=runs, evaluation_sha256=hashes,
                 evaluations_reproduced_from_saved_predictions_and_outcomes=True,
-                note='Validation and test results remain separate. Signed warnings use actual emission times.')
+                note='Validation and test results remain separate. Test-only campaigns retain the prior validation by hash and score only new tests. Signed warnings use actual emission times.')
 
 
 def main():
