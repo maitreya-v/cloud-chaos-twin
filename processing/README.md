@@ -1,5 +1,10 @@
 # CCT-06 · Spark normalization and Parquet
 
+The separate [live pod-gauge benchmark](../docs/CCT-06_LIVE_INGESTION.md) uses
+Structured Streaming and measured continuous observation-to-Parquet delay on
+real cluster observations. Its bounded normalized-metric path does not replace
+the finite replay or publish the replay's derived feature tables.
+
 See [ingestion runbook](../ingestion/README.md) for reproducible commands. Spark 4.0.1 and its Scala 2.13 Kafka connector are pinned. A finite batch replay reads saved per-partition start/end offsets, fails on offset gaps or non-append timestamps, and writes a new staging directory before committing the output. Restart with identical snapshot/settings returns the committed receipt; changed inputs need a new directory. This is a batch replay checkpoint (offset manifest + atomic directory), not Structured Streaming. A full rebuild can be independently compared. Keep broker retention long enough to reproduce the saved range.
 
 | Parquet table | Meaning |

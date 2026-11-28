@@ -16,7 +16,7 @@ Open the included `docs/demo/index.html` in a browser, or run `python3 -m analyt
 | Traces, metrics, and logs | The [live rollout](docs/CCT-03_TRACING_ROLLOUT.md) recovered all 15 required journey relationships. Merul independently verified the journeys and service data. The owner's new [coverage campaign](docs/CCT-10_STATUS.md) reconciled 70,200 healthy calls against an untraced request ledger and independent counters. | Teammate acceptance of new artifacts; coverage outside the measured scope. |
 | Dependency graph and baseline metrics | Mithil reproduced the graph and all 15 required journey relationships. [CCT-09 acceptance](docs/evidence/CCT-09-mithil-real.json). New healthy capture supplies 59 qualifying calibration windows for each of ten services. | Replication on additional targets and workloads. |
 | Health labels and forecasting | The [owner-run validation](docs/CCT-10_STATUS.md) fitted 59 healthy windows per service and completed three reserved fault/recovery trials. Native and independent health labels agree on all 1,548 scorable held-out service/windows; 52 remain unknown. | No positive advance-warning result: final supplementary 30-second F1 is 0.0. Broader scenarios, model improvement and personal teammate acceptance remain. |
-| Processing and experiments | Param recorded successful Kafka/Spark/Parquet replay on synthetic and healthy data. The owner subsequently verified a [controlled fault replay](docs/CCT-10_PIPELINE_REPLAY.md), restart and full rebuild. Mithil's analytics produced its retrospective graph. | Continuous live ingestion and processing-delay measurement. |
+| Processing and experiments | Recorded fault replay, restart and full rebuild passed. Two [continuous pod-gauge runs](docs/CCT-06_LIVE_INGESTION.md) each reconciled 330 Kafka messages and 660 Parquet measurements; observation-to-Parquet p95 was 5.43 and 4.02 seconds. | Extend live measurement to application traces/logs and derived forecast features. |
 
 The [deployment record](docs/CCT-02_LOCAL_DEPLOYMENT.md) documents the baseline and its timing precision. The [task board](docs/TEAM_TASKS.md) defines the acceptance criteria for each deliverable.
 
@@ -30,7 +30,7 @@ accuracy is not established.
 
 ## Repository and frozen version
 
-The report source and PDF builder are in `docs/submission/`. To rebuild both the eight-page report and three-slide presentation, install `reportlab==4.4.9` and run `python3 docs/submission/build_pdfs.py`.
+The report source and PDF builder are in `docs/submission/`. To rebuild both the eight-page report and three-slide presentation, run `python3 -m pip install -r docs/submission/requirements.txt` and `python3 docs/submission/build_pdfs.py`.
 
 The public repository is [maitreya-v/cloud-chaos-twin](https://github.com/maitreya-v/cloud-chaos-twin). The tag `merul-telemetry-2026-11-24` identifies the tested telemetry implementation at commit `cfab3d0ce1af576aaa3bbba72276322c8c361c66`. The tag reproduces the November 24 offline milestone. The [November 25 integrated revision](https://github.com/maitreya-v/cloud-chaos-twin/tree/e764ca675bb8a5ce3e75bb3e7fe9e00345028adf) adds the live tracing fixes, rollout tool and independent verifier. The slides and report include evidence through November 28. Campaign inputs are fixed at commit `6499bd8cee286c6b485418a4f8091de2919de470`. [Merged telemetry PR](https://github.com/maitreya-v/cloud-chaos-twin/pull/4) · [Presentation slides](docs/submission/Cloud-Chaos-Twin-Slides.pdf) · [Project report](docs/submission/Cloud-Chaos-Twin-Report.pdf)
 
