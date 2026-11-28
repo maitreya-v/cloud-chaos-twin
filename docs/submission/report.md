@@ -125,7 +125,7 @@ Three repetitions on one ARM64 host and one fault type constrain generalization.
 
 Seven final-run frame ends had a retry or miss because requests were in flight; six fell within the observed delay. A retry can later succeed. Aggregate counts cannot attribute individual forecast errors. Overlapping horizons may count the same onset repeatedly. One independent-reference control alarm occurred before the last injection. Short controls cannot estimate a long-run false-alarm rate.
 
-The off/on pair is sequential and has no replication. The pipeline also passed recorded fault-data replay: 3,683 Kafka messages, 11 Parquet tables and identical logical hashes on rebuild [12]. Replay elapsed time includes local processing and does not measure continuous end-to-end ingestion delay.
+The off/on pair is sequential and has no replication. Recorded fault replay passed with 3,683 Kafka messages, 11 Parquet tables and identical logical hashes on rebuild [12]. Two subsequent live pod-gauge runs each reconciled 330 Kafka messages and 660 Parquet measurements, with no duplicates after a clean checkpoint restart. Observation-to-Parquet median/p95 was 1.992/5.431 seconds and 1.288/4.020 seconds, including startup batches. Each sampled eleven components thirty times over about a minute. This measures local Kafka/Spark processing of remotely read gauges; application trace/log streaming and forecast-feature latency remain unmeasured. Receipts and commands are in docs/CCT-06_LIVE_INGESTION.md.
 
 ## Conclusion and next test
 
