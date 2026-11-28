@@ -162,7 +162,9 @@ class Archive:
 
     def run(self):
         schedule, active = [], {}
-        with gzip.open(self.directory / "jaeger-observations.jsonl.gz", "wt") as out, ThreadPoolExecutor(max_workers=6) as pool:
+        # Four reads per request at fifteen requests/s need more concurrency
+        # across the remote access route. Query cadence and deadlines are unchanged.
+        with gzip.open(self.directory / "jaeger-observations.jsonl.gz", "wt") as out, ThreadPoolExecutor(max_workers=16) as pool:
             while not self.stop.is_set() or schedule or active or not self.pending.empty():
                 while not self.pending.empty():
                     event = self.pending.get()
@@ -525,6 +527,8 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
                         raise RuntimeError("Node resource headroom/health stop condition")
                     next_resources = time.monotonic()+10
                 if mode=="fault" and measured_start is not None and time.time() >= measured_start+120 and not fault_attempted:
+                    if observer and len(observer.frames)<3:
+                        raise RuntimeError("Fewer than three verified baseline frames; refusing fault injection")
                     # Check the cluster again immediately before injection.
                     if kjson(["get","networkchaos","-A","-o","json"])["items"]:
                         raise RuntimeError("Another fault appeared before injection")

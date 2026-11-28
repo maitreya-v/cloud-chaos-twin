@@ -82,3 +82,24 @@ the first two trials are exploratory for it. Both originally reserved test runs
 remain test runs under the original conservative evaluator. The script checks
 the plan's times and implementation hashes, reproduces the original scores and
 writes separate results. Do not combine the two outcome policies in one score.
+
+## Remote collector retry, November 28
+
+The shared-PC attempt `cct-validation-20261128-near01` stopped during the
+healthy baseline, before injection. It produced zero verified live frames.
+First trace queries started a median 11.45 seconds after HTTP completion;
+individual queries took a median 87 ms over the remote route. Counter/log
+snapshots also failed closure. The failed archive is retained and excluded
+from calibration and forecast scores; its [receipt](evidence/CCT-10-remote-observer-abort-20261128.json)
+confirms clean restoration.
+
+The retry uses sixteen bounded trace-query workers instead of six, and reads
+the ten services' independent counters concurrently. Each counter retains its
+own start and receipt time, with the log sequence and event counts copied under
+one lock. All existing closure checks, frame deadlines and query schedules
+remain in force. A new pre-injection gate requires three verified baseline
+frames. The frozen plan now also hashes the reference collector, reconciliation,
+pilot and workload sources. These are collection changes; the 0.8 near-limit
+rule, thirty-second horizon, healthy thresholds and observed-pending-v2 outcome
+policy are unchanged. New reserved IDs keep this retry separate from the failed
+attempt.

@@ -1,0 +1,45 @@
+{
+  "artifact_sha256": {
+    "near-limit-plan.json": "505f302f7194cd444aa78de270d71b0a61729ec314311daddc8949c2b141c57a",
+    "receipt.json": "83848eee6e61dea77fa048e4aa7801cabc61466a22c3cc8ac0d4e0c01dafa5c0",
+    "reference-restoration.json": "28d234ca4d3bee388b3326bbf537328e1e224568454d45e39d8056b216c1d951",
+    "runs/cct-probe-cct10-validation-20261128d-01/jaeger-observations.jsonl.gz": "7e4006863328233735fa5dd8f1025dcde7eb71b36f6f58517b520d5f64dcb5fb",
+    "runs/cct-probe-cct10-validation-20261128d-01/live-observation-summary.json": "03b441119f0c5efab8a5f6ee9bbb50713f6eee402d83762411406b8bc0fc17d3",
+    "runs/cct-probe-cct10-validation-20261128d-01/receipt.json": "cbffe3f2a71390a52021f3403011fa71253a1eb5a8ab4c65415835b996b6bf88"
+  },
+  "campaign": "cct-validation-20261128-near01",
+  "fault": {},
+  "first_query_delay_after_http_completion_s": {
+    "median": 11.450403451919556,
+    "n": 2247,
+    "p95": 12.41245436668396
+  },
+  "observer": {
+    "errors": [],
+    "historical_live_forecast_valid": false,
+    "missed_or_retried_windows": {
+      "1795901295000": "reference logs differ from independent request counters",
+      "1795901300000": "reference logs differ from independent request counters",
+      "1795901305000": "workload traces were not fully archived",
+      "1795901310000": "reference logs differ from independent request counters",
+      "1795901315000": "reference logs differ from independent request counters",
+      "1795901320000": "reference logs differ from independent request counters",
+      "1795901325000": "reference logs differ from independent request counters",
+      "1795901330000": "reference logs differ from independent request counters",
+      "1795901335000": "reference logs differ from independent request counters",
+      "1795901340000": "workload traces were not fully archived"
+    },
+    "prospective_decisions": 0,
+    "verified_frames": 0
+  },
+  "restoration": {
+    "errors": [],
+    "restored": true
+  },
+  "result": "aborted before injection; not used for training or forecasting scores",
+  "retry_change": "16 bounded trace query workers instead of 6; parallel independent per-service counter reads; unchanged forecast, outcome policy and frame deadlines; require three verified baseline frames before injection",
+  "transport_query_duration_ms": {
+    "median": 87.0,
+    "n": 9000
+  }
+}

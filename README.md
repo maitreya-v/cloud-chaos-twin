@@ -8,6 +8,10 @@ Cloud Chaos Twin studies how failures spread through Online Boutique, a microser
 
 Open the included `docs/demo/index.html` in a browser, or run `python3 -m analytics.saved_run` from the repository root and open `outputs/cct11-demo/index.html`. The offline demo follows one real catalog-delay trial from injection to recovery, shows the verified journey graph and compares the health observations with five 30-second forecasts. [Demo and reproduction guide](docs/CCT-11_SAVED_RUN.md) · [Recorded summary](docs/demo/summary.json)
 
+The original handoff has also been verified against all 210 published artifact
+hashes. Open [the detailed five-second timeline](docs/demo-detail/index.html)
+for the exact independent service labels from the final recorded trial.
+
 ## Implementation and evidence
 
 | Component | What the team has verified | Remaining work |

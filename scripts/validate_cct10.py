@@ -122,7 +122,9 @@ def main():
         if set(plan["test"] + plan["validation"]) & previous.keys():
             raise ValueError("Reserve new validation and test IDs for the near-limit comparison")
         sources = ("analytics/forecast.py", "analytics/health.py", "analytics/evaluate.py",
-                   "observability/live_windows.py", "scripts/validate_cct10.py")
+                   "observability/live_windows.py", "scripts/validate_cct10.py",
+                   "observability/reference_control.py", "observability/coverage.py",
+                   "scripts/cct10_pilot.py", "workload/balanced_capture.py")
         save(directory/"near-limit-plan.json", {
             "frozen_utc": dt.datetime.now(dt.timezone.utc).isoformat(), "split": plan,
             "method": "near_limit", "score_threshold": 0.8, "horizon_ms": 30000,
