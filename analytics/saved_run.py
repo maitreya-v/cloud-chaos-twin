@@ -12,6 +12,7 @@ from observability.lineage import EXPECTED
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/evidence/CCT-10-validation-20261128.json"
+PACKAGED_CAMPAIGN = ROOT / "data/recorded/cct-validation-20261128-04"
 
 
 def verified_edges(examples):
@@ -142,7 +143,8 @@ def render(data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("outputs/cct11-demo"))
-    parser.add_argument("--campaign-dir", type=Path, help="Extracted cct-validation-20261128-04 directory")
+    parser.add_argument("--campaign-dir", type=Path, default=PACKAGED_CAMPAIGN,
+                        help="Campaign directory; defaults to the verified label handoff included in this repository")
     args = parser.parse_args()
     result = build(read_json(EVIDENCE), args.campaign_dir)
     result["receipt_sha256"] = sha256(EVIDENCE.read_bytes()).hexdigest()

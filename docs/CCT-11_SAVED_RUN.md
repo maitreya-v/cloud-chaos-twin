@@ -14,7 +14,7 @@ Open `outputs/cct11-demo/index.html`. Compare the two generated files with `docs
 3. Read the control intervals and health-label totals. The independent rule raised one alarm before injection and zero after recovery plus 30 seconds. Over the trial the two label channels agreed on 16 affected and 478 healthy service-windows. Another 36 had unknown labels in at least one channel.
 4. Compare the five forecasts at 30 seconds. All scored F1 0.0 under the supplementary policy frozen before this trial. Mean scorable coverage was 86.7%.
 
-### Five-second view from the team's handoff
+### Verified five-second service labels
 
 The original November 28 handoff has now been received on Mithil's PC. All 210
 campaign artifacts match the published hashes, including the final trial's
@@ -25,7 +25,7 @@ binds the original labels to the published detailed output.
 The public receipt omits the individual five-second label assignments. For the service-by-service timeline, use the extracted `cct-validation-20261128-04` folder from the November 28 handoff. The November 25 shopping outputs ZIP predates this campaign.
 
 ```sh
-python3 -m analytics.saved_run --campaign-dir /path/to/cct-validation-20261128-04 --output outputs/cct11-detail
+python3 -m analytics.saved_run --output outputs/cct11-detail
 ```
 
 The command reads just `runs/cct-probe-cct10-test-20261128c-02/heldout-label-validation.json`, checks the SHA-256 against the published campaign manifest and displays the independent labels, including unknowns. A teammate can supply just that file under the same relative path. The default public reproduction covers the fault, verified graph, phase and control timeline, and recovery. Reproduction of the detailed label matrix with the original handoff is now verified on the shared PC; individual teammate sign-offs are not inferred.
@@ -38,7 +38,7 @@ The observer logged seven retried or missed frame ends because reference request
 
 For the next campaign Merul implemented an opt-in `--near-limit` comparator in `scripts/validate_cct10.py`. At a 30-second horizon it warns on a currently healthy service when the larger of its observed p95-to-limit or error-fraction-to-limit ratios reaches 0.8. This fixed candidate can fire before any affected graph neighbor is visible. It can also introduce false alarms. The normal five baselines remain reproducible. The runner writes the prospective plan, split and code hashes before capture, records actual decision times, and scores all six methods against the same independent outcome channel under observed-pending-v2. Retain the original conservative scores separately.
 
-Mithil and Merul should review the rule together and reserve fresh whole-run IDs before collection. Report per-run TP/FP/FN, precision, recall, F1, coverage, empty cutoffs and signed lead times from the saved evaluation rows. Examine missing frames, eligibility, the first confirmed affected service and the reverse path for each missed onset. Count improvements and extra false alarms on the same eligible examples. The new method has implementation tests only; the displayed trial informed its design.
+The owner subsequently froze the rule and completed a [fresh catalog/shipping comparison](CCT-10_FRESH_COMPARISON.md). All six methods scored micro F1 0.0 in each reserved run; the candidate added false predictions without a correctly warned onset. Per-run TP/FP/FN, coverage, empty cases and control false predictions are recorded on identical eligible examples. The displayed original trial informed the candidate's design and is not its fresh test. Personal joint review by Mithil and Merul remains unrecorded. Further method changes require another freeze and new reserved whole-run IDs.
 
 ### Merul's independent reproduction
 

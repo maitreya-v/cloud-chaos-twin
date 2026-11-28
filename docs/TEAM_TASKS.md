@@ -36,6 +36,13 @@ sign-off is claimed. The owner-authorized access grant remains.
 The technical follow-up to the pilot is complete; these checks do not record
 personal teammate acceptance or establish generalized forecasting accuracy.
 
+- **Fresh fixed-rule assessment:** a separate frozen comparison completed one
+  catalog validation, one catalog test and one shipping test. All six methods
+  scored 30-second micro F1 0.0. The candidate added 1 and 6 false service/cutoff
+  predictions in the two tests, without a correct warning. Effect, recovery,
+  independent coverage and full restoration passed. The earlier aborted attempt
+  is retained separately. [Protocol and results](CCT-10_FRESH_COMPARISON.md)
+
 - **CCT-03/04/10 coverage and calibration:** 70,200 independently reconciled
   healthy SERVER calls; 59 qualifying healthy windows for each of ten services;
   training-only native/reference thresholds frozen before reserved faults.
@@ -153,4 +160,4 @@ Maitreya installed the pinned native Chaos Mesh 2.8.8 controller/daemon and cons
 
 ### November 28 saved-run demo and independent review
 
-Merul packaged the final delay trial and independently verified the November 25 replay and paired overhead arithmetic. The public demo covers the verified graph, phase/control health timeline and recovery. The hash-checked, five-second service-label view requires the private November 28 handoff. The new 30-second candidate awaits joint review and fresh runs. [Reproduction and ownership](CCT-11_SAVED_RUN.md)
+Merul packaged the final delay trial and independently verified the November 25 replay and paired overhead arithmetic. The owner subsequently supplied the original hash-checked five-second labels in `data/recorded/`; the default public demo now includes the full service matrix and reproduces byte-for-byte. The new 30-second candidate has now been evaluated on fresh catalog/shipping runs with negative results; personal joint review is not implied. [Reproduction and ownership](CCT-11_SAVED_RUN.md)

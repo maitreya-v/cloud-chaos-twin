@@ -255,7 +255,8 @@ def forward(service, port, directory, processes):
     raise RuntimeError("Monitoring forward was not ready: " + service)
 
 
-def manifests(run, profile="original", mode="fault"):
+def manifests(run, profile="original", mode="fault", workers=12):
+    if workers not in (12,32):raise ValueError("Unsupported capture worker allowance")
     if profile not in ("original","balanced") or mode not in ("healthy","fault") or (profile=="original" and mode!="fault"):
         raise ValueError("unsupported pilot profile/mode")
     filename="balanced_capture.py" if profile=="balanced" else "fault_pilot_locust.py"
@@ -282,6 +283,7 @@ def manifests(run, profile="original", mode="fault"):
         container=pod["spec"]["containers"][0]
         container["command"]=["/bin/sh","-c","python -B -u /cct/capture.py; result=$?; echo $result >/results/exit-code; sleep 120"]
         container["env"].append({"name":"CCT_CAPTURE_MODE","value":mode})
+        container["env"].append({"name":"CCT_CAPTURE_WORKERS","value":str(workers)})
     return config, pod
 
 
@@ -446,7 +448,7 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
         if mode=="fault":
             save(directory / "fault.request.json", manifest)
             kube(["create", "--dry-run=server", "-f", "-"], manifest)
-        config, pod = manifests(run,profile,mode)
+        config, pod = manifests(run,profile,mode,workers)
         save(directory / "workload.json", pod)
         workload_source="workload/balanced_capture.py" if profile=="balanced" else "workload/fault_pilot_locust.py"
         save(directory / "source-hashes.json", {name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest()

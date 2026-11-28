@@ -26,6 +26,7 @@ from observability.reference_control import ReferenceSession
 from observability.signals import nanos
 from observability.coverage import reconcile
 from ingestion.contract import digest
+from chaos.scoped_target import ShippingScope
 
 
 def load(path):return json.loads(Path(path).read_text())
@@ -180,12 +181,14 @@ def main():
         receipt['prior_validation_source']=str(a.prior_validation.relative_to(ROOT))
     spec=importlib.util.spec_from_file_location("cct_capture",ROOT/"scripts/cct10_pilot.py")
     capture=importlib.util.module_from_spec(spec);spec.loader.exec_module(capture)
+    scope=ShippingScope(directory,plan["test"][-1]) if a.test_target=="shippingservice" else None
     try:
+        if scope:scope.install()
         reference.install();reference.connect();website_ready()
         def collect(run,mode,calibration=None):
             out=directory/"runs"/run
             observer=LiveWindows(calibration, near_limit=a.near_limit)
-            result=capture.run_protocol(run,out,profile="balanced",mode=mode,reference=reference,observer=observer)
+            result=capture.run_protocol(run,out,profile="balanced",mode=mode,reference=reference,observer=observer,target=fault_targets.get(run,"productcatalogservice"),workers=a.workers)
             receipt["runs"][run]={"passed":result["passed"],"coverage_review":result.get("coverage_review"),"error":result.get("error")}
             save(directory/"progress.json",receipt)
             if not result["passed"] or not result.get("coverage_review",{}).get("verified"):
@@ -213,7 +216,7 @@ def main():
                 for key in ('latency_limits_ms','sample_counts','calibration_sha256'):
                     if frozen[channel][key]!=retained[1][channel][key]:
                         raise ValueError('Retry changed healthy threshold values or training observations')
-            frozen['retry_scope']='unchanged healthy thresholds and observations; new reserved run IDs after a pre-injection aborted baseline'
+            frozen['retry_scope']='unchanged healthy thresholds and observations; fresh reserved run IDs with archived training provenance'
         save(directory/"calibration.frozen.json",frozen)
         if not retained and len(observer.frames)<3:raise ValueError("Healthy live coverage produced fewer than three timely verified frames")
         print("Training-only thresholds frozen for all ten services in both channels",flush=True)
@@ -223,14 +226,14 @@ def main():
             comparison=evaluate_labels(native,independent,run,frozen)
             save(out/"heldout-label-validation.json",comparison)
             evaluations=[evaluate(p,independent,frozen["native"],"independent Envoy upstream-completion ledger and HCM counters",
-                                  "productcatalogservice",frozen["independent_reference"]) for p in observer.predictions]
+                                  fault_targets[run],frozen["independent_reference"]) for p in observer.predictions]
             save(out/"prospective-evaluations.json",evaluations)
             if not evaluations:raise ValueError("No timely prospective decisions were recorded for "+run)
             save(out/"prospective-summary.json",aggregate(evaluations))
             if a.near_limit:
                 comparison = [evaluate(prediction, independent, frozen["native"],
                               "independent Envoy upstream-completion ledger and HCM counters",
-                              "productcatalogservice", frozen["independent_reference"], True)
+                              fault_targets[run], frozen["independent_reference"], True)
                               for prediction in observer.predictions]
                 save(out/"near-limit-evaluations.v2.json", comparison)
                 save(out/"near-limit-summary.v2.json", [row for row in aggregate(comparison)
@@ -242,7 +245,7 @@ def main():
     except BaseException as e:
         receipt["error"]=str(e);print("Validation stopped: "+str(e),flush=True)
     finally:
-        receipt["restoration_errors"]=reference.restore()
+        receipt["restoration_errors"]=(scope.restore() if scope else [])+reference.restore()
         try:website_ready();quiescent();receipt["frontend_recovered"]=True
         except Exception as e:receipt["restoration_errors"].append(str(e))
         receipt["passed"] &= not receipt["restoration_errors"]
