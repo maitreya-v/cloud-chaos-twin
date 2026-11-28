@@ -11,17 +11,18 @@ abort/ownership/recovery checks are unchanged. The updated admission manifest
 adds only this exact name/selector pair. Its live trial remains pending; a
 manifest and passing offline tests do not establish a measured result.
 
-With owner-authorized access and the reviewed admission rule installed:
+With owner-authorized access, the wrapper temporarily adds the reviewed shipping
+rule, checks two permitted and thirteen forbidden manifests using server dry
+runs, executes the trial and restores the original admission policy:
 
 ```sh
-python3 scripts/cct10_pilot.py --run-id cct-probe-shipping-UNIQUE \
-  --profile balanced --target-service shippingservice
+python3 scripts/shipping_trial.py --run-id cct-probe-shipping-UNIQUE
 ```
 
 Replace `UNIQUE` with a fresh lowercase DNS suffix. Run only after other
 experiments have restored the cluster. The runner records the target and actual
-fault interval in the receipt; `phase_latency(directory, 'shippingservice')`
-checks caller RPC effect/recovery from the captured traces. This additional
+fault interval in the receipt and checks caller RPC effect/recovery from the
+captured traces. Evidence is retained under `outputs/shipping/`. This additional
 target trial does not supply independently verified forecasting labels.
 
 `network-delay.example.yaml` remains the catalog starting template. Never infer

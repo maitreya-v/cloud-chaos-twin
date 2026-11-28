@@ -1,5 +1,6 @@
 import copy
 import gzip
+import io
 import importlib.util
 import json
 import tempfile
@@ -65,6 +66,16 @@ class PilotSafetyTests(unittest.TestCase):
         self.assertEqual([a for a in args if a.startswith("--request-timeout=")],
                          ["--request-timeout=0"])
         self.assertIn("--request-timeout=4s",pilot.KUBE)
+
+    def test_monitor_read_recovers_one_timeout_but_not_two(self):
+        with patch.object(pilot.request, 'urlopen', side_effect=[TimeoutError('transient'),
+                io.StringIO('{"status":"success"}')]) as read:
+            self.assertEqual(pilot.http('http://localhost', '/api'), {'status': 'success'})
+            self.assertEqual(read.call_count, 2)
+        with patch.object(pilot.request, 'urlopen', side_effect=TimeoutError('unavailable')) as read:
+            with self.assertRaises(TimeoutError):
+                pilot.http('http://localhost', '/api')
+            self.assertEqual(read.call_count, 2)
 
     def test_repeated_poll_is_not_a_second_failed_scrape(self):
         previous = {}

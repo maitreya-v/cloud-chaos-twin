@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from analytics.campaign_compare import summarize_evaluations
+from analytics.campaign_compare import summarize_evaluations, verify_evaluations
 from analytics.demo import BASE, SERVICES, fixture
 from analytics.evaluate import evaluate
 from analytics.forecast import predict
@@ -9,6 +9,16 @@ from analytics.health import fit
 
 
 class CampaignComparisonTests(unittest.TestCase):
+    def test_scores_must_reproduce_from_original_predictions_and_outcomes(self):
+        spans, windows, split = fixture()
+        cal = fit(windows, split, {'synthetic-train': [BASE, BASE+30000]})
+        p = predict(spans, windows, 'synthetic-test', SERVICES, BASE+30000, cal, near_limit=True)
+        saved = [evaluate(p, windows, cal, 'synthetic test fixture', allow_observed_pending=True)]
+        verify_evaluations([p], windows, cal, cal, saved)
+        saved[0]['forecasts'][0]['tp'] += 1
+        with self.assertRaisesRegex(ValueError, 'do not reproduce'):
+            verify_evaluations([p], windows, cal, cal, saved)
+
     def evaluations(self):
         spans, windows, split = fixture()
         cal = fit(windows, split, {'synthetic-train': [BASE, BASE+30000]})

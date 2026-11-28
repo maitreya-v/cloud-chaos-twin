@@ -6,8 +6,20 @@ import json
 from pathlib import Path
 from statistics import mean, median
 
+from analytics.evaluate import evaluate
+
 METHODS = {'no_additional', 'reverse_one_hop', 'reverse_reachable',
            'distance_weighted', 'temporal_risk', 'near_limit'}
+
+
+def verify_evaluations(predictions, outcomes, calibration, outcome_calibration,
+                       saved, root_target=None):
+    if not saved:
+        raise ValueError('No saved evaluations')
+    rebuilt = [evaluate(p, outcomes, calibration, saved[0]['outcome_source'],
+                        root_target, outcome_calibration, True) for p in predictions]
+    if rebuilt != saved:
+        raise ValueError('Saved evaluations do not reproduce from predictions and outcomes')
 
 
 def summarize_evaluations(evaluations):
@@ -70,6 +82,7 @@ def build(directory, source_root):
         if hashlib.sha256((source_root/name).read_bytes()).hexdigest() != expected:
             raise ValueError('Frozen implementation changed: '+name)
     frozen_at = dt.datetime.fromisoformat(plan['frozen_utc']).timestamp()
+    calibration = load(directory/'calibration.frozen.json')
     runs, hashes = [], {}
     for run in plan['split']['validation']+plan['split']['test']:
         folder = directory/'runs'/run
@@ -77,12 +90,18 @@ def build(directory, source_root):
         if not capture['passed'] or dt.datetime.fromisoformat(capture['started_at'].replace('Z', '+00:00')).timestamp() <= frozen_at:
             raise ValueError('Held-out capture failed or started before freeze')
         path = folder/'near-limit-evaluations.v2.json'
-        result = summarize_evaluations(load(path))
+        saved = load(path)
+        predictions = [json.loads(line) for line in (folder/'prospective-decisions.jsonl').read_text().splitlines()]
+        verify_evaluations(predictions, load(folder/'reference-service-windows.reviewed.json'),
+                           calibration['native'], calibration['independent_reference'], saved,
+                           'productcatalogservice')
+        result = summarize_evaluations(saved)
         if result['run_id'] != run or result['partition'] != ('test' if run in plan['split']['test'] else 'validation'):
             raise ValueError('Evaluation run or partition differs from plan')
         hashes[str(path.relative_to(directory))] = hashlib.sha256(path.read_bytes()).hexdigest()
         runs.append(result)
     return dict(schema_version='1.0', plan=plan, runs=runs, evaluation_sha256=hashes,
+                evaluations_reproduced_from_saved_predictions_and_outcomes=True,
                 note='Validation and test results remain separate. Signed warnings use actual emission times.')
 
 

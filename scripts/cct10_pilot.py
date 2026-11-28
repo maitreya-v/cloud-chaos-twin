@@ -72,8 +72,15 @@ def kjson(args, obj=None):
 
 
 def http(base, path):
-    with request.urlopen(base + path, timeout=3) as response:
-        return json.load(response)
+    # Remote port-forwards can lose a single read during otherwise healthy
+    # warm-up. A second bounded GET preserves the sensor; two failures stop it.
+    for attempt in range(2):
+        try:
+            with request.urlopen(base + path, timeout=3) as response:
+                return json.load(response)
+        except (OSError, ValueError):
+            if attempt:
+                raise
 
 
 def stream_command(args):
