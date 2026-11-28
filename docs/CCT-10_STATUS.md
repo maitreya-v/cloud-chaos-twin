@@ -6,6 +6,14 @@ replay now pass their technical checks. Teammate personal acceptance has not
 been recorded. The current forecasting baselines did not demonstrate successful
 advance warning in the separately scored final trial.
 
+The subsequent [fresh near-limit study](CCT-10_FRESH_COMPARISON.md) is now
+complete: one catalog validation, one catalog test and one shipping test passed
+effect, recovery and independent coverage checks. The fixed candidate and all
+five baselines have micro F1 0.0 at 30 seconds in every run. The candidate added
+one false prediction in the catalog test and six in the shipping test, with no
+correct warning. These are service/cutoff observations, not independent alarm
+incidents. Original campaign results below retain their original scope.
+
 ## Independent healthy capture and frozen thresholds
 
 Campaign `cct-validation-20261128-03` completed healthy training run

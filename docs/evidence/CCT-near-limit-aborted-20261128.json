@@ -1,0 +1,35 @@
+{
+  "campaign": "cct-validation-near-20261128-01",
+  "passed": false,
+  "scope": "retained failed reserved test; excluded from fresh retry results",
+  "error": "Pilot did not finish its full recovery protocol",
+  "workload_report": {
+    "arrival_schedule": "25 journeys over 2.8s per epoch-aligned 5s interval, then drain",
+    "ended_epoch": 1795898387.4555616,
+    "failures": 0,
+    "journeys": 1112,
+    "max_start_lag_ms": 16.577086998950108,
+    "measured_started_epoch": 1795898252.9979634,
+    "mode": "fault",
+    "phase": "complete",
+    "reason": "arrival backlog exceeds 500ms",
+    "requests": 3336,
+    "run_id": "cct-probe-cct10-test-20261128d-01",
+    "target_journeys_per_second": 5,
+    "warmup_started_epoch": 1795898132.9955316,
+    "worker_errors": 0,
+    "workers": 12
+  },
+  "fault": {
+    "injected_observed_ms": 1795898374918,
+    "request_completed_ms": 1795898373889,
+    "request_started_ms": 1795898373818,
+    "requested_at": "2026-11-28T20:39:33.817912Z",
+    "uid": "1adc5bdf-7b33-4a49-9ea4-086801a3b216"
+  },
+  "remaining_fault": false,
+  "remaining_workload": false,
+  "health_unchanged": true,
+  "restoration_errors": [],
+  "reason_for_new_protocol": "The 12-worker generator saturated during delayed journeys while arrivals remained fixed; the new maximum is 32, with unchanged arrival rate, backlog threshold, HTTP failure gate and container limits. Warning rule remains 0.8."
+}
