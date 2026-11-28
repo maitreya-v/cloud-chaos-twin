@@ -91,7 +91,7 @@ python3 -m pip install -r processing/requirements-verify.txt
 python3 -m observability.review_recorded
 ```
 
-The saved-run command rebuilds the final trial shown on the next page. The fixture command reproduces the graph ablation. The replay audit recomputes the paired overhead values and compares the healthy source records with Parquet. The CCT-11 guide explains how to verify the private five-second timeline and how outputs differ across runs.
+The saved-run command rebuilds the final trial shown on the next page. The fixture command reproduces the graph ablation. The replay audit recomputes the paired overhead values and compares the healthy source records with Parquet. All 210 handoff artifact hashes were verified on the shared PC. The exact 53-by-10 independent health-label matrix is published in docs/demo-detail; the CCT-11 guide explains its reproduction.
 
 ---
 

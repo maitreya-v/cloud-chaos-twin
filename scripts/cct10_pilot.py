@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Owner-run, bounded productcatalog delay pilot. Evidence is partial, not calibration.
+"""Owner-run, bounded catalog or shipping delay pilot. Evidence is partial, not calibration.
 
 Only creates its own disposable load pod/config and the admission-fenced 30s
 NetworkChaos. Requires the existing healthy Boutique, monitoring and Chaos Mesh.
@@ -43,6 +43,7 @@ join_helper = module("pilot_join", HANDOFF / "join_windows.py")
 KUBE = ["kubectl", "--kubeconfig", str(ROOT / ".local/kubeconfig"),
         "--context", "kind-cloud-chaos-twin", "--request-timeout=4s"]
 FAULT = "cct-productcatalog-delay"
+FAULT_TARGETS = {"productcatalogservice": FAULT, "shippingservice": "cct-shipping-delay"}
 NS = "cct-app"
 
 
@@ -82,11 +83,13 @@ def stream_command(args):
     return [a for a in KUBE if not a.startswith("--request-timeout=")] + ["--request-timeout=0"] + args
 
 
-def fault_manifest(run):
+def fault_manifest(run, target_service="productcatalogservice"):
+    if target_service not in FAULT_TARGETS:
+        raise ValueError("Unsupported fault target")
     return {"apiVersion": "chaos-mesh.org/v1alpha1", "kind": "NetworkChaos",
-            "metadata": {"name": FAULT, "namespace": NS, "annotations": {"cct.run_id": run}},
+            "metadata": {"name": FAULT_TARGETS[target_service], "namespace": NS, "annotations": {"cct.run_id": run}},
             "spec": {"action": "delay", "mode": "one", "direction": "to",
-                     "selector": {"namespaces": [NS], "labelSelectors": {"app": "productcatalogservice"}},
+                     "selector": {"namespaces": [NS], "labelSelectors": {"app": target_service}},
                      "delay": {"latency": "100ms", "jitter": "10ms", "correlation": "0"}, "duration": "30s"}}
 
 
@@ -365,7 +368,11 @@ def review_reference(directory,run,archive,requests,reference,measured_start,mea
     return result
 
 
-def run_protocol(run, directory=None, profile="original", mode="fault", reference=None, observer=None):
+def run_protocol(run, directory=None, profile="original", mode="fault", reference=None, observer=None,
+                 target_service="productcatalogservice"):
+    if target_service not in FAULT_TARGETS:
+        raise ValueError("Unsupported fault target")
+    fault_name=FAULT_TARGETS[target_service]
     if not re.fullmatch(r"cct-probe-[a-z0-9-]{1,45}", run):
         raise ValueError("Use a unique cct-probe-* DNS label")
     directory = Path(directory) if directory is not None else ROOT / "outputs/experiments" / run
@@ -374,7 +381,7 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
                "actor": "owner-assisted controlled pilot", "passed": False, "fault": {}, "cleanup_errors": [],
                "protocol": {"users":5,"spawn_rate":1,"seed":42,"think_seconds":[1,10],"warmup_seconds":120,
                             "healthy_seconds":120,"fault_seconds":30,"recovery_seconds":120}}
-    receipt.update(profile=profile,mode=mode)
+    receipt.update(profile=profile,mode=mode,target_service=target_service if mode=="fault" else None)
     if profile=="balanced":
         receipt["protocol"]={"workers":12,"seed":42,"target_journeys_per_second":5,"warmup_seconds":120,
             "arrival_schedule":"25 journeys over 2.8s per epoch-aligned 5s interval, then drain",
@@ -415,7 +422,7 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
             raise RuntimeError("Monitoring targets must both be up before starting")
         if not http(jaeger, "/api/services").get("data"):
             raise RuntimeError("Jaeger has no service data")
-        manifest = fault_manifest(run)
+        manifest = fault_manifest(run,target_service)
         if mode=="fault":
             save(directory / "fault.request.json", manifest)
             kube(["create", "--dry-run=server", "-f", "-"], manifest)
@@ -539,7 +546,7 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
                         if not recovered.wait(45):
                             abort.set()
                             try:
-                                owned_delete("networkchaos",FAULT,run)
+                                owned_delete("networkchaos",fault_name,run)
                             except Exception:
                                 pass  # Main finally retries and records cleanup errors.
                     threading.Thread(target=watchdog,daemon=True).start()
@@ -547,9 +554,9 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
                     receipt["fault"]["uid"] = created["metadata"]["uid"]
                     receipt["fault"]["request_completed_ms"] = ms()
                     save(directory/"fault.created.json",created)
-                    print("Fault requested: productcatalogservice outgoing 100ms ±10ms, 30s",flush=True)
+                    print("Fault requested: "+target_service+" outgoing 100ms ±10ms, 30s",flush=True)
                 if fault_attempted and not recovered.is_set():
-                    obj = kjson(["-n",NS,"get","networkchaos",FAULT,"-o","json"])
+                    obj = kjson(["-n",NS,"get","networkchaos",fault_name,"-o","json"])
                     faultout.write(json.dumps({"observed_ms":ms(),"object":obj})+"\n")
                     cond = {c["type"]:c["status"] for c in obj.get("status",{}).get("conditions",[])}
                     if cond.get("AllInjected") == "True" and "injected_observed_ms" not in receipt["fault"]:
@@ -586,7 +593,7 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
         save(directory/"phases.json",phases)
         if fault_attempted:
             try:
-                owned_delete("networkchaos",FAULT,run)
+                owned_delete("networkchaos",fault_name,run)
             except Exception as exc:
                 receipt["cleanup_errors"].append("fault: "+str(exc))
         if workload_attempted:
@@ -633,7 +640,7 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
         try:
             # Wait for normal finalizer cleanup, never remove finalizers.
             for _ in range(15):
-                remaining = kjson(["-n",NS,"get","networkchaos",FAULT,"--ignore-not-found","-o","json"])
+                remaining = kjson(["-n",NS,"get","networkchaos",fault_name,"--ignore-not-found","-o","json"])
                 own = kjson(["-n",NS,"get","pod",run,"--ignore-not-found","-o","json"])
                 if not remaining and not own:
                     break
@@ -658,8 +665,9 @@ def main():
     parser.add_argument("--run-id",required=True)
     parser.add_argument("--profile",choices=("original","balanced"),default="original")
     parser.add_argument("--mode",choices=("fault","healthy"),default="fault")
+    parser.add_argument("--target-service",choices=tuple(FAULT_TARGETS),default="productcatalogservice")
     args=parser.parse_args()
-    result=run_protocol(args.run_id,profile=args.profile,mode=args.mode)
+    result=run_protocol(args.run_id,profile=args.profile,mode=args.mode,target_service=args.target_service)
     return 0 if result["passed"] else 1
 
 

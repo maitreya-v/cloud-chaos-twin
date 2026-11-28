@@ -1,8 +1,31 @@
 # Fault experiments · Komalika
 
-The host's Chaos Mesh 2.8.8 installation and Komalika's initial bounded NetworkChaos permissions are ready. Runtime injection/recovery passed on an isolated canary. Follow the [setup record and pilot commands](../docs/CCT-07_CHAOS_SETUP.md). The three recorded Boutique trials and the experiment runner remain to be completed.
+The pinned Chaos Mesh 2.8.8 stack passed the isolated canary and three recorded
+catalog-delay trials, including effect, automatic recovery and cleanup. See the
+[measured results](../docs/CCT-10_STATUS.md) and [setup record](../docs/CCT-07_CHAOS_SETUP.md).
 
-First output: one controlled fault with verified effect, observed start/end timestamps, cleanup, and recovery, repeated three times. `network-delay.example.yaml` is the admitted 30-second starting template. It has not been automatically applied to Boutique; calibrate and record its actual effect in the reserved test window.
+The bounded runner also supports `--target-service shippingservice`. This
+selects only the shipping pod and uses its own `cct-shipping-delay` resource.
+The single-pod, outgoing 100 ms delay, 10 ms jitter, 30-second duration and all
+abort/ownership/recovery checks are unchanged. The updated admission manifest
+adds only this exact name/selector pair. Its live trial remains pending; a
+manifest and passing offline tests do not establish a measured result.
+
+With owner-authorized access and the reviewed admission rule installed:
+
+```sh
+python3 scripts/cct10_pilot.py --run-id cct-probe-shipping-UNIQUE \
+  --profile balanced --target-service shippingservice
+```
+
+Replace `UNIQUE` with a fresh lowercase DNS suffix. Run only after other
+experiments have restored the cluster. The runner records the target and actual
+fault interval in the receipt; `phase_latency(directory, 'shippingservice')`
+checks caller RPC effect/recovery from the captured traces. This additional
+target trial does not supply independently verified forecasting labels.
+
+`network-delay.example.yaml` remains the catalog starting template. Never infer
+an observed fault effect from the configured delay alone.
 
 Confirm Chaos Mesh permissions, container runtime/socket settings, target labels, and healthy workload first. The selector must match only the intended testbed pod. Inspect which traffic the chosen NetworkChaos settings affect and record that mechanism. Tune severity during the pilot rather than assuming 100 ms produces a cascade.
 

@@ -31,7 +31,7 @@ from ingestion.contract import digest
 def load(path):return json.loads(Path(path).read_text())
 
 
-def phase_latency(directory):
+def phase_latency(directory, target_service="productcatalogservice"):
     receipt=load(directory/"receipt.json");fault=receipt["fault"]
     start,end=[nanos(v)/1e9 for v in receipt["measurement_interval_utc"]]
     intervals={"healthy":(start,fault["request_started_ms"]/1000),
@@ -43,7 +43,7 @@ def phase_latency(directory):
         if not trace:continue
         spans={s["spanID"]:s for s in trace["spans"]}
         for span in spans.values():
-            if trace["processes"][span["processID"]]["serviceName"]!="productcatalogservice":continue
+            if trace["processes"][span["processID"]]["serviceName"]!=target_service:continue
             tags={t["key"]:t["value"] for t in span.get("tags",[])}
             if tags.get("span.kind")!="server":continue
             refs=[r for r in span.get("references",[]) if r["refType"]=="CHILD_OF"]
@@ -57,7 +57,7 @@ def phase_latency(directory):
     base,during,recovered=(result[k] for k in ("healthy","injection_observed","recovery"))
     result["effect_and_recovery_passed"]=(min(v["n"] for v in (base,during,recovered))>=20 and
         during["median_ms"]>=base["median_ms"]+50 and recovered["median_ms"]<=max(base["median_ms"]*3,base["median_ms"]+10))
-    result["scope"]="caller RPC to productcatalog; observed phase bounds, boundary-crossing calls excluded"
+    result["scope"]="caller RPC to "+target_service+"; observed phase bounds, boundary-crossing calls excluded"
     save(directory/"phase-latency.json",result)
     return result
 

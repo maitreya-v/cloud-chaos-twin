@@ -103,3 +103,12 @@ pilot and workload sources. These are collection changes; the 0.8 near-limit
 rule, thirty-second horizon, healthy thresholds and observed-pending-v2 outcome
 policy are unchanged. New reserved IDs keep this retry separate from the failed
 attempt.
+
+The second remote attempt, `cct-validation-20261128-near02`, stopped during
+reference installation after adservice's template changed outside the session.
+Kubernetes permissions were revoked during cleanup. No workload or fault was
+started. Its [failed receipt](evidence/CCT-10-access-interruption-20261128.json)
+records the interruption separately; it provides no forecast evaluation.
+Recovery must use the saved original templates and ownership checks. Do not
+start another campaign until cleanup has completed and exclusive experiment
+access is restored.

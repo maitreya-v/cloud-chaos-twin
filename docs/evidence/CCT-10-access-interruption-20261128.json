@@ -1,0 +1,51 @@
+{
+  "artifact_sha256": {
+    "external-restoration-verification.json": "1f99cbf207a1da61e728eb66dc951136d9c0654f3792a11629db2500ede4aed7",
+    "near-limit-plan.json": "241de06d876f2db03add83f01a20787182714402c52bc52eae7163d088d39397",
+    "receipt.json": "8e60a3b9348ac9562fe6af75086cf3123a227755af3efcdbdf07365c35e17c7b",
+    "reference-restoration.json": "aa39ff431f137f1d262d53afe9819960dea3ae76581dd574865f69557099e6fd",
+    "reference-state.json": "3fa3283fcd3ca4fa3d69986c9a20c22bdf4621d2a8ed3626684d4bcb89f66d96"
+  },
+  "automatic_restoration_error_count": 12,
+  "campaign": "cct-validation-20261128-near02",
+  "error": "Application template changed outside reference session: adservice",
+  "experiment_access": "Kubernetes revoked deployment patch, ConfigMap read and cluster pod-list permissions during cleanup",
+  "external_restoration_verification": {
+    "all_application_pods_ready": true,
+    "application_pod_count": 11,
+    "deployment_templates_match_original": {
+      "adservice": true,
+      "cartservice": true,
+      "checkoutservice": true,
+      "currencyservice": true,
+      "emailservice": true,
+      "frontend": true,
+      "paymentservice": true,
+      "productcatalogservice": true,
+      "recommendationservice": true,
+      "shippingservice": true
+    },
+    "reference_containers_remaining": 0,
+    "restoration_actor": "external; not attributed to a person",
+    "service_ports_match_original": {
+      "adservice": true,
+      "cartservice": true,
+      "checkoutservice": true,
+      "currencyservice": true,
+      "emailservice": true,
+      "frontend": true,
+      "frontend-external": true,
+      "paymentservice": true,
+      "productcatalogservice": true,
+      "recommendationservice": true,
+      "shippingservice": true
+    },
+    "verified_utc": "2026-11-28T21:38:37.641261+00:00"
+  },
+  "finished_at": "2026-11-28T21:35:53.435445+00:00",
+  "passed": false,
+  "recovery_status": "Original deployment templates and service ports restored externally; all 11 application pods Ready, no reference containers",
+  "stage": "reference installation; before workload or fault injection",
+  "used_for_forecast_scores": false,
+  "used_for_training": false
+}

@@ -1,5 +1,8 @@
 import copy
+import gzip
 import importlib.util
+import json
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -14,6 +17,49 @@ summary_spec.loader.exec_module(summary)
 
 
 class PilotSafetyTests(unittest.TestCase):
+    def test_effect_check_reads_the_requested_target(self):
+        from scripts.validate_cct10 import phase_latency
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            receipt = {'measurement_interval_utc': ['1970-01-01T00:00:00Z', '1970-01-01T00:01:30Z'],
+                       'fault': {'request_started_ms': 20000, 'injected_observed_ms': 20000,
+                                 'recovered_observed_ms': 50000}}
+            (directory/'receipt.json').write_text(json.dumps(receipt))
+            with gzip.open(directory/'traces.jsonl.gz', 'wt') as out:
+                for target in ('productcatalogservice', 'shippingservice'):
+                    for start in (1, 21, 61):
+                        for index in range(20):
+                            stamp = (start+index/10)*1000000
+                            delay = 100000 if target == 'shippingservice' and start == 21 else 200
+                            trace = {'processes': {'caller': {'serviceName': 'frontend'},
+                                                   'server': {'serviceName': target}}, 'spans': [
+                                {'spanID': 'caller', 'processID': 'caller', 'startTime': stamp,
+                                 'duration': delay, 'tags': [{'key': 'span.kind', 'value': 'client'}]},
+                                {'spanID': 'server', 'processID': 'server',
+                                 'tags': [{'key': 'span.kind', 'value': 'server'}],
+                                 'references': [{'refType': 'CHILD_OF', 'spanID': 'caller'}]}]}
+                            out.write(json.dumps({'trace': trace})+'\n')
+            self.assertFalse(phase_latency(directory)['effect_and_recovery_passed'])
+            shipping = phase_latency(directory, 'shippingservice')
+            self.assertTrue(shipping['effect_and_recovery_passed'])
+            self.assertEqual(shipping['injection_observed'], {'n': 20, 'median_ms': 100.0})
+
+    def test_second_target_preserves_bounded_fault_and_ownership(self):
+        catalog = pilot.fault_manifest("our-run")
+        shipping = pilot.fault_manifest("our-run", "shippingservice")
+        self.assertEqual(shipping['metadata']['name'], 'cct-shipping-delay')
+        self.assertEqual(shipping['metadata']['annotations'], {'cct.run_id': 'our-run'})
+        self.assertEqual(shipping['spec']['selector'],
+                         {'namespaces': ['cct-app'], 'labelSelectors': {'app': 'shippingservice'}})
+        for key in ('action', 'mode', 'direction', 'delay', 'duration'):
+            self.assertEqual(shipping['spec'][key], catalog['spec'][key])
+        with self.assertRaisesRegex(ValueError, 'Unsupported fault target'):
+            pilot.fault_manifest('our-run', 'redis-cart')
+        with patch.object(pilot, 'kube') as mutate:
+            with self.assertRaisesRegex(ValueError, 'Unsupported fault target'):
+                pilot.run_protocol('our-run', target_service='redis-cart')
+            mutate.assert_not_called()
+
     def test_streams_survive_beyond_the_short_read_timeout(self):
         args = pilot.stream_command(["logs","-f","test"])
         self.assertEqual([a for a in args if a.startswith("--request-timeout=")],
