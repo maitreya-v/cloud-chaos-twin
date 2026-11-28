@@ -14,15 +14,15 @@ Open `outputs/cct11-demo/index.html`. Compare the two generated files with `docs
 3. Read the control intervals and health-label totals. The independent rule raised one alarm before injection and zero after recovery plus 30 seconds. Over the trial the two label channels agreed on 16 affected and 478 healthy service-windows. Another 36 had unknown labels in at least one channel.
 4. Compare the five forecasts at 30 seconds. All scored F1 0.0 under the supplementary policy frozen before this trial. Mean scorable coverage was 86.7%.
 
-### Five-second view from the team's handoff
+### Verified five-second service labels
 
-The public receipt omits the individual five-second label assignments. For the service-by-service timeline, use the extracted `cct-validation-20261128-04` folder from the November 28 handoff. The November 25 shopping outputs ZIP predates this campaign.
+The exact [label file](../data/recorded/cct-validation-20261128-04/runs/cct-probe-cct10-test-20261128c-02/heldout-label-validation.json) is now included in this repository. Its original SHA-256 is `996b33aaf1ab3a97be23790572e529550f70e61e11e430d02e65b30276f6f025`, matching the already published campaign manifest. It contains all 53 five-second windows and ten services, with unknowns retained. The default demo command checks that hash and displays the detailed timeline, so teammates need no private archive.
 
 ```sh
-python3 -m analytics.saved_run --campaign-dir /path/to/cct-validation-20261128-04 --output outputs/cct11-detail
+python3 -m analytics.saved_run --output outputs/cct11-detail
 ```
 
-The command reads just `runs/cct-probe-cct10-test-20261128c-02/heldout-label-validation.json`, checks the SHA-256 against the published campaign manifest and displays the independent labels, including unknowns. A teammate can supply just that file under the same relative path. The public reproduction covers the fault, verified graph, phase and control timeline, and recovery. Reproduction of the detailed label matrix with the original handoff remains pending on Merul's side.
+The label bundle root is `data/recorded/cct-validation-20261128-04`. An extracted original handoff remains supported with `--campaign-dir /path/to/cct-validation-20261128-04`; it must match the same hash. The public reproduction now covers the exact service labels as well as the fault, verified graph, phase/control timeline and recovery. This owner independently reproduced both generated files byte-for-byte; Merul's personal confirmation of the newly shared timeline is not implied.
 
 ### What the missed forecasts tell us
 
