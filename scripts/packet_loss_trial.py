@@ -6,6 +6,7 @@ from collections import defaultdict
 import gzip
 import hashlib
 import json
+import re
 from pathlib import Path
 import statistics
 import subprocess
@@ -78,12 +79,13 @@ def admission_checks(run):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--session-id',required=True)
-    p.add_argument('--training',type=Path,required=True);a=p.parse_args()
+    p.add_argument('--training',type=Path,required=True);p.add_argument('--campaign',default='20261129');a=p.parse_args()
     if not a.session_id.startswith('cct-loss-'):raise ValueError('Use a unique cct-loss-* session')
+    if not re.fullmatch(r'[a-z0-9]{8,14}',a.campaign):raise ValueError('Use a unique short campaign identifier')
     directory=ROOT/'outputs/packet-loss'/a.session_id;directory.mkdir(parents=True,exist_ok=False)
     lock=load(ROOT/'configs/reference.local.lock.json')
     _,calibration=retained_training(a.training.resolve(),lock['image'])
-    runs=['cct-probe-loss-20261129-01','cct-probe-loss-20261129-02']
+    runs=[f'cct-probe-loss-{a.campaign}-{i:02d}' for i in (1,2)]
     source=subprocess.check_output(['git','rev-parse','HEAD'],text=True,cwd=ROOT).strip()
     plan={'frozen_at':pilot.utc(),'source_revision':source,'runs':runs,'partitions':{r:'held-out-test' for r in runs},
         'training_source':str(a.training),'mechanism':'outgoing packet loss','target':'productcatalogservice',
@@ -95,7 +97,8 @@ def main():
             'scripts/packet_loss_trial.py','chaos/loss_scope.py','scripts/cct10_pilot.py','analytics/forecast.py',
             'analytics/evaluate.py','analytics/health.py','observability/live_windows.py','workload/balanced_capture.py')}}
     pilot.save(directory/'plan.frozen.json',plan);pilot.save(directory/'calibration.frozen.json',calibration)
-    reference=ReferenceSession(directory,a.session_id,lock['image'])
+    original=load(a.training.resolve().parent.parent/'reference-state.json')['original_deployments']
+    reference=ReferenceSession(directory,a.session_id,lock['image'],original)
     scope=LossScope(directory);scope.runs=runs
     receipt={'session_id':a.session_id,'passed':False,'runs':{},'restoration_errors':[],'plan_sha256':hashlib.sha256((directory/'plan.frozen.json').read_bytes()).hexdigest()}
     try:
@@ -115,6 +118,7 @@ def main():
             evaluations=[evaluate(prediction,independent,calibration['native'],
                 'independent Envoy ledger and HCM counters','productcatalogservice',calibration['independent_reference'],True)
                 for prediction in observer.predictions]
+            if not evaluations:raise ValueError('No timely prospective observations; forecast assessment is incomplete')
             pilot.save(out/'near-limit-evaluations.v2.json',evaluations)
             summary=[v for v in aggregate(evaluations) if v['horizon_ms']==30000]
             pilot.save(out/'near-limit-summary.v2.json',summary)
