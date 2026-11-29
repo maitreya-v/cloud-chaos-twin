@@ -1,0 +1,1081 @@
+{
+  "schema_version": "1.0",
+  "plan": {
+    "comparators": "all five existing methods",
+    "fault_targets": {
+      "cct-probe-cct10-test-20261128k-01": "productcatalogservice",
+      "cct-probe-cct10-test-20261128k-02": "productcatalogservice",
+      "cct-probe-cct10-validation-20261128k-01": "productcatalogservice"
+    },
+    "frozen_utc": "2026-11-29T00:09:30.031654+00:00",
+    "horizon_ms": 30000,
+    "implementation_sha256": {
+      "analytics/evaluate.py": "40786e5af45936a6ada4724aba30a5a5aacf1d3157573ef51e02e272458246b8",
+      "analytics/forecast.py": "4781eca1e023a2d3eb7eb5d416726dbdd900c10dd05b21749f735d18cb090223",
+      "analytics/health.py": "6e8988e6c1bd32f17071721423ad5402383e67f1ec9dd2b9ffda2b89a9020942",
+      "observability/coverage.py": "89011af572e6acaf3ea8ef2e0d92ddc03a2e6df4752f631bb3e82fe8eec561d8",
+      "observability/live_windows.py": "9451d44ca009d32e007fe02024c3ae39038db085ee3bfcf70628eecd8440ab15",
+      "observability/reference_control.py": "bed615f3be64a511d9f90a521af111192e67e2739a0f8fbde0a7d46587cc53df",
+      "scripts/cct10_pilot.py": "8a8b2910f0943c0343e779b23c751b773d97142f8382a00eee8aea20e59ba179",
+      "scripts/validate_cct10.py": "1725c49497b76208407013aaa5240ce92634a3fc945b2a669548b09f9836ca5f",
+      "workload/balanced_capture.py": "083f6037021042568193bc50483ce85ab0b2c8089b5dddb0e6e264af67b0b961"
+    },
+    "max_workers": 24,
+    "method": "near_limit",
+    "outcome_policy": "observed-pending-v2",
+    "prior_validation_evaluations_sha256": null,
+    "prior_validation_source": null,
+    "score_threshold": 0.8,
+    "split": {
+      "test": [
+        "cct-probe-cct10-test-20261128k-01",
+        "cct-probe-cct10-test-20261128k-02"
+      ],
+      "train": [
+        "cct-probe-cct10-train-20261128b-01"
+      ],
+      "validation": [
+        "cct-probe-cct10-validation-20261128k-01"
+      ]
+    },
+    "test_only_retry": false
+  },
+  "runs": [
+    {
+      "run_id": "cct-probe-cct10-validation-20261128k-01",
+      "partition": "validation",
+      "methods": [
+        {
+          "method": "distance_weighted",
+          "decisions": 53,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 452,
+          "eligible_service_cutoffs": 512,
+          "pooled_coverage": 0.8828125,
+          "empty_empty_cutoffs": 48,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.8867924528301887
+        },
+        {
+          "method": "near_limit",
+          "decisions": 53,
+          "tp": 0,
+          "fp": 1,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 452,
+          "eligible_service_cutoffs": 512,
+          "pooled_coverage": 0.8828125,
+          "empty_empty_cutoffs": 47,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.8867924528301887
+        },
+        {
+          "method": "no_additional",
+          "decisions": 53,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 452,
+          "eligible_service_cutoffs": 512,
+          "pooled_coverage": 0.8828125,
+          "empty_empty_cutoffs": 48,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.8867924528301887
+        },
+        {
+          "method": "reverse_one_hop",
+          "decisions": 53,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 452,
+          "eligible_service_cutoffs": 512,
+          "pooled_coverage": 0.8828125,
+          "empty_empty_cutoffs": 48,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.8867924528301887
+        },
+        {
+          "method": "reverse_reachable",
+          "decisions": 53,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 452,
+          "eligible_service_cutoffs": 512,
+          "pooled_coverage": 0.8828125,
+          "empty_empty_cutoffs": 48,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.8867924528301887
+        },
+        {
+          "method": "temporal_risk",
+          "decisions": 53,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 452,
+          "eligible_service_cutoffs": 512,
+          "pooled_coverage": 0.8828125,
+          "empty_empty_cutoffs": 48,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.8867924528301887
+        }
+      ],
+      "horizon_ms": 30000,
+      "outcome_policy": "observed-pending-v2",
+      "counting_unit": "service/cutoff instances; overlapping horizons may count one onset repeatedly",
+      "full_uncached_raw_reconciliation_reproduced": true,
+      "matched_server_calls": 65160,
+      "complete_measured_service_windows": 530,
+      "http_requests": 5430,
+      "http_failures": 0,
+      "phase_effect_and_recovery": {
+        "effect_and_recovery_passed": true,
+        "healthy": {
+          "median_ms": 0.262,
+          "n": 5417
+        },
+        "injection_observed": {
+          "median_ms": 108.32650000000001,
+          "n": 1314
+        },
+        "recovery": {
+          "median_ms": 0.265,
+          "n": 5462
+        },
+        "scope": "caller RPC to productcatalogservice; observed phase bounds, boundary-crossing calls excluded"
+      },
+      "run_receipt_sha256": "6e1c917534c0cedad86fb2b14262844f7b33b0171f1fcf922f7be28db31f8e03",
+      "source_commit": "a3f1acdb119ef8ab1315c8824bec3f0d33fee172",
+      "artifact_sha256": {
+        "receipt.json": "6e1c917534c0cedad86fb2b14262844f7b33b0171f1fcf922f7be28db31f8e03",
+        "protocol.json": "011697e92478eca9f3fdf7d4181818b43649e085b4da2bbfdf9dd708911257b5",
+        "near-limit-evaluations.v2.json": "247bb404c59f426a2db15d96532fadde4fa5941e2bf8185b56489497e0715357",
+        "near-limit-summary.v2.json": "4efeb33ae3254d84780ac1fca485301857fac1db5a0f330f22a7e0a33597fb1e",
+        "prospective-evaluations.json": "b6ce34c63b0c58cfd2b1ac7dd8cdffd82f7aba9ab1f62642fcbe66a465949308",
+        "prospective-decisions.jsonl": "7e55572d2f66f8d851d8c603b235a12fdbf6a497981532f0c0c72e7bf1b6b3bb",
+        "reference-service-windows.reviewed.json": "18eae045741475051e446ebd64cd3dd46fca2e7da6925f3637fd61cd90891c19",
+        "service-windows.reviewed.json": "5665e9cf3528baa09d50af408301ce14d880bcd13c7bbfd0bf34c5324c823c96",
+        "heldout-label-validation.json": "51234c4be13844beb3d831b09b1822ffbcf4dbb399f217d38e13972f163319c4",
+        "phase-latency.json": "890811d3adef4ba232bf12a2aa0de9704c9c2df339456cb0e7b4ad75595fd52c",
+        "coverage-review.json": "c0a4ed33e775e0ae9bcf0d14f22ba6fd5624f9a3e0ce76d0e2537c3a2f661d2c",
+        "reference-pairs.jsonl": "b3db96631a1575067dc3965acd8a2fc260383aaa883dbac7a5b321a985a9a2b5",
+        "live-frame-proofs.jsonl": "f685f9b6850397a703ca4ca59e06a59e42617cb1246abc48345f10935f759517",
+        "live-observation-summary.json": "319ec490bc3bdd5f9b88ffa0d3cac1a144468b349d64cb7f00652bc163ac312b",
+        "source-hashes.json": "396d9af0cc2b3b2aa7e09ed71b03f33b4626c2792c0dc5dcb2682383081ade17"
+      },
+      "missed_onset_diagnostics": [
+        {
+          "cutoff_ms": 1795911408585,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.2997389520790602,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.24453058860223678,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.344640434192673,
+              "state": "healthy"
+            }
+          ]
+        },
+        {
+          "cutoff_ms": 1795911413545,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.31992355025172475,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.4424542173506215,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.5166214382632293,
+              "state": "healthy"
+            }
+          ]
+        },
+        {
+          "cutoff_ms": 1795911418597,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.3291068431847846,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.2614400926792318,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.5033921302578019,
+              "state": "healthy"
+            }
+          ]
+        },
+        {
+          "cutoff_ms": 1795911423562,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.27955435390639566,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.2496101234237847,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.3378561736770692,
+              "state": "healthy"
+            }
+          ]
+        },
+        {
+          "cutoff_ms": 1795911429447,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.2622133134439679,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.2795972018001158,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.30257801899592945,
+              "state": "healthy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": "cct-probe-cct10-test-20261128k-01",
+      "partition": "test",
+      "methods": [
+        {
+          "method": "distance_weighted",
+          "decisions": 53,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 449,
+          "eligible_service_cutoffs": 511,
+          "pooled_coverage": 0.8786692759295499,
+          "empty_empty_cutoffs": 48,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.8814016172506739
+        },
+        {
+          "method": "near_limit",
+          "decisions": 53,
+          "tp": 0,
+          "fp": 1,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 449,
+          "eligible_service_cutoffs": 511,
+          "pooled_coverage": 0.8786692759295499,
+          "empty_empty_cutoffs": 47,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.8814016172506739
+        },
+        {
+          "method": "no_additional",
+          "decisions": 53,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 449,
+          "eligible_service_cutoffs": 511,
+          "pooled_coverage": 0.8786692759295499,
+          "empty_empty_cutoffs": 48,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.8814016172506739
+        },
+        {
+          "method": "reverse_one_hop",
+          "decisions": 53,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 449,
+          "eligible_service_cutoffs": 511,
+          "pooled_coverage": 0.8786692759295499,
+          "empty_empty_cutoffs": 48,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.8814016172506739
+        },
+        {
+          "method": "reverse_reachable",
+          "decisions": 53,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 449,
+          "eligible_service_cutoffs": 511,
+          "pooled_coverage": 0.8786692759295499,
+          "empty_empty_cutoffs": 48,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.8814016172506739
+        },
+        {
+          "method": "temporal_risk",
+          "decisions": 53,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 449,
+          "eligible_service_cutoffs": 511,
+          "pooled_coverage": 0.8786692759295499,
+          "empty_empty_cutoffs": 48,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.8814016172506739
+        }
+      ],
+      "horizon_ms": 30000,
+      "outcome_policy": "observed-pending-v2",
+      "counting_unit": "service/cutoff instances; overlapping horizons may count one onset repeatedly",
+      "full_uncached_raw_reconciliation_reproduced": true,
+      "matched_server_calls": 64800,
+      "complete_measured_service_windows": 530,
+      "http_requests": 5400,
+      "http_failures": 0,
+      "phase_effect_and_recovery": {
+        "effect_and_recovery_passed": true,
+        "healthy": {
+          "median_ms": 0.262,
+          "n": 5400
+        },
+        "injection_observed": {
+          "median_ms": 105.40950000000001,
+          "n": 1350
+        },
+        "recovery": {
+          "median_ms": 0.265,
+          "n": 5400
+        },
+        "scope": "caller RPC to productcatalogservice; observed phase bounds, boundary-crossing calls excluded"
+      },
+      "run_receipt_sha256": "c70c7ee9d0a189336b782b3d196bca56fb06d4ee4dc1f9e4c9f96e7571cfc9de",
+      "source_commit": "a3f1acdb119ef8ab1315c8824bec3f0d33fee172",
+      "artifact_sha256": {
+        "receipt.json": "c70c7ee9d0a189336b782b3d196bca56fb06d4ee4dc1f9e4c9f96e7571cfc9de",
+        "protocol.json": "0c755fed5f502547f16c1918d3b4417e793a175fbe18e13b6b7498b54fd7fabf",
+        "near-limit-evaluations.v2.json": "cf49b78582eabf90cc040dc258bdf6e273f1f650256401f049056b932f6c9c56",
+        "near-limit-summary.v2.json": "f93cfa89327bda22f53b1cf8fac3d9aef27fdfa6453f4d1b118a94bd31b3eaeb",
+        "prospective-evaluations.json": "5b6e82c804ea27098c3abb12cda12e1e26bfe52260495bac9b03bf5084806170",
+        "prospective-decisions.jsonl": "28ab8715adc938f879e0e07c0f50deda3c7ee629bad0f970c430ef4cefbca9cf",
+        "reference-service-windows.reviewed.json": "bf53fcc2f6733886923cb00a66134b1368cdf4691c021437c187c1f6067eea86",
+        "service-windows.reviewed.json": "d376ef81cfbe654c6fe5606c996862f9549798ed38e8cd4378368145f95d1873",
+        "heldout-label-validation.json": "ea22d73b9dffc29864184b9a4e6a5c9cbb58ff434ae48ad9e6b370d18fa98375",
+        "phase-latency.json": "c5ecf82ee5402c3d2f3695f472ed9499e1805a1fe9a2f8b4b37601b08ca04a2d",
+        "coverage-review.json": "76cd51b444e611c0ab7e88444ae97c55585e6f3bc3680531ac0e99fbf732ed38",
+        "reference-pairs.jsonl": "00a628a4fc84b5a5e6f5de683365d4e80477cb6278e0a9f3ee54c0077bcef501",
+        "live-frame-proofs.jsonl": "87c68e87f1400b0f5f5a5ebca4bc0ecc12303b6498b59efa42d0a0d4244a2ea7",
+        "live-observation-summary.json": "77292e885b32ed408708ade94fcf8ab5fb45c74adc65bc4486b25f32fc603670",
+        "source-hashes.json": "396d9af0cc2b3b2aa7e09ed71b03f33b4626c2792c0dc5dcb2682383081ade17"
+      },
+      "missed_onset_diagnostics": [
+        {
+          "cutoff_ms": 1795911858405,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.29731493567033374,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.2835850822082609,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.46506105834464045,
+              "state": "healthy"
+            }
+          ]
+        },
+        {
+          "cutoff_ms": 1795911863552,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.3087823979116166,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.2528182506794992,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.3792401628222524,
+              "state": "healthy"
+            }
+          ]
+        },
+        {
+          "cutoff_ms": 1795911868568,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.2909752004475107,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.24141157599251437,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.2737449118046133,
+              "state": "healthy"
+            }
+          ]
+        },
+        {
+          "cutoff_ms": 1795911873600,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.3175461495431661,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.2921623668849975,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.2900271370420624,
+              "state": "healthy"
+            }
+          ]
+        },
+        {
+          "cutoff_ms": 1795911879479,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.2715364534775312,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.22652943011183885,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.40705563093622793,
+              "state": "healthy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": "cct-probe-cct10-test-20261128k-02",
+      "partition": "test",
+      "methods": [
+        {
+          "method": "distance_weighted",
+          "decisions": 51,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 440,
+          "eligible_service_cutoffs": 490,
+          "pooled_coverage": 0.8979591836734694,
+          "empty_empty_cutoffs": 46,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.9019607843137255
+        },
+        {
+          "method": "near_limit",
+          "decisions": 51,
+          "tp": 1,
+          "fp": 3,
+          "fn": 14,
+          "precision": 0.25,
+          "recall": 0.06666666666666667,
+          "micro_f1": 0.10526315789473684,
+          "mean_cutoff_f1": 0.07142857142857142,
+          "scorable_service_cutoffs": 440,
+          "eligible_service_cutoffs": 490,
+          "pooled_coverage": 0.8979591836734694,
+          "empty_empty_cutoffs": 44,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 1,
+          "late_warning_count": 0,
+          "signed_warning_ms": [
+            26318
+          ],
+          "median_signed_warning_ms": 26318,
+          "mean_cutoff_coverage": 0.9019607843137255
+        },
+        {
+          "method": "no_additional",
+          "decisions": 51,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 440,
+          "eligible_service_cutoffs": 490,
+          "pooled_coverage": 0.8979591836734694,
+          "empty_empty_cutoffs": 46,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.9019607843137255
+        },
+        {
+          "method": "reverse_one_hop",
+          "decisions": 51,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 440,
+          "eligible_service_cutoffs": 490,
+          "pooled_coverage": 0.8979591836734694,
+          "empty_empty_cutoffs": 46,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.9019607843137255
+        },
+        {
+          "method": "reverse_reachable",
+          "decisions": 51,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 440,
+          "eligible_service_cutoffs": 490,
+          "pooled_coverage": 0.8979591836734694,
+          "empty_empty_cutoffs": 46,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.9019607843137255
+        },
+        {
+          "method": "temporal_risk",
+          "decisions": 51,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "micro_f1": 0.0,
+          "mean_cutoff_f1": 0.0,
+          "scorable_service_cutoffs": 440,
+          "eligible_service_cutoffs": 490,
+          "pooled_coverage": 0.8979591836734694,
+          "empty_empty_cutoffs": 46,
+          "unscored_predictions": 0,
+          "unique_scorable_service_onsets": 3,
+          "positive_warning_count": 0,
+          "late_warning_count": 0,
+          "signed_warning_ms": [],
+          "median_signed_warning_ms": null,
+          "mean_cutoff_coverage": 0.9019607843137255
+        }
+      ],
+      "horizon_ms": 30000,
+      "outcome_policy": "observed-pending-v2",
+      "counting_unit": "service/cutoff instances; overlapping horizons may count one onset repeatedly",
+      "full_uncached_raw_reconciliation_reproduced": true,
+      "matched_server_calls": 65052,
+      "complete_measured_service_windows": 530,
+      "http_requests": 5421,
+      "http_failures": 0,
+      "phase_effect_and_recovery": {
+        "effect_and_recovery_passed": true,
+        "healthy": {
+          "median_ms": 0.263,
+          "n": 5400
+        },
+        "injection_observed": {
+          "median_ms": 107.48,
+          "n": 1327
+        },
+        "recovery": {
+          "median_ms": 0.266,
+          "n": 5436
+        },
+        "scope": "caller RPC to productcatalogservice; observed phase bounds, boundary-crossing calls excluded"
+      },
+      "run_receipt_sha256": "188fe002aa4a0977d7f594335ae05e2a16b15f7d76faa7deb17cd01769f6a12f",
+      "source_commit": "a3f1acdb119ef8ab1315c8824bec3f0d33fee172",
+      "artifact_sha256": {
+        "receipt.json": "188fe002aa4a0977d7f594335ae05e2a16b15f7d76faa7deb17cd01769f6a12f",
+        "protocol.json": "931c8bf09a05bcded399255b361ea930596294f30e1e14079a3fa930d9163fef",
+        "near-limit-evaluations.v2.json": "2e413c4240396e74861b77bf537e06a8c6ec810c100d141db6da7b00d7ae3ddf",
+        "near-limit-summary.v2.json": "faa281e8d89d117c0cccc72eaff69b655aab5855c4aa85e3727bcbf8b1d47009",
+        "prospective-evaluations.json": "9ac495255b032f7621a7f2d4d992c91d3a10f99f8541fde53bd50f5b5aac2ed5",
+        "prospective-decisions.jsonl": "d13474fa1fadf7edbb6b154aea84272e439eb10da5e3061b332954ba6af12d9b",
+        "reference-service-windows.reviewed.json": "2b8c3a907385d09aec8e674fa927a106e5986449f9463a0c03b1cdca0764835f",
+        "service-windows.reviewed.json": "202a7d95d725ddd4d939880c4dec1b2a5bccf3e09d272bf19a51e0d871923b85",
+        "heldout-label-validation.json": "59dc0e1cb5f6f460c6835215a2063e9b348dd860c5b4c8f52bceb9f0429e94ac",
+        "phase-latency.json": "115e3b0f36b0723da9078ec883199b76b1ded0d35a073e273b3940ba76fa387c",
+        "coverage-review.json": "a31b385f5452dbb82ca51cde32ca23597459b0351ecaf7ef6286ef9ebd876dce",
+        "reference-pairs.jsonl": "9acde6dc08e028001fdafd632a9abd138ee00f607de1f71b59eff525132f4a87",
+        "live-frame-proofs.jsonl": "a08e416f4463cd6703826e6af1e0582371842e9352e9cf87bc9e6a62a022db18",
+        "live-observation-summary.json": "f6d5b7b26ed40efc8c160425f94659b573a7bb8051e34cdd368d4093f3d2b794",
+        "source-hashes.json": "396d9af0cc2b3b2aa7e09ed71b03f33b4626c2792c0dc5dcb2682383081ade17"
+      },
+      "missed_onset_diagnostics": [
+        {
+          "cutoff_ms": 1795912303597,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.5618590341226926,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.39789687924016287,
+              "state": "healthy"
+            }
+          ]
+        },
+        {
+          "cutoff_ms": 1795912308566,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.2820249860152899,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.21997950363142182,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.32225237449118044,
+              "state": "healthy"
+            }
+          ]
+        },
+        {
+          "cutoff_ms": 1795912313421,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.27610479209397726,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.23791382613732567,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.324966078697422,
+              "state": "healthy"
+            }
+          ]
+        },
+        {
+          "cutoff_ms": 1795912318543,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.30896886071228785,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.24257006639041126,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.3975576662143826,
+              "state": "healthy"
+            }
+          ]
+        },
+        {
+          "cutoff_ms": 1795912324310,
+          "already_affected": [],
+          "missed": [
+            {
+              "service": "checkoutservice",
+              "current_score": 0.29158120454969233,
+              "state": "healthy"
+            },
+            {
+              "service": "frontend",
+              "current_score": 0.23163124359488482,
+              "state": "healthy"
+            },
+            {
+              "service": "recommendationservice",
+              "current_score": 0.3480325644504749,
+              "state": "healthy"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evaluation_sha256": {
+    "runs/cct-probe-cct10-validation-20261128k-01/near-limit-evaluations.v2.json": "247bb404c59f426a2db15d96532fadde4fa5941e2bf8185b56489497e0715357",
+    "runs/cct-probe-cct10-test-20261128k-01/near-limit-evaluations.v2.json": "cf49b78582eabf90cc040dc258bdf6e273f1f650256401f049056b932f6c9c56",
+    "runs/cct-probe-cct10-test-20261128k-02/near-limit-evaluations.v2.json": "2e413c4240396e74861b77bf537e06a8c6ec810c100d141db6da7b00d7ae3ddf"
+  },
+  "evaluations_reproduced_from_saved_predictions_and_outcomes": true,
+  "note": "Validation and test results remain separate. Test-only campaigns retain the prior validation by hash and score only new tests. Signed warnings use actual emission times.",
+  "campaign": "cct-validation-forecast-rerun-20261128-01",
+  "experiment_source_commit": "a3f1acdb119ef8ab1315c8824bec3f0d33fee172",
+  "experiment_intent_sha256": "cd767ec900dbff9fded67fc5dded592b44a413032a0a6799bb7d7e9b228aad0b",
+  "reporting_plan_sha256": "cf98ee32aace1813d93dbf760e22ff66855461029fe3ba38a863aba497c31026",
+  "campaign_receipt_sha256": "cc0728e6dd5af116dfcd697e838b265829c72890528fa2a00b5ffc91ddc1ded7",
+  "campaign_passed": true,
+  "restoration_errors": [],
+  "rule_changed": false,
+  "scoring_policy_changed": false,
+  "threshold_tuned_on_new_tests": false,
+  "full_uncached_raw_reconciliation_reproduced": true,
+  "validated_health_label_agreement_is_forecasting": false,
+  "shared_pc_raw_score_independently_rebuilt": false,
+  "limits": [
+    "Validation and test are reported separately; overlapping horizons are correlated.",
+    "Full independent coverage describes recorded requests; direct-query forecasts do not prove warnings through Kafka/Spark.",
+    "Same source policy does not make different runs or timely cutoffs identical examples.",
+    "Shared-PC j raw predictions and independent windows are unavailable here; only its published summary and hashes were checked."
+  ],
+  "feature_eligibility_verification": {
+    "scope": "independent reconstruction of saved feature fingerprints, health states, eligible services and near-limit predictions; scoring rules unchanged",
+    "runs": {
+      "cct-probe-cct10-validation-20261128k-01": {
+        "predictions_checked": 53,
+        "all_feature_fingerprints_match": true,
+        "all_saved_states_and_eligible_services_match": true,
+        "all_near_limit_predictions_match": true
+      },
+      "cct-probe-cct10-test-20261128k-01": {
+        "predictions_checked": 53,
+        "all_feature_fingerprints_match": true,
+        "all_saved_states_and_eligible_services_match": true,
+        "all_near_limit_predictions_match": true
+      },
+      "cct-probe-cct10-test-20261128k-02": {
+        "predictions_checked": 51,
+        "all_feature_fingerprints_match": true,
+        "all_saved_states_and_eligible_services_match": true,
+        "all_near_limit_predictions_match": true
+      }
+    },
+    "correct_warnings": [
+      {
+        "run_id": "cct-probe-cct10-test-20261128k-02",
+        "service": "frontend",
+        "cutoff_ms": 1795912303597,
+        "emitted_at_ms": 1795912303682,
+        "confirmed_independent_onset_ms": 1795912330000,
+        "signed_warning_ms": 26318,
+        "score": 0.8365860179120438,
+        "score_threshold": 0.8,
+        "native_latency_limit_ms": 44.886,
+        "feature_window": {
+          "run_id": "cct-probe-cct10-test-20261128k-02",
+          "service": "frontend",
+          "start_ms": 1795912295000,
+          "end_ms": 1795912300000,
+          "available_ms": 1795912303597,
+          "requests": 75,
+          "errors": 0,
+          "p95_ms": 37.551,
+          "ready": true,
+          "restart_delta": 0,
+          "complete": true
+        },
+        "feature_sha256": "e2bae9e1ddc1d0b0c2bc1fac4cf534a319f8ac897b2c10a346afe07c1718877b",
+        "milliseconds_before_fault_request": 16621,
+        "frozen_rules_unchanged": true
+      }
+    ],
+    "analysis_source_sha256": "e8047796ff17e6df925ac4a18ef2515fc4d2a4f2f5c1dd7c6016867d07de50e2"
+  },
+  "shared_deployment_after_restore": {
+    "checked_utc": "2026-11-29T00:38:41.415750+00:00",
+    "app_pods": 11,
+    "all_app_ready": true,
+    "all_app_single_container": true,
+    "all_monitoring_ready": true,
+    "original_templates": {
+      "adservice": true,
+      "cartservice": true,
+      "checkoutservice": true,
+      "currencyservice": true,
+      "emailservice": true,
+      "frontend": true,
+      "paymentservice": true,
+      "productcatalogservice": true,
+      "recommendationservice": true,
+      "shippingservice": true
+    },
+    "original_service_ports": {
+      "adservice": true,
+      "cartservice": true,
+      "checkoutservice": true,
+      "currencyservice": true,
+      "emailservice": true,
+      "frontend": true,
+      "frontend-external": true,
+      "paymentservice": true,
+      "productcatalogservice": true,
+      "recommendationservice": true,
+      "shippingservice": true
+    },
+    "active_faults": 0,
+    "reference_configs": [],
+    "temporary_probes": [],
+    "persistent_mithil_grant_intact": true,
+    "private_https_status": 200,
+    "prometheus_targets": {
+      "cct-collector": "up",
+      "cct-service": "up"
+    },
+    "tailscale_state": "Running",
+    "docker_server_version": "29.8.0"
+  },
+  "transitive_policy_file_comparison": {
+    "observability/health.py": {
+      "owner": "5298a1838f498108c0db019ffc0efba1debf86b71534a08399e61a0227c9cbc9",
+      "github_pr22_snapshot": "5298a1838f498108c0db019ffc0efba1debf86b71534a08399e61a0227c9cbc9",
+      "identical": true
+    },
+    "analytics/graph.py": {
+      "owner": "254438d2e3b10118113e14d3bbcde4473e4637bcbd459066f85dbaf2edc7f849",
+      "github_pr22_snapshot": "254438d2e3b10118113e14d3bbcde4473e4637bcbd459066f85dbaf2edc7f849",
+      "identical": true
+    },
+    "ingestion/contract.py": {
+      "owner": "4a948d66e14ce355d6f6754a93e027a5d73e6127ad952ffe44ccb71fc0399fa6",
+      "github_pr22_snapshot": "4a948d66e14ce355d6f6754a93e027a5d73e6127ad952ffe44ccb71fc0399fa6",
+      "identical": true
+    },
+    "analytics/__init__.py": {
+      "owner": "2efab6149cbeabf28931aeec77a7dcbdc8eea7b79368622ddb9504bd249c6cfb",
+      "github_pr22_snapshot": "2efab6149cbeabf28931aeec77a7dcbdc8eea7b79368622ddb9504bd249c6cfb",
+      "identical": true
+    },
+    "CCT-10-Merul-Handoff-2026-11-26/join_windows.py": {
+      "owner": "e6666fa7930ed76fe362765602e6eb128ec513d8c088b9668d6656f16bf9d7a2",
+      "github_pr22_snapshot": "e6666fa7930ed76fe362765602e6eb128ec513d8c088b9668d6656f16bf9d7a2",
+      "identical": true
+    }
+  },
+  "all_reserved_fault_runs_reported": true,
+  "failed_attempts_in_this_campaign": [],
+  "interpretation": "One fresh held-out test has one correctly warned frontend onset and three false service/cutoff predictions. The other held-out test and validation have zero F1. This is a small positive case under the unchanged rule, not established general forecasting accuracy; chance coincidence remains plausible.",
+  "identifier_collision_disclosure": {
+    "scope": "Identifier collision discovered when inspecting the newly pushed Merul audit; no data or scoring changed",
+    "run_id": "cct-probe-cct10-test-20261128k-01",
+    "shared_pc_failed_capture": {
+      "campaign": "cct-validation-20261128-near08",
+      "published_receipt_sha256": "5cf18daa1761ab735c8ca9423331f9f959a79b6c77aba6cd16b802718b9caccb",
+      "run_receipt_sha256": "02f5afd6acc02f8f072f9be15de74ae7550359bafce800e06072c87f4a1a1f10",
+      "workload_traces": 5454,
+      "saved_traces": 5430,
+      "passed": false,
+      "used_for_forecast_scores": false
+    },
+    "owner_fresh_capture": {
+      "campaign": "cct-validation-forecast-rerun-20261128-01",
+      "run_receipt_sha256": "c70c7ee9d0a189336b782b3d196bca56fb06d4ee4dc1f9e4c9f96e7571cfc9de",
+      "http_requests": 5400,
+      "all_requests_independently_reconciled": true,
+      "source_commit": "a3f1acdb119ef8ab1315c8824bec3f0d33fee172",
+      "passed": true
+    },
+    "resolution": "Preserve original run IDs and source bytes. Identify each dataset by campaign + run ID + receipt SHA-256. The failed shared-PC capture was never imported or pooled with this owner capture. Future reservations should use host-qualified suffixes.",
+    "positive_owner_run": "cct-probe-cct10-test-20261128k-02"
+  }
+}
