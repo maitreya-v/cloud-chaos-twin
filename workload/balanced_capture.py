@@ -19,7 +19,7 @@ import requests
 
 RUN=os.environ["CCT_RUN_ID"]
 WORKERS=int(os.environ.get("CCT_CAPTURE_WORKERS","12"))
-if WORKERS not in (12,32):raise ValueError("unsupported bounded worker allowance")
+if WORKERS not in (12,24,32):raise ValueError("unsupported bounded worker allowance")
 MODE=os.environ["CCT_CAPTURE_MODE"]
 if MODE not in ("healthy","fault"):raise ValueError("unknown capture mode")
 RESULTS=Path("/results")
@@ -93,7 +93,7 @@ def main():
     next_epoch=next_slot(time.time(),0);next_arrival=next_epoch-epoch_offset
     last_progress=0;futures=[];index=0;reason="completed"
     emit("PHASE",{**state,"observed_epoch":time.time()})
-    with ThreadPoolExecutor(max_workers=24) as workers:
+    with ThreadPoolExecutor(max_workers=WORKERS) as workers:
         while True:
             now=time.monotonic();elapsed=now-start
             if state["phase"]=="warmup" and elapsed>=120:
@@ -113,7 +113,7 @@ def main():
                         with lock:state["worker_errors"]+=1
                         emit("ERROR",{"reason":"worker failure","type":type(e).__name__})
             futures=[f for f in futures if not f.done()]
-            if now>=next_arrival and len(futures)<24:
+            if now>=next_arrival and len(futures)<WORKERS:
                 futures.append(workers.submit(journey,index,randomizer.choice(PRODUCTS),next_arrival))
                 with lock:state["peak_in_flight"]=max(state["peak_in_flight"],len(futures))
                 index+=1;next_epoch=next_slot(next_epoch+.00001,elapsed);next_arrival=next_epoch-epoch_offset
@@ -131,7 +131,7 @@ def main():
                 with lock:state["worker_errors"]+=1
                 emit("ERROR",{"reason":"worker failure","type":type(e).__name__})
     if state["failures"] or state["worker_errors"] or stop.is_set():reason="aborted" if reason=="completed" else reason
-    with lock:state.update(phase="complete",reason=reason,ended_epoch=time.time(),target_journeys_per_second=5,workers=24,
+    with lock:state.update(phase="complete",reason=reason,ended_epoch=time.time(),target_journeys_per_second=5,workers=WORKERS,
                            arrival_schedule="25 journeys over 2.8s per epoch-aligned 5s interval, then drain")
     save("report.json",state);save("progress.json",state);emit("PHASE",state)
     return 0 if reason=="completed" else 1
