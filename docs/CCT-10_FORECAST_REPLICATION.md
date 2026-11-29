@@ -96,3 +96,12 @@ Campaign: `cct-validation-forecast-rerun-20261128-01`. Positive run: `cct-probe-
 | Positive-run heldout-label-validation.json | `59dc0e1cb5f6f460c6835215a2063e9b348dd860c5b4c8f52bceb9f0429e94ac` |
 
 The private ZIP contains the campaign and per-run files, plus a full `manifest.json` and `SHA256SUMS`. The first owner test and validation are retained alongside this small positive result. The shared-PC failed near08/k-01 capture remains a separate campaign and is excluded.
+
+
+## Independent submission check
+
+From the submission checkout, run the following command against the original evidence ZIP. It verifies the archive hash, checks all 231 SHA-256 entries, and rebuilds all six methods for validation and both tests from saved prospective decisions and independent windows. The [reproduction receipt](evidence/CCT-10-submission-reproduction.json) preserves the per-run counts, signed leads and evaluation hashes.
+
+```sh
+python3 scripts/verify_forecast_packet.py /path/to/cct-forecast-replication-20261128k-audit.zip
+```

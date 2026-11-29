@@ -22,13 +22,9 @@ label file. The [verified five-second demo](demo-detail/index.html) displays
 the exact independent labels. The [verification receipt](evidence/CCT-11-detail-verification-20261128.json)
 binds the original labels to the published detailed output.
 
-The public receipt omits the individual five-second label assignments. For the service-by-service timeline, use the extracted `cct-validation-20261128-04` folder from the November 28 handoff. The November 25 shopping outputs ZIP predates this campaign.
+The repository includes the hash-checked label file for this trial. The current demo plots one row per service across 53 five-second windows. An expanded table gives the exact UTC end time and label for each cell. The original HTML in `docs/demo-detail/` remains available at its published verification hash.
 
-```sh
-python3 -m analytics.saved_run --output outputs/cct11-detail
-```
-
-The command reads just `runs/cct-probe-cct10-test-20261128c-02/heldout-label-validation.json`, checks the SHA-256 against the published campaign manifest and displays the independent labels, including unknowns. A teammate can supply just that file under the same relative path. The default public reproduction covers the fault, verified graph, phase and control timeline, and recovery. Reproduction of the detailed label matrix with the original handoff is now verified on the shared PC; individual teammate sign-offs are not inferred.
+In the independent channel, frontend had seven affected windows, checkout had five and recommendation had five. Catalog had 52 healthy windows and one unknown. Caller latency therefore showed a verified catalog delay even though the independent service rule never marked catalog affected. These are retrospective observations. One of the 17 independent affected windows lacks a comparable native label, leaving 16 matching affected windows.
 
 ### What the missed forecasts tell us
 

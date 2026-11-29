@@ -20,6 +20,15 @@ class SavedRunTests(unittest.TestCase):
         self.assertTrue(all(len(f['independent_reference_labels'])==10 for f in frames))
         self.assertEqual(summary['label_counts'],{'true_negative':478,'true_positive':16,'unknown_or_censored':36})
 
+    def test_independent_timeline_keeps_affected_and_unknown_cells_distinct(self):
+        summary = build(read_json(EVIDENCE), PACKAGED_CAMPAIGN)
+        html = render(summary)
+        for label in ("affected", "unknown", "healthy"):
+            count = sum(list(f["independent_reference_labels"].values()).count(label)
+                        for f in summary["five_second_labels"])
+            self.assertEqual(html.count(f'class="{label}" role="img"'), count)
+        self.assertIn("Read the exact labels by UTC window end", html)
+
     def test_saved_receipt_and_private_timeline_provenance(self):
         receipt = read_json(EVIDENCE)
         summary = build(receipt)
