@@ -81,6 +81,14 @@
     "pages": 2,
     "sha256": "ae628883369a9f68b3a2dfae2130dd432986522df4c11684661e446638e40865",
     "builder_sha256": "bb57c303d3606b7a312e8b4f8a47c78b46b54020fbefdf90174c7f581df022a4",
-    "byte_identical_rebuild_verified": true
+    "byte_identical_rebuild_verified": true,
+    "all_pages_visually_reviewed": true,
+    "repository_hyperlink_verified": true
+  },
+  "portable_archive_reproduction": {
+    "passed": true,
+    "loss_trials": 2,
+    "healthy_training_reconciled": true,
+    "live_records": 10071
   }
 }
