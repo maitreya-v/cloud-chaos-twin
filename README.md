@@ -8,10 +8,10 @@ Cloud Chaos Twin follows a shopping request across Online Boutique’s ten appli
 
 ## Reproduce the saved experiment
 
-Git and Python 3.9+ are sufficient for the public demo, tests and forecast audit. The presentation snapshot is the tag `submission-2026-11-28`. The SHA printed below identifies its exact source revision. Run from a fresh checkout.
+Git and Python 3.9+ are sufficient for the public demo, tests and forecast audit. The corrected submission snapshot is the tag `submission-2026-11-28-v2`. The SHA printed below identifies its exact source revision. Run from a fresh checkout.
 
 ```sh
-git clone --branch submission-2026-11-28 https://github.com/maitreya-v/cloud-chaos-twin.git
+git clone --branch submission-2026-11-28-v2 https://github.com/maitreya-v/cloud-chaos-twin.git
 cd cloud-chaos-twin
 git rev-parse HEAD
 python3 -m cct check
