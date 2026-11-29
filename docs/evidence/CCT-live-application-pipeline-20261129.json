@@ -1,0 +1,114 @@
+{
+  "run_id": "cct-probe-live-20261129-03",
+  "source_revision": "bf65409b04506b92afbdbbb600e3af878acb59b9",
+  "source_sha256": {
+    "ingestion/contract.py": "4a948d66e14ce355d6f6754a93e027a5d73e6127ad952ffe44ccb71fc0399fa6",
+    "processing/live.py": "e7d0bdc0908712e1aaacc296d7a3fdf7f606426d303e9b5f622f9acdf53ef5a6",
+    "processing/live_features.py": "720b12f42f7a4efe2b2bc002ed80fbf011f32e5a7d6a02896781da8d035ccca6",
+    "processing/normalize.py": "f30ffcc204bffb93d2ae1079be9291d1c1118e58739758dac866d20e1ea6807e",
+    "scripts/live_pipeline_check.py": "46996aae4e25b0ef48e7f43c6cc22903e898a24aca8711b18202eaed29230424",
+    "workload/live_probe.py": "bfac6f683e94b49f5efa4c6948b50e43a307b0a658f3cce98df746a5c4de43e4"
+  },
+  "mode": "continuous OTLP/Kafka/Spark/Parquet capture",
+  "passed": true,
+  "counts": {
+    "logs": 944,
+    "metrics": 772,
+    "spans": 8355
+  },
+  "workload": {
+    "ended_epoch": 1795930794.0760684,
+    "failures": 0,
+    "journeys": 115,
+    "requests": 345,
+    "started_epoch": 1795930673.890467
+  },
+  "batches": 29,
+  "commits_while_workload_active": 24,
+  "broker_messages": 168,
+  "all_partition_offsets_reconciled": true,
+  "delay_ms": {
+    "logs": {
+      "broker_to_commit_p50": 7623,
+      "broker_to_commit_p95": 8899,
+      "event_to_commit_p50": 14031.246337890625,
+      "event_to_commit_p95": 20185.60107421875,
+      "negative_count": 0,
+      "samples": 944
+    },
+    "metrics": {
+      "broker_to_commit_p50": 5497,
+      "broker_to_commit_p95": 8855,
+      "event_to_commit_p50": 6324.52294921875,
+      "event_to_commit_p95": 9331.27392578125,
+      "negative_count": 0,
+      "samples": 772
+    },
+    "spans": {
+      "broker_to_commit_p50": 6554,
+      "broker_to_commit_p95": 8900,
+      "event_to_commit_p50": 9758.36328125,
+      "event_to_commit_p95": 13296.857421875,
+      "negative_count": 0,
+      "samples": 8355
+    }
+  },
+  "features": {
+    "edge_windows": {
+      "distinct_windows": 299,
+      "first_publication_p50_ms": 7099,
+      "first_publication_p95_ms": 9621,
+      "latest_observed_revision_p95_ms": 13072,
+      "nonempty_commits_during_workload": 22,
+      "published_versions": 467,
+      "scope": "observed-so-far revisions; no finalized coverage, health or live prediction claim"
+    },
+    "service_windows": {
+      "distinct_windows": 230,
+      "first_publication_p50_ms": 4231,
+      "first_publication_p95_ms": 9567,
+      "latest_observed_revision_p95_ms": 12099,
+      "nonempty_commits_during_workload": 22,
+      "published_versions": 402,
+      "scope": "observed-so-far revisions; no finalized coverage, health or live prediction claim"
+    }
+  },
+  "restart_data_unchanged": true,
+  "shared_app_ready": true,
+  "restoration_errors": [],
+  "schema_version": "1.0",
+  "independent_verification": {
+    "run_id": "cct-probe-live-20261129-03",
+    "passed": true,
+    "raw_offsets_verified": 168,
+    "normalized_identities_verified": 10071,
+    "physical_content_hashes_recomputed": 10071,
+    "final_service_windows_recomputed": 267,
+    "source_receipt_sha256": "543e87dc1650f97e5ad12d16beb8853ae6867c87f603fcd68a2442c5a3ce6a78",
+    "scope": "All isolated Kafka offsets and normalized values; final observed service-window counts/errors/p95. Does not certify SDK-to-Collector completeness or live forecast accuracy."
+  },
+  "verifier_sha256": "d0479cff79245344e77b40235a4fa75e390a51780d790f17bc758ef6d5ee3909",
+  "failed_attempts": [
+    {
+      "run_id": "cct-probe-live-20261129-01",
+      "passed": false,
+      "reason": "Cleanup handler shadowed signal module; manual exact restoration verified. Not a successful measurement.",
+      "receipt_sha256": "c24568663f8d691f0b361c4ae58a7af043462e09f3444f78cb394e429c7b573a"
+    },
+    {
+      "run_id": "cct-probe-live-20261129-02",
+      "passed": false,
+      "reason": "Valid omitted empty logRecords field was rejected during final draining. Cleanup restored the shared app.",
+      "receipt_sha256": "cca93e109c45be7241356a3eabddcf26f63f08c3b848c813e3d97b0df10c23b8"
+    }
+  ],
+  "limitations": [
+    "One bounded two-minute live application capture on one local host; not a maximum-throughput benchmark.",
+    "Spark reads Kafka and writes Parquet; bounded normalization and feature grouping execute in the foreachBatch driver.",
+    "Shared Collector capture identity includes background telemetry; counts are not exclusive shopper attribution.",
+    "Selected application stdout logs are redacted and relayed over OTLP; native application OTLP log instrumentation is not claimed.",
+    "Revisable features remain complete=false; ingestion alone does not establish independent request coverage, healthy labels or Kafka/Spark-delivered predictions.",
+    "A clean checkpoint restart was verified; arbitrary mid-write crashes were not tested.",
+    "Delays include SDK/Collector buffering and depend on host/VM clocks; all measured delays were nonnegative."
+  ]
+}

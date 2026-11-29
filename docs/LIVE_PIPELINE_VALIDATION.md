@@ -67,3 +67,47 @@ Results describe this local capture load; they are not a multi-host scaling or
 maximum-throughput benchmark, or proof of loss-free collection before Kafka.
 
 The normalizer accepts omitted empty repeated fields in Collector JSON, as specified by the [ProtoJSON format](https://protobuf.dev/programming-guides/json/). Empty groups produce no fabricated records. `scripts/verify_live_capture.py` independently rereads raw offsets, recomputes physical record hashes and reconstructs the final observed service-window counts, errors and p95.
+
+## Measured acceptance — November 29, 2026
+
+Run `cct-probe-live-20261129-03` passed from source `bf65409` on the owner host.
+The first two attempts remain failed, with separate receipts: one exposed a
+cleanup-handler variable collision and the other an empty-array ProtoJSON
+compatibility error. Both restored the shared application; neither is counted as
+a successful measurement. Corrections were committed before the successful run.
+
+The successful capture reconciled all 168 Kafka messages against physical
+Parquet and recomputed all 10,071 normalized identities/content hashes. There
+were 29 nonempty commits, including 24 while the shopping workload was active.
+The checkpoint restart left all committed files byte-identical. The final 267
+observed service windows were independently reconstructed from saved SERVER
+spans. Collector settings were restored exactly and the private broker stopped.
+
+| Signal | Saved rows | Event → Parquet median | Event → Parquet p95 | Broker → Parquet p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Traces | 8,355 | 9.758 s | 13.297 s | 8.900 s |
+| Metrics | 772 | 6.325 s | 9.331 s | 8.855 s |
+| Selected logs | 944 | 14.031 s | 20.186 s | 8.899 s |
+
+During the workload, service features covered 230 distinct observed windows and
+edge features covered 299. Each signal had 22 nonempty feature publications
+before traffic ended. First-publication median/p95 was 4.231/9.567 seconds after
+window end for service features and 7.099/9.621 seconds for edges. The latest
+observed revision p95 was 12.099 and 13.072 seconds respectively. A later arrival
+can still revise a window; this does not certify finalization or completeness.
+
+The [public receipt](evidence/CCT-live-application-pipeline-20261129.json) records
+full-precision results, source hashes, independent verification and failed-run
+hashes. Raw offsets, normalized values, feature snapshots, checkpoints and
+source/restore settings stay under ignored `outputs/live-pipeline/`.
+
+```sh
+.local/pipeline-venv/bin/python scripts/verify_live_capture.py \
+  outputs/live-pipeline/cct-probe-live-20261129-03
+```
+
+This closes the bounded live application trace/log processing and observed
+feature-publication measurement. The forecast experiments still use the
+independently verified direct-query path. These pipeline measurements must not
+be used as an assertion that every SDK event arrived, or that the earlier
+26.318-second warning would retain that lead through Kafka and Spark.

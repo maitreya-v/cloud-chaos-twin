@@ -1,5 +1,7 @@
 # Continuous pod-gauge ingestion — November 28, 2026
 
+A later [November 29 application capture](LIVE_PIPELINE_VALIDATION.md#measured-acceptance--november-29-2026) measured live traces, selected logs and revisable service/edge feature publication. The results below retain the original pod-gauge scope.
+
 Two bounded live runs collected readiness and restart gauges from all eleven
 Boutique components on the shared cluster. A read-only Kubernetes connection
 over Tailscale supplied a pod list approximately every two seconds. The local
