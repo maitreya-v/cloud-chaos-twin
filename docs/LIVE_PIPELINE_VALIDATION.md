@@ -65,3 +65,5 @@ The implementation uses Spark 4.0.1's documented
 and [Kafka connector](https://spark.apache.org/docs/4.0.1/streaming/structured-streaming-kafka-integration.html).
 Results describe this local capture load; they are not a multi-host scaling or
 maximum-throughput benchmark, or proof of loss-free collection before Kafka.
+
+The normalizer accepts omitted empty repeated fields in Collector JSON, as specified by the [ProtoJSON format](https://protobuf.dev/programming-guides/json/). Empty groups produce no fabricated records. `scripts/verify_live_capture.py` independently rereads raw offsets, recomputes physical record hashes and reconstructs the final observed service-window counts, errors and p95.
