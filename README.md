@@ -8,6 +8,10 @@ Cloud Chaos Twin follows a shopping request across Online Boutique’s ten appli
 
 **November 29 technical follow-up:** Live application trace/log and feature-publication latency and two held-out packet-loss trials are now independently verified. [Results, exact scores, reproduction and hashes](docs/TECHNICAL_COMPLETION.md) · [Technical addendum PDF](docs/submission/Cloud-Chaos-Twin-Technical-Addendum.pdf). The presentation and nine-page report preserve the dated November 28 submission; the addendum records the later measurements.
 
+## Full-plan completion in progress
+
+The November 29 technical tag completed two bounded measurements. The later full-plan audit identified unfinished timing estimates, certified pipeline-to-predictor integration and broader functional/evaluation coverage. The current work adds a timing candidate and its error metric plus a verified-input adapter; fresh integrated tests are still pending. [Requirements audit](docs/REQUIREMENTS_AUDIT.md) · [Current integration status](docs/TIMING_AND_PIPELINE_INTEGRATION.md)
+
 ## Reproduce the saved experiment
 
 Git and Python 3.9+ are sufficient for the public demo, tests and forecast audit. The corrected submission snapshot is the tag `submission-2026-11-28-v2`. The SHA printed below identifies its exact source revision. Run from a fresh checkout.

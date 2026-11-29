@@ -1,0 +1,593 @@
+{
+  "schema_version": "1.0",
+  "status": "development-only; fresh held-out tests pending",
+  "model": {
+    "schema_version": "1.0",
+    "method": "trend_eta",
+    "history_windows": 2,
+    "min_ratio": 0.4,
+    "min_slope_per_second": 0.001,
+    "max_residual": 0.15,
+    "eta_offset_ms": 5000,
+    "health_binding_sha256": "e8be3a8d45167cb26764da42515135a11efe4a9f61866e03c5dec0898a34a533",
+    "interpretation": "Theil-Sen latency trend, strict threshold crossing and two-window confirmation; not a probability",
+    "development_training_runs": [
+      "cct-probe-cct10-validation-20261128c-01",
+      "cct-probe-cct10-validation-20261128e-01"
+    ],
+    "development_validation_runs": [
+      "cct-probe-cct10-validation-20261128k-01"
+    ],
+    "training_timing_matches": 2,
+    "offset_empirically_calibrated": true,
+    "selection_rule": "Maximize equal-run validation micro F1, then fewer false positives; prefer more history/higher ratio on ties.",
+    "source_sha256": {
+      "analytics/timing.py": "b945105e404afadf799af9636050f429f1463bb780d9795eb36447d1bb5949bf",
+      "analytics/timing_evaluate.py": "de3631e166ca831fa77284b3b791249e88c1d7d9e1a13aa9b54bf4b171bc182a",
+      "scripts/select_timing_model.py": "8a79dbcb5c12b9026443cc7170981b65398f39b0f24d626aa37fabeb198663c3"
+    }
+  },
+  "selection": {
+    "candidates": [
+      {
+        "settings": {
+          "schema_version": "1.0",
+          "method": "trend_eta",
+          "history_windows": 2,
+          "min_ratio": 0.4,
+          "min_slope_per_second": 0.001,
+          "max_residual": 0.15,
+          "eta_offset_ms": 5000,
+          "health_binding_sha256": "e8be3a8d45167cb26764da42515135a11efe4a9f61866e03c5dec0898a34a533",
+          "interpretation": "Theil-Sen latency trend, strict threshold crossing and two-window confirmation; not a probability"
+        },
+        "training_by_run": {
+          "cct-probe-cct10-validation-20261128c-01": {
+            "tp": 1,
+            "fp": 19,
+            "fn": 14,
+            "scorable": 450,
+            "eligible": 509,
+            "micro_f1": 0.05714285714285714,
+            "conditional_timing_mae_ms": 5000.0,
+            "timing_pairs": 1,
+            "timing_residual_median_ms": 5000
+          },
+          "cct-probe-cct10-validation-20261128e-01": {
+            "tp": 0,
+            "fp": 25,
+            "fn": 14,
+            "scorable": 460,
+            "eligible": 520,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_by_run": {
+          "cct-probe-cct10-validation-20261128k-01": {
+            "tp": 2,
+            "fp": 13,
+            "fn": 13,
+            "scorable": 452,
+            "eligible": 512,
+            "micro_f1": 0.13333333333333333,
+            "conditional_timing_mae_ms": 0.0,
+            "timing_pairs": 2,
+            "timing_residual_median_ms": 0.0
+          }
+        },
+        "validation_run_mean_micro_f1": 0.13333333333333333,
+        "validation_false_positives": 13,
+        "training_timing_matches": 2
+      },
+      {
+        "settings": {
+          "schema_version": "1.0",
+          "method": "trend_eta",
+          "history_windows": 2,
+          "min_ratio": 0.6,
+          "min_slope_per_second": 0.001,
+          "max_residual": 0.15,
+          "eta_offset_ms": 0,
+          "health_binding_sha256": "e8be3a8d45167cb26764da42515135a11efe4a9f61866e03c5dec0898a34a533",
+          "interpretation": "Theil-Sen latency trend, strict threshold crossing and two-window confirmation; not a probability"
+        },
+        "training_by_run": {
+          "cct-probe-cct10-validation-20261128c-01": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 15,
+            "scorable": 450,
+            "eligible": 509,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          },
+          "cct-probe-cct10-validation-20261128e-01": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 14,
+            "scorable": 460,
+            "eligible": 520,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_by_run": {
+          "cct-probe-cct10-validation-20261128k-01": {
+            "tp": 0,
+            "fp": 5,
+            "fn": 15,
+            "scorable": 452,
+            "eligible": 512,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_run_mean_micro_f1": 0.0,
+        "validation_false_positives": 5,
+        "training_timing_matches": 0
+      },
+      {
+        "settings": {
+          "schema_version": "1.0",
+          "method": "trend_eta",
+          "history_windows": 2,
+          "min_ratio": 0.8,
+          "min_slope_per_second": 0.001,
+          "max_residual": 0.15,
+          "eta_offset_ms": 0,
+          "health_binding_sha256": "e8be3a8d45167cb26764da42515135a11efe4a9f61866e03c5dec0898a34a533",
+          "interpretation": "Theil-Sen latency trend, strict threshold crossing and two-window confirmation; not a probability"
+        },
+        "training_by_run": {
+          "cct-probe-cct10-validation-20261128c-01": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 15,
+            "scorable": 450,
+            "eligible": 509,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          },
+          "cct-probe-cct10-validation-20261128e-01": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 14,
+            "scorable": 460,
+            "eligible": 520,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_by_run": {
+          "cct-probe-cct10-validation-20261128k-01": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 15,
+            "scorable": 452,
+            "eligible": 512,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_run_mean_micro_f1": 0.0,
+        "validation_false_positives": 1,
+        "training_timing_matches": 0
+      },
+      {
+        "settings": {
+          "schema_version": "1.0",
+          "method": "trend_eta",
+          "history_windows": 3,
+          "min_ratio": 0.4,
+          "min_slope_per_second": 0.001,
+          "max_residual": 0.15,
+          "eta_offset_ms": 0,
+          "health_binding_sha256": "e8be3a8d45167cb26764da42515135a11efe4a9f61866e03c5dec0898a34a533",
+          "interpretation": "Theil-Sen latency trend, strict threshold crossing and two-window confirmation; not a probability"
+        },
+        "training_by_run": {
+          "cct-probe-cct10-validation-20261128c-01": {
+            "tp": 0,
+            "fp": 11,
+            "fn": 15,
+            "scorable": 450,
+            "eligible": 509,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          },
+          "cct-probe-cct10-validation-20261128e-01": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 14,
+            "scorable": 460,
+            "eligible": 520,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_by_run": {
+          "cct-probe-cct10-validation-20261128k-01": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 15,
+            "scorable": 452,
+            "eligible": 512,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_run_mean_micro_f1": 0.0,
+        "validation_false_positives": 6,
+        "training_timing_matches": 0
+      },
+      {
+        "settings": {
+          "schema_version": "1.0",
+          "method": "trend_eta",
+          "history_windows": 3,
+          "min_ratio": 0.6,
+          "min_slope_per_second": 0.001,
+          "max_residual": 0.15,
+          "eta_offset_ms": 0,
+          "health_binding_sha256": "e8be3a8d45167cb26764da42515135a11efe4a9f61866e03c5dec0898a34a533",
+          "interpretation": "Theil-Sen latency trend, strict threshold crossing and two-window confirmation; not a probability"
+        },
+        "training_by_run": {
+          "cct-probe-cct10-validation-20261128c-01": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 15,
+            "scorable": 450,
+            "eligible": 509,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          },
+          "cct-probe-cct10-validation-20261128e-01": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 14,
+            "scorable": 460,
+            "eligible": 520,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_by_run": {
+          "cct-probe-cct10-validation-20261128k-01": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 15,
+            "scorable": 452,
+            "eligible": 512,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_run_mean_micro_f1": 0.0,
+        "validation_false_positives": 2,
+        "training_timing_matches": 0
+      },
+      {
+        "settings": {
+          "schema_version": "1.0",
+          "method": "trend_eta",
+          "history_windows": 3,
+          "min_ratio": 0.8,
+          "min_slope_per_second": 0.001,
+          "max_residual": 0.15,
+          "eta_offset_ms": 0,
+          "health_binding_sha256": "e8be3a8d45167cb26764da42515135a11efe4a9f61866e03c5dec0898a34a533",
+          "interpretation": "Theil-Sen latency trend, strict threshold crossing and two-window confirmation; not a probability"
+        },
+        "training_by_run": {
+          "cct-probe-cct10-validation-20261128c-01": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 15,
+            "scorable": 450,
+            "eligible": 509,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          },
+          "cct-probe-cct10-validation-20261128e-01": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 14,
+            "scorable": 460,
+            "eligible": 520,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_by_run": {
+          "cct-probe-cct10-validation-20261128k-01": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 15,
+            "scorable": 452,
+            "eligible": 512,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_run_mean_micro_f1": 0.0,
+        "validation_false_positives": 0,
+        "training_timing_matches": 0
+      },
+      {
+        "settings": {
+          "schema_version": "1.0",
+          "method": "trend_eta",
+          "history_windows": 4,
+          "min_ratio": 0.4,
+          "min_slope_per_second": 0.001,
+          "max_residual": 0.15,
+          "eta_offset_ms": 0,
+          "health_binding_sha256": "e8be3a8d45167cb26764da42515135a11efe4a9f61866e03c5dec0898a34a533",
+          "interpretation": "Theil-Sen latency trend, strict threshold crossing and two-window confirmation; not a probability"
+        },
+        "training_by_run": {
+          "cct-probe-cct10-validation-20261128c-01": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 15,
+            "scorable": 450,
+            "eligible": 509,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          },
+          "cct-probe-cct10-validation-20261128e-01": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 14,
+            "scorable": 460,
+            "eligible": 520,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_by_run": {
+          "cct-probe-cct10-validation-20261128k-01": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 15,
+            "scorable": 452,
+            "eligible": 512,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_run_mean_micro_f1": 0.0,
+        "validation_false_positives": 1,
+        "training_timing_matches": 0
+      },
+      {
+        "settings": {
+          "schema_version": "1.0",
+          "method": "trend_eta",
+          "history_windows": 4,
+          "min_ratio": 0.6,
+          "min_slope_per_second": 0.001,
+          "max_residual": 0.15,
+          "eta_offset_ms": 0,
+          "health_binding_sha256": "e8be3a8d45167cb26764da42515135a11efe4a9f61866e03c5dec0898a34a533",
+          "interpretation": "Theil-Sen latency trend, strict threshold crossing and two-window confirmation; not a probability"
+        },
+        "training_by_run": {
+          "cct-probe-cct10-validation-20261128c-01": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 15,
+            "scorable": 450,
+            "eligible": 509,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          },
+          "cct-probe-cct10-validation-20261128e-01": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 14,
+            "scorable": 460,
+            "eligible": 520,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_by_run": {
+          "cct-probe-cct10-validation-20261128k-01": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 15,
+            "scorable": 452,
+            "eligible": 512,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_run_mean_micro_f1": 0.0,
+        "validation_false_positives": 0,
+        "training_timing_matches": 0
+      },
+      {
+        "settings": {
+          "schema_version": "1.0",
+          "method": "trend_eta",
+          "history_windows": 4,
+          "min_ratio": 0.8,
+          "min_slope_per_second": 0.001,
+          "max_residual": 0.15,
+          "eta_offset_ms": 0,
+          "health_binding_sha256": "e8be3a8d45167cb26764da42515135a11efe4a9f61866e03c5dec0898a34a533",
+          "interpretation": "Theil-Sen latency trend, strict threshold crossing and two-window confirmation; not a probability"
+        },
+        "training_by_run": {
+          "cct-probe-cct10-validation-20261128c-01": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 15,
+            "scorable": 450,
+            "eligible": 509,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          },
+          "cct-probe-cct10-validation-20261128e-01": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 14,
+            "scorable": 460,
+            "eligible": 520,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_by_run": {
+          "cct-probe-cct10-validation-20261128k-01": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 15,
+            "scorable": 452,
+            "eligible": 512,
+            "micro_f1": 0.0,
+            "conditional_timing_mae_ms": null,
+            "timing_pairs": 0,
+            "timing_residual_median_ms": null
+          }
+        },
+        "validation_run_mean_micro_f1": 0.0,
+        "validation_false_positives": 0,
+        "training_timing_matches": 0
+      }
+    ],
+    "selected": {
+      "settings": {
+        "schema_version": "1.0",
+        "method": "trend_eta",
+        "history_windows": 2,
+        "min_ratio": 0.4,
+        "min_slope_per_second": 0.001,
+        "max_residual": 0.15,
+        "eta_offset_ms": 5000,
+        "health_binding_sha256": "e8be3a8d45167cb26764da42515135a11efe4a9f61866e03c5dec0898a34a533",
+        "interpretation": "Theil-Sen latency trend, strict threshold crossing and two-window confirmation; not a probability"
+      },
+      "training_by_run": {
+        "cct-probe-cct10-validation-20261128c-01": {
+          "tp": 1,
+          "fp": 19,
+          "fn": 14,
+          "scorable": 450,
+          "eligible": 509,
+          "micro_f1": 0.05714285714285714,
+          "conditional_timing_mae_ms": 5000.0,
+          "timing_pairs": 1,
+          "timing_residual_median_ms": 5000
+        },
+        "cct-probe-cct10-validation-20261128e-01": {
+          "tp": 0,
+          "fp": 25,
+          "fn": 14,
+          "scorable": 460,
+          "eligible": 520,
+          "micro_f1": 0.0,
+          "conditional_timing_mae_ms": null,
+          "timing_pairs": 0,
+          "timing_residual_median_ms": null
+        }
+      },
+      "validation_by_run": {
+        "cct-probe-cct10-validation-20261128k-01": {
+          "tp": 2,
+          "fp": 13,
+          "fn": 13,
+          "scorable": 452,
+          "eligible": 512,
+          "micro_f1": 0.13333333333333333,
+          "conditional_timing_mae_ms": 0.0,
+          "timing_pairs": 2,
+          "timing_residual_median_ms": 0.0
+        }
+      },
+      "validation_run_mean_micro_f1": 0.13333333333333333,
+      "validation_false_positives": 13,
+      "training_timing_matches": 2
+    },
+    "inputs": {
+      "cct-probe-cct10-validation-20261128c-01": {
+        "receipt.json": "aa5099301f12fc3d90f853ec7797868f54be1727ebe4b8905e69748e2ec05792",
+        "live-frame-proofs.jsonl": "15c1f9130ac7ecfa3570216f24c419ab4eef5191b612af02aa74ebd64fe48c04",
+        "prospective-decisions.jsonl": "0e266d81c2da0339de211053c360fb0943057f402a5ade5c4409d99fe5546eec",
+        "reference-service-windows.reviewed.json": "903350ca2e2b534f82ad06cf2305a45c5ae98716546012c379a04fdb8adba378"
+      },
+      "cct-probe-cct10-validation-20261128e-01": {
+        "receipt.json": "539fad5e9dd4e43962246ad52e7651049af81e44c84e42f00eef1457ca446708",
+        "live-frame-proofs.jsonl": "66852f590e07ad96c819a6ce349935f509cff703e1481f168e75568463b09d54",
+        "prospective-decisions.jsonl": "481afece86c9c17602be1fa68c74509958f027e03c2b761d6805047951828151",
+        "reference-service-windows.reviewed.json": "a2ef9e740a62f7c5aaeaa1d424f351156c6928667f2ffae4e34b527e372c3d95"
+      },
+      "cct-probe-cct10-validation-20261128k-01": {
+        "receipt.json": "6e1c917534c0cedad86fb2b14262844f7b33b0171f1fcf922f7be28db31f8e03",
+        "live-frame-proofs.jsonl": "f685f9b6850397a703ca4ca59e06a59e42617cb1246abc48345f10935f759517",
+        "prospective-decisions.jsonl": "7e55572d2f66f8d851d8c603b235a12fdbf6a497981532f0c0c72e7bf1b6b3bb",
+        "reference-service-windows.reviewed.json": "18eae045741475051e446ebd64cd3dd46fca2e7da6925f3637fd61cd90891c19"
+      }
+    },
+    "scope": "Development replay on original validation runs. No held-out test score or historical warning claim."
+  },
+  "unit_tests_passed": 151,
+  "fresh_heldout_test_evaluated": false,
+  "warning_lead_claimed": false,
+  "limits": [
+    "Settings chosen on three historical validation runs, never on the published test runs.",
+    "Two matched development training cases calibrate the capped timing offset; this is sparse evidence.",
+    "Validation F1 is a development score and cannot establish fresh performance or live warning."
+  ]
+}

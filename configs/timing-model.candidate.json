@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "method": "trend_eta",
+  "history_windows": 2,
+  "min_ratio": 0.4,
+  "min_slope_per_second": 0.001,
+  "max_residual": 0.15,
+  "eta_offset_ms": 5000,
+  "health_binding_sha256": "e8be3a8d45167cb26764da42515135a11efe4a9f61866e03c5dec0898a34a533",
+  "interpretation": "Theil-Sen latency trend, strict threshold crossing and two-window confirmation; not a probability",
+  "development_training_runs": [
+    "cct-probe-cct10-validation-20261128c-01",
+    "cct-probe-cct10-validation-20261128e-01"
+  ],
+  "development_validation_runs": [
+    "cct-probe-cct10-validation-20261128k-01"
+  ],
+  "training_timing_matches": 2,
+  "offset_empirically_calibrated": true,
+  "selection_rule": "Maximize equal-run validation micro F1, then fewer false positives; prefer more history/higher ratio on ties.",
+  "source_sha256": {
+    "analytics/timing.py": "b945105e404afadf799af9636050f429f1463bb780d9795eb36447d1bb5949bf",
+    "analytics/timing_evaluate.py": "de3631e166ca831fa77284b3b791249e88c1d7d9e1a13aa9b54bf4b171bc182a",
+    "scripts/select_timing_model.py": "8a79dbcb5c12b9026443cc7170981b65398f39b0f24d626aa37fabeb198663c3"
+  }
+}
