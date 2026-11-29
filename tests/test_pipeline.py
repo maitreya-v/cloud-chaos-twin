@@ -55,6 +55,17 @@ class PipelineTests(unittest.TestCase):
         e=envelope('test','experiments',{'run_id':'test','target_service':'frontend'},True)
         self.assertEqual(list(normalize(e,1800000000000,TOPICS['experiments'])),[])
 
+    def test_protojson_omitted_empty_log_arrays_are_valid_without_inventing_events(self):
+        payload={'resourceLogs':[{'resource':{'attributes':[{'key':'service.name','value':{'stringValue':'frontend'}}]},
+                                 'scopeLogs':[{}]}]}
+        for value in ('omitted',None,[]):
+            p=copy.deepcopy(payload)
+            if value!='omitted':p['resourceLogs'][0]['scopeLogs'][0]['logRecords']=value
+            self.assertEqual(list(normalize(envelope('live','logs',p,False),1800000000000,TOPICS['logs'])),[])
+        payload['resourceLogs'][0]['scopeLogs'][0]['logRecords']='malformed'
+        with self.assertRaisesRegex(ValueError,'repeated OTLP'):
+            list(normalize(envelope('live','logs',payload,False),1800000000000,TOPICS['logs']))
+
     def test_snapshot_interval(self):
         offsets={t:{'0':0} for t in TOPICS.values()}
         before={'endingOffsets':offsets}; after={'schema_version':'1.0','bootstrap':'localhost:9092','endingOffsets':{t:{'0':3} for t in TOPICS.values()}}
