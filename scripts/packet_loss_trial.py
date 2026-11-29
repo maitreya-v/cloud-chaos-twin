@@ -20,7 +20,7 @@ from observability.reference_control import ReferenceSession
 from observability.live_windows import LiveWindows
 from observability.signals import nanos
 from analytics.evaluate import evaluate,aggregate
-from analytics.heldout_validation import evaluate_labels
+from analytics.heldout_validation import evaluate_labels,freeze
 from chaos.loss_scope import LossScope,POLICY
 
 
@@ -84,13 +84,19 @@ def main():
     if not re.fullmatch(r'[a-z0-9]{8,14}',a.campaign):raise ValueError('Use a unique short campaign identifier')
     directory=ROOT/'outputs/packet-loss'/a.session_id;directory.mkdir(parents=True,exist_ok=False)
     lock=load(ROOT/'configs/reference.local.lock.json')
-    _,calibration=retained_training(a.training.resolve(),lock['image'])
+    _,retained=retained_training(a.training.resolve(),lock['image'])
     runs=[f'cct-probe-loss-{a.campaign}-{i:02d}' for i in (1,2)]
+    split=copy.deepcopy(retained['native']['split']);split['test']=runs
+    calibration=freeze(load(a.training/'service-windows.reviewed.json'),
+        load(a.training/'reference-service-windows.reviewed.json'),split,retained['native']['healthy_intervals'])
+    for channel in ('native','independent_reference'):
+        for key in ('latency_limits_ms','sample_counts','calibration_sha256'):
+            if calibration[channel][key]!=retained[channel][key]:raise ValueError('Retained healthy thresholds or inputs changed')
     source=subprocess.check_output(['git','rev-parse','HEAD'],text=True,cwd=ROOT).strip()
     plan={'frozen_at':pilot.utc(),'source_revision':source,'runs':runs,'partitions':{r:'held-out-test' for r in runs},
         'training_source':str(a.training),'mechanism':'outgoing packet loss','target':'productcatalogservice',
         'loss_percent':10,'duration_seconds':30,'workers':32,'horizon_ms':30000,'outcome_policy':'observed-pending-v2',
-        'candidate':'unchanged near_limit threshold 0.8; all five baselines unchanged',
+        'candidate':'unchanged near_limit threshold 0.8; all five baselines unchanged','split':split,
         'effect_gate':'n>=20 per phase; active caller p95 >= max(2*healthy p95, healthy p95+50ms); recovered p95 <= max(3*healthy p95, healthy p95+10ms)',
         'acceptance':'full independent request reconciliation; fault injected and recovered; no shopping errors; exact cluster restoration',
         'implementation_sha256':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in (
