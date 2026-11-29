@@ -1,5 +1,17 @@
 # CCT-10 status — November 28, 2026
 
+The latest [unchanged-rule replication and audit](CCT-10_FORECAST_REPLICATION.md)
+rebuilt the previous negative results, then completed a fresh validation and
+two held-out catalog trials with full independent coverage and clean
+restoration. Validation and the first test scored F1 0.0. The second test had
+near-limit TP/FP/FN 1/3/14, mean cutoff F1 0.071429 and micro F1 0.105263, with
+one 26.318-second frontend warning; all five baselines remained at 0.0. The
+0.8 rule, 30-second horizon, health thresholds, eligibility criteria and
+observed-pending-v2 policy were unchanged. This is one small positive case,
+not evidence of general accuracy. The report includes all runs, hashes and a
+disclosure distinguishing a separately failed shared-PC capture with the same
+short `k-01` identifier. Historical entries below retain their original scope.
+
 CCT-09 is complete. Owner-run coverage, healthy calibration, three bounded
 fault/recovery trials, paired tracing measurement and recorded fault pipeline
 replay now pass their technical checks. Teammate personal acceptance has not

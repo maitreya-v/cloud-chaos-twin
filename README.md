@@ -24,6 +24,16 @@ for the exact independent service labels from the final recorded trial.
 
 The [deployment record](docs/CCT-02_LOCAL_DEPLOYMENT.md) documents the baseline and its timing precision. The [task board](docs/TEAM_TASKS.md) defines the acceptance criteria for each deliverable.
 
+The subsequent [forecast audit and unchanged-rule replication](docs/CCT-10_FORECAST_REPLICATION.md)
+reproduced the historical negative scores and separated retrospective label F1
+from forecasting. Of two new held-out tests, one remained at F1 0.0; the other
+had one correct warning, three false predictions and fourteen misses (mean
+cutoff F1 0.0714; micro F1 0.1053), with 26.318 seconds of signed lead. All five
+baselines remained at 0.0. Raw coverage, feature eligibility, effect, recovery
+and restoration were verified. This small result does not establish general
+accuracy; the report preserves both tests and discloses a cross-host short-ID
+collision using campaign names and receipt hashes.
+
 The [current validation](docs/CCT-10_STATUS.md) reconciled 265,212 service calls
 across healthy training and three bounded productcatalog-delay trials, with
 22,101 successful HTTP operations including warm-up. All 2,190 measured service
