@@ -38,12 +38,14 @@ def main():
     f.add_argument('--run-id', required=True)
     f.add_argument('--cutoff-ms', type=int, required=True)
     f.add_argument('--horizons-ms', type=int, nargs='+', default=[10000, 30000, 60000])
+    f.add_argument('--timing-model',type=Path,help='Frozen development/validation trend-and-ETA settings')
     e = commands.add_parser('evaluate', help='Score saved predictions with separate finalized health outcomes')
     for name in ('prediction', 'outcomes', 'calibration', 'output'):
         e.add_argument('--' + name, type=Path, required=True)
     e.add_argument('--outcome-source', required=True)
     e.add_argument('--root-target', help='Verified initiating intervention, used only in scoring')
     e.add_argument('--outcome-calibration',type=Path,help='Separately fitted reference-channel thresholds using the same frozen protocol/split')
+    e.add_argument('--observed-pending',action='store_true',help='Use the separately declared observed-pending-v2 outcome policy')
     a = commands.add_parser('aggregate', help='Produce averages with equal weight per run')
     a.add_argument('evaluations', type=Path, nargs='+')
     a.add_argument('--output', type=Path, required=True)
@@ -84,12 +86,22 @@ def main():
         elif args.command == 'predict':
             result = predict(table(args.spans), table(args.windows), args.run_id, read_json(args.services),
                              args.cutoff_ms, read_json(args.calibration), args.horizons_ms)
+            if args.timing_model:
+                from .timing import add_forecasts
+                result=add_forecasts(result,table(args.windows),read_json(args.calibration),
+                                     read_json(args.timing_model),args.horizons_ms)
             write_json(args.output, result)
             print(args.output.resolve())
         elif args.command == 'evaluate':
-            result = evaluate(read_json(args.prediction), table(args.outcomes), read_json(args.calibration),
+            prediction=read_json(args.prediction)
+            evaluator=evaluate
+            if any(isinstance(f.get('estimated_time_to_impact_ms'),dict) for f in prediction['forecasts']):
+                from .timing_evaluate import evaluate_timed
+                evaluator=evaluate_timed
+            result = evaluator(prediction, table(args.outcomes), read_json(args.calibration),
                               args.outcome_source, args.root_target,
-                              read_json(args.outcome_calibration) if args.outcome_calibration else None)
+                              read_json(args.outcome_calibration) if args.outcome_calibration else None,
+                              args.observed_pending)
             write_json(args.output, result)
             print(args.output.resolve())
         elif args.command == 'aggregate':
