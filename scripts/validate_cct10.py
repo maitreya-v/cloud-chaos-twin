@@ -9,6 +9,7 @@ import datetime as dt
 import gzip
 import hashlib
 import importlib.util
+import inspect
 import json
 from pathlib import Path
 import statistics
@@ -94,7 +95,7 @@ def retained_training(source,image):
     return r,load(parent/'calibration.frozen.json')
 
 
-def main():
+def parse_args(argv=None):
     import argparse
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--session-id",required=True)
@@ -109,13 +110,26 @@ def main():
                    help="Passed validation run from an earlier restored attempt, retained as validation in the new split")
     p.add_argument("--test-count", type=int, choices=(1,2), default=2,
                    help="Number of fresh test IDs in a test-only retry (default: 2)")
-    a=p.parse_args()
+    p.add_argument("--test-target", choices=("productcatalogservice","shippingservice"), default="productcatalogservice")
+    p.add_argument("--workers", type=int, choices=(12,24,32), default=24,
+                   help="Bounded generator capacity; arrivals, resource limits and abort gates stay unchanged")
+    a=p.parse_args(argv)
     if a.test_only and (not a.near_limit or not a.reuse_healthy or not a.prior_validation):
         raise ValueError("Test-only retry requires --near-limit, --reuse-healthy and --prior-validation")
     if a.prior_validation and not a.test_only:
         raise ValueError("--prior-validation requires --test-only")
     if not a.test_only and a.test_count != 2:
         raise ValueError("--test-count=1 requires --test-only")
+    return a
+
+
+def capture_options(reference,observer,mode,target_service,workers):
+    return dict(profile="balanced",mode=mode,reference=reference,observer=observer,
+                target_service=target_service,workers=workers)
+
+
+def main():
+    a=parse_args()
     a.after_pair=a.after_pair.resolve()
     paired=load(a.after_pair/"receipt.json")
     if not paired["passed"] or paired["restoration_errors"]:raise ValueError("Paired measurement has not passed/restored")
@@ -154,6 +168,8 @@ def main():
         for name in ('analytics/forecast.py','analytics/health.py','analytics/evaluate.py'):
             if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=prior_plan['implementation_sha256'][name]:
                 raise ValueError('Prior validation used a different forecast or scoring implementation')
+    fault_targets={run:(a.test_target if run==plan['test'][-1] else 'productcatalogservice')
+                   for run in plan['validation']+plan['test']}
     if a.near_limit:
         previous = load(ROOT/"docs/evidence/CCT-10-validation-20261128.json")["runs"]
         if set(plan["test"] + plan["validation"]) & previous.keys():
@@ -166,6 +182,7 @@ def main():
             "frozen_utc": dt.datetime.now(dt.timezone.utc).isoformat(), "split": plan,
             "method": "near_limit", "score_threshold": 0.8, "horizon_ms": 30000,
             "outcome_policy": "observed-pending-v2", "comparators": "all five existing methods",
+            "fault_targets":fault_targets,"max_workers":a.workers,
             "test_only_retry": a.test_only,
             "prior_validation_source": str(a.prior_validation.relative_to(ROOT)) if prior else None,
             "prior_validation_evaluations_sha256": hashlib.sha256((a.prior_validation/'near-limit-evaluations.v2.json').read_bytes()).hexdigest() if prior else None,
@@ -174,13 +191,16 @@ def main():
     save(directory/"split.json",plan)
     receipt={"passed":False,"actor":"owner-assisted validation","paired_evidence":str(a.after_pair.relative_to(ROOT)),
              "test_only_retry":a.test_only,
-             "split":plan,"runs":{},"restoration_errors":[],"teammate_signoff_recorded":False}
+             "split":plan,"runs":{},"restoration_errors":[],"teammate_signoff_recorded":False,"fault_targets":fault_targets}
     expected_original=load(a.reuse_healthy.parent.parent/'reference-state.json')['original_deployments'] if retained else None
     reference=ReferenceSession(directory,a.session_id,lock["image"],expected_original)
     if prior:
         receipt['prior_validation_source']=str(a.prior_validation.relative_to(ROOT))
     spec=importlib.util.spec_from_file_location("cct_capture",ROOT/"scripts/cct10_pilot.py")
     capture=importlib.util.module_from_spec(spec);spec.loader.exec_module(capture)
+    # Fail before any cluster mutation if independently merged runner APIs differ.
+    inspect.signature(capture.run_protocol).bind('cct-probe-preflight',directory/'preflight',
+        **capture_options(reference,None,'fault',a.test_target,a.workers))
     scope=ShippingScope(directory,plan["test"][-1]) if a.test_target=="shippingservice" else None
     try:
         if scope:scope.install()
@@ -188,7 +208,8 @@ def main():
         def collect(run,mode,calibration=None):
             out=directory/"runs"/run
             observer=LiveWindows(calibration, near_limit=a.near_limit)
-            result=capture.run_protocol(run,out,profile="balanced",mode=mode,reference=reference,observer=observer,target=fault_targets.get(run,"productcatalogservice"),workers=a.workers)
+            result=capture.run_protocol(run,out,**capture_options(reference,observer,mode,
+                fault_targets.get(run,"productcatalogservice"),a.workers))
             receipt["runs"][run]={"passed":result["passed"],"coverage_review":result.get("coverage_review"),"error":result.get("error")}
             save(directory/"progress.json",receipt)
             if not result["passed"] or not result.get("coverage_review",{}).get("verified"):
@@ -238,7 +259,7 @@ def main():
                 save(out/"near-limit-evaluations.v2.json", comparison)
                 save(out/"near-limit-summary.v2.json", [row for row in aggregate(comparison)
                                                        if row["horizon_ms"] == 30000])
-            latency=phase_latency(out)
+            latency=phase_latency(out,fault_targets[run])
             receipt["runs"][run]["effect_and_recovery_passed"]=latency["effect_and_recovery_passed"]
             if not latency["effect_and_recovery_passed"]:raise ValueError("Fault effect/recovery latency did not pass its declared gate")
         receipt["passed"]=True

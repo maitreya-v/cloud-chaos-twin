@@ -256,7 +256,7 @@ def forward(service, port, directory, processes):
 
 
 def manifests(run, profile="original", mode="fault", workers=12):
-    if workers not in (12,32):raise ValueError("Unsupported capture worker allowance")
+    if workers not in (12,24,32):raise ValueError("Unsupported capture worker allowance")
     if profile not in ("original","balanced") or mode not in ("healthy","fault") or (profile=="original" and mode!="fault"):
         raise ValueError("unsupported pilot profile/mode")
     filename="balanced_capture.py" if profile=="balanced" else "fault_pilot_locust.py"
@@ -391,7 +391,8 @@ def review_reference(directory,run,archive,requests,reference,measured_start,mea
 
 
 def run_protocol(run, directory=None, profile="original", mode="fault", reference=None, observer=None,
-                 target_service="productcatalogservice"):
+                 target_service="productcatalogservice",workers=24):
+    if workers not in (12,24,32):raise ValueError("Unsupported capture worker allowance")
     if target_service not in FAULT_TARGETS:
         raise ValueError("Unsupported fault target")
     fault_name=FAULT_TARGETS[target_service]
@@ -405,7 +406,7 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
                             "healthy_seconds":120,"fault_seconds":30,"recovery_seconds":120}}
     receipt.update(profile=profile,mode=mode,target_service=target_service if mode=="fault" else None)
     if profile=="balanced":
-        receipt["protocol"]={"workers":24,"seed":42,"target_journeys_per_second":5,"warmup_seconds":120,
+        receipt["protocol"]={"workers":workers,"seed":42,"target_journeys_per_second":5,"warmup_seconds":120,
             "arrival_schedule":"25 journeys over 2.8s per epoch-aligned 5s interval, then drain",
             "warmup_rates":[[0,30,2],[30,60,3],[60,120,5]],"healthy_seconds":300 if mode=="healthy" else 120,
             "fault_seconds":30 if mode=="fault" else 0,"recovery_seconds":120 if mode=="fault" else 0}
