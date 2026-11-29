@@ -1,5 +1,9 @@
 # CCT-10 status — November 28, 2026
 
+## Current technical follow-up — November 29, 2026
+
+The owner-run calibration, reserved fault evaluations and later packet-loss comparison are technically verified. Two packet-loss trials passed full independent input coverage, effect, recovery and exact restoration; all six evaluations reproduced. The fixed candidate scored micro F1 0.058824 and 0.0. Generalized useful warning is unproven. The separate live pipeline now has measured application trace/log and observed feature-publication delay. [Current results and evidence](TECHNICAL_COMPLETION.md). Historical entries below describe their original measurement dates; personal joint sign-off is not invented.
+
 The latest [unchanged-rule replication and audit](CCT-10_FORECAST_REPLICATION.md)
 rebuilt the previous negative results, then completed a fresh validation and
 two held-out catalog trials with full independent coverage and clean

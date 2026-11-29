@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "verified_at": "2026-11-29T06:20:37.821821+00:00",
+  "scope": "The two previously unmeasured bounded engineering experiments are complete. This is not a claim of generalized useful forecasting or a personal teammate sign-off.",
+  "closed_followup_gates": [
+    "Continuous application trace/metric/selected-log processing and service/edge publication delay",
+    "Second fault mechanism: two reserved packet-loss effect/recovery trials with full independent input coverage"
+  ],
+  "live_receipt": "docs/evidence/CCT-live-application-pipeline-20261129.json",
+  "loss_receipt": "docs/evidence/CCT-packet-loss-validation-20261129.json",
+  "excluded_loss_receipt": "docs/evidence/CCT-packet-loss-excluded-20261129.json",
+  "private_evidence_packet": {
+    "filename": "CCT-technical-completion-20261129.zip",
+    "sha256": "d8b1174719e1c16bda61eeae081d2effe2859796009c35a32f4ead1e04e4c71b",
+    "bytes": 188392985,
+    "files": 2861,
+    "checksum_entries_verified": 2860
+  },
+  "software_checks": {
+    "unit_tests_passed": 136,
+    "tested_content_commit": "7ef80f4d871be4347da872dbb38127da24a50736",
+    "github_pr": "https://github.com/maitreya-v/cloud-chaos-twin/pull/27"
+  },
+  "restoration": {
+    "active_faults": 0,
+    "active_network_rule_configurations": 0,
+    "application_templates_replicas_and_ports_exactly_restored": true,
+    "collector_config_and_template_exactly_restored": true,
+    "dedicated_live_brokers_stopped": true,
+    "healthy_single_container_app_pods": 11,
+    "mithil_can_patch_app_deployments": true,
+    "mithil_permanent_binding_retained": true,
+    "monitoring_targets": [
+      {
+        "health": "up",
+        "job": "cct-collector",
+        "lastScrape": "2026-11-29T06:18:32.944473542Z"
+      },
+      {
+        "health": "up",
+        "job": "cct-service",
+        "lastScrape": "2026-11-29T06:18:33.521704084Z"
+      }
+    ],
+    "original_admission_policy_exactly_restored": true,
+    "owned_workloads_and_reference_configmaps_remaining": 0,
+    "passed": true,
+    "private_https_status": 200,
+    "verified_at": "2026-11-29T06:18:35.078412+00:00"
+  },
+  "shopping_smoke": {
+    "passed": true,
+    "steps": 7,
+    "source_summary_sha256": "b8ba46ac66321654aa57a1af4618a6e863717a8bdd8ca70856d7d283cbd3368a"
+  },
+  "preserved_submission_artifacts_sha256": {
+    "docs/submission/Cloud-Chaos-Twin-Report.pdf": "67c7e95abef484abd9108ccf6bb874f35ecb4dad472706f89537021ddf36205a",
+    "docs/submission/Cloud-Chaos-Twin-Slides.pdf": "623f665067cb4be85f876053f6f5839632dc3a23b6c558a85bfdb29094a49acb",
+    "docs/submission/Cloud-Chaos-Twin-Slides.pptx": "32be25a191e70de26fc8c44e34d75b9e5418bf63f084a4139d1bd6e774466d4f"
+  },
+  "preserved_submission_tags": {
+    "submission-2026-11-28": "4e9890c90a9db0e8d215fb46085f1965ed90a3bd",
+    "submission-2026-11-28-v2": "847f1d1f09b4c872673d19156b18f581ffdbb85f"
+  },
+  "followup_tag": "technical-completion-2026-11-29",
+  "personal_teammate_signoff_recorded": false,
+  "research_limits": [
+    "Useful repeatable warnings remain unproven; new near-limit micro F1 is 0.058823529411764705 and 0.0, with all five baselines at 0.0.",
+    "The matched new warning precedes the fault request; no causal warning claim is established.",
+    "One host, one packet-loss severity and two held-out repeats; no multi-host or maximum-throughput claim.",
+    "Live feature observations remain incomplete without an independent coverage certificate; scored forecasts use the direct-query path.",
+    "A clean checkpoint restart is validated; arbitrary mid-write crash recovery is not."
+  ],
+  "human_submission_steps": [
+    "Personal final sign-off",
+    "Timed presentation rehearsal",
+    "Brightspace uploads"
+  ],
+  "addendum": {
+    "path": "docs/submission/Cloud-Chaos-Twin-Technical-Addendum.pdf",
+    "pages": 2,
+    "sha256": "ae628883369a9f68b3a2dfae2130dd432986522df4c11684661e446638e40865",
+    "builder_sha256": "bb57c303d3606b7a312e8b4f8a47c78b46b54020fbefdf90174c7f581df022a4",
+    "byte_identical_rebuild_verified": true
+  }
+}

@@ -1,8 +1,16 @@
 # Team task board
 
+## Current technical follow-up — November 29, 2026
+
+Both previously unmeasured engineering experiments now pass: bounded live application processing/feature publication and two held-out packet-loss trials. The live path independently reconciled 168 Kafka messages and 10,071 normalized records, verified the feature values and passed checkpoint restart. Both packet-loss trials passed independent trace coverage, effect/recovery and exact restoration. All six forecast evaluations reproduced; near-limit micro F1 was 0.058824 and 0.0, while every baseline scored 0.0. Useful repeatable warning remains unproven. Failed attempts remain excluded and recorded. Personal sign-off is not implied.
+
+[Technical acceptance, exact run IDs and reproduction](TECHNICAL_COMPLETION.md) · [Live receipt](evidence/CCT-live-application-pipeline-20261129.json) · [Packet-loss receipt](evidence/CCT-packet-loss-validation-20261129.json)
+
+Earlier milestones below retain their original dates and acceptance scope.
+
 ## Submission snapshot
 
-The submission contains a three-slide presentation with timed notes, the technical report, and the offline demo. Merul independently verified every checksum in the November 28 replication packet and rebuilt the six-method evaluation for validation and both held-out tests. The measured frontend lead was 26.318 seconds in test k-02. A second failure mechanism, continuous application trace/log and feature latency, and repeatable warning performance remain research extensions. Dated entries below describe the state at each milestone. [Submission files](submission/) · [Reproduction receipt](evidence/CCT-10-submission-reproduction.json)
+The submission contains a three-slide presentation with timed notes, the technical report, and the offline demo. Merul independently verified every checksum in the November 28 replication packet and rebuilt the six-method evaluation for validation and both held-out tests. The measured frontend lead was 26.318 seconds in test k-02. At that snapshot a second failure mechanism and continuous application trace/log and feature latency remained unmeasured; their later validation is linked above. Repeatable useful warning remains unproven. Dated entries below describe the state at each milestone. [Submission files](submission/) · [Reproduction receipt](evidence/CCT-10-submission-reproduction.json)
 
 ## Forecast comparison audit and owner replication - November 28, 2026
 

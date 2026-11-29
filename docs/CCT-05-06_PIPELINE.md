@@ -1,5 +1,9 @@
 # Param · CCT-05 / CCT-06 implementation and handoff
 
+## Later technical acceptance — November 29, 2026
+
+A bounded live Collector → Kafka → Spark → Parquet application capture now passes record/offset reconciliation, independently reconstructed service/edge features and a clean checkpoint restart. It measured trace, metric, selected-log and feature-publication latency. [Current measured results](LIVE_PIPELINE_VALIDATION.md). The original contributor handoff and dated checklist below remain historical; no personal teammate acceptance is implied.
+
 ## Status
 
 CCT-05 and CCT-06 have been implemented and validated on the contributor's Mac using local Kafka and Spark 4.0.1 (`local[2]`). The development sandbox previously passed 36 offline unit tests. The local synthetic smoke test, three scale points and healthy recorded-telemetry replay all produced matching normalized counts. Synthetic restart count checks passed at every scale. This is offline replay, not continuous live streaming or a prospective forecast.

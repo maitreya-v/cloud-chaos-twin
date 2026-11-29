@@ -1,5 +1,9 @@
 # Mithil Bavishi · CCT-09 / CCT-10 and analytics handoff
 
+## Later technical acceptance — November 29, 2026
+
+The original checklist below records the November 25 handoff. Subsequent owner-run work supplied independently verified healthy calibration, reserved fault/recovery datasets and prospective evaluation. The later packet-loss trials reproduce all six methods with unchanged thresholds and scoring; candidate micro F1 was 0.058824 and 0.0. [Current evidence and limits](TECHNICAL_COMPLETION.md). These are technical results, not personal teammate sign-offs or proof of useful forecasting or a calibrated time-to-impact model.
+
 ## Assignment and starting state
 
 Mithil owns CCT-09, the real dependency graph and baseline metrics, and joint CCT-10 with Merul for health labels and forecast timing. The project plan also assigns root-cause/cascade comparisons, evaluation and visualization. Maitreya owns dashboard integration; Param supports evaluation data preparation; Komalika owns faults and verified ground truth.

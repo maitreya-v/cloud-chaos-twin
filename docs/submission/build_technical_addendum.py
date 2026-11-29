@@ -36,7 +36,7 @@ def build():
     def p(text,kind='body'):return Paragraph(text,styles[kind])
     def add(text,kind='body'):story.append(p(text,kind))
     def table(rows,widths):
-        cells=[[p(escape(str(c)),'small') for c in row] for row in rows]
+        cells=[[p(('<b>'+escape(str(c))+'</b>') if i==0 else escape(str(c)),'small') for c in row] for i,row in enumerate(rows)]
         t=Table(cells,colWidths=widths,repeatRows=1,hAlign='LEFT')
         t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),PALE),('VALIGN',(0,0),(-1,-1),'TOP'),
             ('LINEBELOW',(0,0),(-1,0),.7,GREEN),('BOTTOMPADDING',(0,0),(-1,-1),6),('TOPPADDING',(0,0),(-1,-1),6)]))
@@ -46,7 +46,7 @@ def build():
     add('Supplement to the frozen November 28 submission. This records later processing and failure-mechanism measurements. It does not replace the original forecast trials or establish reliable prediction.')
     add('Live application processing and feature publication','heading')
     add(f"Run <b>{live['run_id']}</b> passed with {live['broker_messages']} Kafka messages, {sum(live['counts'].values()):,} normalized records and {live['commits_while_workload_active']} commits during active shopping. Every physical broker offset and normalized content hash reconciled. A clean checkpoint restart preserved committed files byte for byte.")
-    rows=[['Signal','Rows','Event → saved p95','Broker → saved p95']]
+    rows=[['Signal','Rows','Event to saved p95','Broker to saved p95']]
     for name,label in [('spans','Traces'),('metrics','Metrics'),('logs','Selected logs')]:
         v=live['delay_ms'][name];rows.append([label,f"{live['counts'][name]:,}",f"{v['event_to_commit_p95']/1000:.3f} s",f"{v['broker_to_commit_p95']/1000:.3f} s"])
     table(rows,[128,80,150,148])
@@ -92,7 +92,7 @@ def build():
         c.drawString(53,30,'Group 1 · Technical validation supplement · November 29, 2026')
         c.drawRightString(559,30,str(doc.page))
     doc=SimpleDocTemplate(str(OUT),pagesize=letter,rightMargin=53,leftMargin=53,topMargin=45,bottomMargin=54,
-        title='Cloud Chaos Twin | Technical validation follow-up',author='Stony Brook University, Group 1')
+        title='Cloud Chaos Twin | Technical validation follow-up',author='Stony Brook University, Group 1',invariant=True)
     doc.build(story,onFirstPage=footer,onLaterPages=footer,canvasmaker=partial(canvas.Canvas,invariant=True))
     return OUT
 
