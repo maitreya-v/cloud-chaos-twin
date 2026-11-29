@@ -95,4 +95,4 @@ Campaign: `cct-validation-forecast-rerun-20261128-01`. Positive run: `cct-probe-
 | Positive-run reference-service-windows.reviewed.json | `2b8c3a907385d09aec8e674fa927a106e5986449f9463a0c03b1cdca0764835f` |
 | Positive-run heldout-label-validation.json | `59dc0e1cb5f6f460c6835215a2063e9b348dd860c5b4c8f52bceb9f0429e94ac` |
 
-The private ZIP includes every artifact above and a full `manifest.json` and `SHA256SUMS`. The first owner test and validation are retained alongside this small positive result. The shared-PC failed near08/k-01 capture remains a separate campaign and is excluded.
+The private ZIP contains the campaign and per-run files, plus a full `manifest.json` and `SHA256SUMS`. The first owner test and validation are retained alongside this small positive result. The shared-PC failed near08/k-01 capture remains a separate campaign and is excluded.
