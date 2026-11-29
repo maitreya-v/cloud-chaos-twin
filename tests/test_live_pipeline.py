@@ -5,6 +5,7 @@ from ingestion.contract import TOPICS,envelope
 from observability.export_sample import sample
 from processing.live import parse_live
 from processing.live_features import build_features
+from scripts.verify_live_capture import content_matches
 
 
 class LivePipelineTests(unittest.TestCase):
@@ -52,3 +53,9 @@ class LivePipelineTests(unittest.TestCase):
                  service='frontend',kind='SERVER',event_ns=5000000000,duration_ms=1.,error=False,available_ms=5000)
         self.assertEqual(build_features([row],9999)['service_windows'],[])
         self.assertEqual(build_features([row],10000)['service_windows'][0]['end_ms'],10000)
+
+    def test_persisted_values_are_checked_instead_of_trusting_hash_column(self):
+        _,row=next(parse_live(self.row(sample()['traces']),'fixture-checkout',2000000000010))
+        self.assertTrue(content_matches(row))
+        row['duration_ms']+=1
+        self.assertFalse(content_matches(row))
