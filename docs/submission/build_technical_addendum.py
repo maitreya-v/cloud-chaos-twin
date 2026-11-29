@@ -76,6 +76,12 @@ def build():
             row.append(f"{score['tp']}/{score['fp']}/{score['fn']}; {f1}")
         rows.append(row)
     table(rows,[146,180,180])
+    for run,value in loss['runs'].items():
+        for warning in value['matched_near_limit_warnings']:
+            timing=f"Test {run.rsplit('-',1)[-1]}: {warning['service']} warning lead {warning['signed_warning_ms']/1000:.3f} s. "
+            if warning['warning_preceded_fault_request']:
+                timing+=f"It preceded the fault request by {warning['fault_request_minus_emission_ms']/1000:.3f} s; this does not establish causal prediction."
+            add(timing,'small')
     add('All six evaluations were reproduced from saved prospective predictions and independently rebuilt outcome windows. Counts are service/cutoff pairs; overlapping horizons are correlated. Full per-method coverage and signed warning leads are in the linked receipt. The earlier excluded campaign failed a strict two-millisecond timing guard during a supported wall-clock discontinuity; it contributes no forecast scores. No guard was relaxed.','small')
     add('Interpretation and reproduction','heading')
     add('These measurements close the two previously unmeasured engineering experiments. Reliable warning performance remains unproven. Forecasts used the independent direct-query path; these data do not establish warning lead time through Kafka and Spark. The November 28 test reported 1 TP / 3 FP / 14 FN and micro F1 0.1053. Its warning preceded the fault request, so its timing does not prove that fault caused the signal.','small')

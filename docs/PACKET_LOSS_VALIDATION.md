@@ -49,3 +49,5 @@ captures stay outside Git; public receipts contain aggregate results and hashes.
 
 Network loss and bounded durations follow the official
 [Chaos Mesh NetworkChaos API](https://chaos-mesh.org/docs/simulate-network-chaos-on-kubernetes/).
+
+For a saved restored campaign, `scripts/verify_loss_capture.py CAMPAIGN OUTPUT --training HEALTHY_RUN` independently rebuilds request pairing, observed health values, labels and all six evaluations. Offline reconciliation produces a new review time; the checker preserves the original recorded availability and verifies that it follows source closure. It does not backdate new review metadata or replace the captured prediction times.

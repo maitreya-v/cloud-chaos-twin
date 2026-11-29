@@ -22,6 +22,19 @@ def lines(path):
     with path.open() as source:return [json.loads(line) for line in source]
 
 
+def verify_rebuilt_windows(rebuilt,saved,source_closed_ms):
+    # Reconciliation stamps the time of its review. A later offline review has
+    # a later availability, while the archived delivery/review time must remain
+    # unchanged. Rebuild every observation and validate that historical bound.
+    if len(rebuilt)!=len(saved):raise ValueError('Independent window roster differs')
+    for actual,original in zip(rebuilt,saved):
+        if {k:v for k,v in actual.items() if k!='available_ms'}!={k:v for k,v in original.items() if k!='available_ms'}:
+            raise ValueError('Independent health observations do not reproduce')
+        if type(original['available_ms']) is not int or original['available_ms']<max(source_closed_ms,original['end_ms']):
+            raise ValueError('Original review availability precedes its captured source')
+    return saved
+
+
 def verify(directory,training=None):
     directory=Path(directory);receipt=load(directory/'receipt.json');plan=load(directory/'plan.frozen.json')
     if not receipt['passed'] or receipt['restoration_errors']:raise ValueError('Campaign has not passed/restored')
@@ -52,8 +65,9 @@ def verify(directory,training=None):
                         load(folder/'reference-after.json'),lines(folder/'reference.jsonl'))
         if digest(pairs)!=digest(lines(folder/'reference-pairs.jsonl')):raise ValueError('Independent request pairing changed')
         pods=lines(folder/'pods.jsonl');a,b=[nanos(t) for t in r['measurement_interval_utc']]
-        windows=reference_windows(run,pairs,(a+999999)//1000000,b//1000000,pods)
-        if windows!=load(folder/'reference-service-windows.reviewed.json'):raise ValueError('Independent health inputs do not reproduce')
+        rebuilt_windows=reference_windows(run,pairs,(a+999999)//1000000,b//1000000,pods)
+        source_closed=max((nanos(r['finished_at'])+999999)//1000000,max(p['reference_seen_ms'] for p in pairs))
+        windows=verify_rebuilt_windows(rebuilt_windows,load(folder/'reference-service-windows.reviewed.json'),source_closed)
         agreement=evaluate_labels(load(folder/'service-windows.reviewed.json'),windows,run,calibration)
         if agreement!=load(folder/'heldout-label-validation.json'):raise ValueError('Saved health-label matrix differs')
         predictions=lines(folder/'prospective-decisions.jsonl')
@@ -77,6 +91,7 @@ def verify(directory,training=None):
         requests=lines(folder/'requests.jsonl')
         clock=[(v['completed_epoch']-v['started_epoch'])*1000-v['latency_ms'] for v in requests]
         result['runs'][run]={'scores':scores,'effect':effect,'workload':r['workload_report'],
+            'independent_observations_and_labels_rebuilt':True,'original_review_availability_retained_and_bounded':True,
             'execution_source_revision':r['source_revision'],
             'matched_near_limit_warnings':warnings,
             'clock_diagnostic':{'requests':len(clock),'wall_minus_monotonic_max_abs_ms':max(map(abs,clock)),
