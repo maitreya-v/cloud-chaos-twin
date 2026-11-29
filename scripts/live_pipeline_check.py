@@ -107,7 +107,7 @@ def run(a):
         cfg=json.loads(original_cm['data']['config.yaml'])
         cfg['exporters']['kafka/live']={'brokers':[broker_ip+':9092'],'producer':{'required_acks':-1},
             **{signal:{'topic':'cct.'+signal,'encoding':'otlp_json'} for signal in ('traces','metrics','logs')}}
-        for signal in ('traces','metrics','logs'):cfg['service']['pipelines'][signal]['exporters'].append('kafka/live')
+        for signal_name in ('traces','metrics','logs'):cfg['service']['pipelines'][signal_name]['exporters'].append('kafka/live')
         text=json.dumps(cfg,indent=2);config=directory/'collector.live.json';config.write_text(text+'\n')
         cimage=original_deploy['spec']['template']['spec']['containers'][0]['image']
         command(['docker','run','--rm','-v',str(config)+':/conf/live.json:ro',cimage,'validate','--config=/conf/live.json'],60)
