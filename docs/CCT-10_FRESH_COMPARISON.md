@@ -117,3 +117,5 @@ validation run and two tests on one host with unchanged healthy calibration.
 Direct trace-query forecasts do not prove forecasting through Kafka/Spark.
 Further method changes need a new freeze and fresh reserved whole-run tests;
 these outcomes must not become their held-out test set.
+
+For the independent comparison with the shared-PC test, see the [30-second forecast audit](CCT-10_FORECAST_AUDIT.md). It includes the published file hashes and separates live forecasts, retrospective labels and synthetic replay.
