@@ -79,6 +79,13 @@ class LossScope:
                     {'op':'test','path':'/spec','value':self.expected},
                     {'op':'replace','path':'/spec','value':self.original['spec']}])])
             assert get(['get','validatingadmissionpolicy',POLICY,'-o','json'])['spec']==self.original['spec']
+            for _ in range(40):
+                try:kube(['create','--dry-run=server','-f','-'],fault_manifest(self.runs[0],mechanism='loss'))
+                except RuntimeError as error:
+                    if POLICY in str(error) and 'denied' in str(error).lower():break
+                    raise
+                time.sleep(.25)
+            else:raise ValueError('Restored admission denial has not become effective')
         except Exception as error:errors.append(str(error))
         save(self.directory/'admission.restored.json',{'restored':not errors,'errors':errors})
         return errors
