@@ -1,5 +1,25 @@
 # Team task board
 
+## Forecast comparison audit and owner replication - November 28, 2026
+
+- Rebuilt four archived valid evaluations from saved predictions and independent
+  windows; the prior F1 1.0 was retrospective label agreement, not a forecast.
+- Froze unchanged source `a3f1acd` and completed validation plus two held-out
+  catalog trials: all 16,251 HTTP operations succeeded, all 195,012 SERVER calls
+  reconciled and all 1,590 measured service-windows passed independent coverage.
+- Validation and the first test had F1 0.0. The second near-limit test had
+  TP/FP/FN 1/3/14, mean cutoff F1 0.071429, micro F1 0.105263 and one
+  26.318-second frontend warning. The five baselines stayed at 0.0. Both tests
+  remain reported; no rule was selected or tuned on their outcomes.
+- Reconstructed all 157 saved feature fingerprints, states, eligibility sets
+  and near-limit predictions. Original app templates/ports restored, eleven
+  app pods healthy, no faults/probes, both monitoring targets up, private HTTPS
+  200, and Mithil's persistent grant retained.
+
+See [the results, limitations and dataset identity disclosure](CCT-10_FORECAST_REPLICATION.md).
+The owner campaign's `k-01` is identified by its campaign and receipt hash;
+the different shared-PC `near08/k-01` failed coverage and remains excluded.
+
 ## Shared-PC reproduction — November 28, 2026
 
 PR #18 is merged at `a49aaf5`. The saved real-run demo reproduced byte for byte
