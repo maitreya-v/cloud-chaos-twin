@@ -6,13 +6,13 @@ replay now pass their technical checks. Teammate personal acceptance has not
 been recorded. The current forecasting baselines did not demonstrate successful
 advance warning in the separately scored final trial.
 
-The subsequent [fresh near-limit study](CCT-10_FRESH_COMPARISON.md) is now
-complete: one catalog validation, one catalog test and one shipping test passed
-effect, recovery and independent coverage checks. The fixed candidate and all
-five baselines have micro F1 0.0 at 30 seconds in every run. The candidate added
-one false prediction in the catalog test and six in the shipping test, with no
-correct warning. These are service/cutoff observations, not independent alarm
-incidents. Original campaign results below retain their original scope.
+A later [fresh held-out test](CCT-10_VALIDATION.md#remote-collector-retry-november-28)
+compared the frozen near-limit candidate with all five baselines on 50 timely
+cutoffs. All scored 30-second F1 0.0; the candidate added three false positives.
+A second attempt and its replacement failed separate capture gates and are
+excluded. A [shipping-service fault trial](evidence/CCT-07-shipping-trial-20261128.json)
+passed effect, recovery and policy-restoration checks, extending the tested
+fault target without establishing better forecasting accuracy.
 
 ## Independent healthy capture and frozen thresholds
 

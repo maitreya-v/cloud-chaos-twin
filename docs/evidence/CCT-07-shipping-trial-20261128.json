@@ -1,0 +1,116 @@
+{
+  "admission_checks": [
+    {
+      "admitted": true,
+      "case": "shipping allowed",
+      "expected_admitted": true
+    },
+    {
+      "admitted": true,
+      "case": "catalog allowed",
+      "expected_admitted": true
+    },
+    {
+      "admitted": false,
+      "case": "other target",
+      "expected_admitted": false
+    },
+    {
+      "admitted": false,
+      "case": "other namespace selector",
+      "expected_admitted": false
+    },
+    {
+      "admitted": false,
+      "case": "all pods",
+      "expected_admitted": false
+    },
+    {
+      "admitted": false,
+      "case": "packet loss",
+      "expected_admitted": false
+    },
+    {
+      "admitted": false,
+      "case": "duration too long",
+      "expected_admitted": false
+    },
+    {
+      "admitted": false,
+      "case": "zero duration",
+      "expected_admitted": false
+    },
+    {
+      "admitted": false,
+      "case": "delay too large",
+      "expected_admitted": false
+    },
+    {
+      "admitted": false,
+      "case": "jitter too large",
+      "expected_admitted": false
+    },
+    {
+      "admitted": false,
+      "case": "correlated delay",
+      "expected_admitted": false
+    },
+    {
+      "admitted": false,
+      "case": "incoming delay",
+      "expected_admitted": false
+    },
+    {
+      "admitted": false,
+      "case": "remote target",
+      "expected_admitted": false
+    },
+    {
+      "admitted": false,
+      "case": "external target",
+      "expected_admitted": false
+    },
+    {
+      "admitted": false,
+      "case": "other resource name",
+      "expected_admitted": false
+    }
+  ],
+  "artifact_sha256": {
+    "cct-probe-shipping-20261128-01/receipt.json": "5ca6209af4596d8029434919791a9882fbee8ee5132cf17bd78f9fa95f02dcd0",
+    "cct-probe-shipping-20261128-02/admission-checks.json": "eddad5dd4c9e80350a7616aee8811933a4d77bb9e6be98a2e34f571ecd389568",
+    "cct-probe-shipping-20261128-02/capture/receipt.json": "57a47e84f2de0129bb572aca437508841490f420c4af8b4b52cc4fa06a746da7",
+    "cct-probe-shipping-20261128-02/receipt.json": "3472803c27a350788d6cddb94e1d72c8875f5d927e9554748161b3767bb4b00b"
+  },
+  "automatic_recovery_observed": true,
+  "capture_cleanup_errors": [],
+  "capture_passed": true,
+  "fault_injected": true,
+  "passed": true,
+  "phase_latency": {
+    "effect_and_recovery_passed": true,
+    "healthy": {
+      "median_ms": 0.2115,
+      "n": 734
+    },
+    "injection_observed": {
+      "median_ms": 108.8,
+      "n": 177
+    },
+    "recovery": {
+      "median_ms": 0.217,
+      "n": 340
+    },
+    "scope": "caller RPC to shippingservice; observed phase bounds, boundary-crossing calls excluded"
+  },
+  "policy_restoration_errors": [],
+  "preflight_attempt": {
+    "fault_injected": false,
+    "passed": false,
+    "policy_restoration_errors": [],
+    "reason": "Unexpected admission result: shipping allowed",
+    "run_id": "cct-probe-shipping-20261128-01"
+  },
+  "run_id": "cct-probe-shipping-20261128-02",
+  "target_service": "shippingservice"
+}

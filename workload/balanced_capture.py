@@ -1,6 +1,6 @@
 """Bounded, paced browse/cart/checkout traffic for independently checked captures.
 
-Twelve workers, average five journeys/s after a gradual 120s warm-up. Each
+Twenty-four workers, average five journeys/s after a gradual 120s warm-up. Each
 epoch-aligned five-second interval starts 25 journeys over 2.8s, then drains.
 Every journey checks browse, one-item cart addition, and synthetic checkout.
 This is separate from the unchanged five-user overhead benchmark.
@@ -19,7 +19,7 @@ import requests
 
 RUN=os.environ["CCT_RUN_ID"]
 WORKERS=int(os.environ.get("CCT_CAPTURE_WORKERS","12"))
-if WORKERS not in (12,32):raise ValueError("unsupported bounded worker allowance")
+if WORKERS not in (12,24,32):raise ValueError("unsupported bounded worker allowance")
 MODE=os.environ["CCT_CAPTURE_MODE"]
 if MODE not in ("healthy","fault"):raise ValueError("unknown capture mode")
 RESULTS=Path("/results")

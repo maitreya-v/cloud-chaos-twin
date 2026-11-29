@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Owner-run, bounded productcatalog delay pilot. Evidence is partial, not calibration.
+"""Owner-run, bounded catalog or shipping delay pilot. Evidence is partial, not calibration.
 
 Only creates its own disposable load pod/config and the admission-fenced 30s
 NetworkChaos. Requires the existing healthy Boutique, monitoring and Chaos Mesh.
@@ -43,6 +43,7 @@ join_helper = module("pilot_join", HANDOFF / "join_windows.py")
 KUBE = ["kubectl", "--kubeconfig", str(ROOT / ".local/kubeconfig"),
         "--context", "kind-cloud-chaos-twin", "--request-timeout=4s"]
 FAULT = "cct-productcatalog-delay"
+FAULT_TARGETS = {"productcatalogservice": FAULT, "shippingservice": "cct-shipping-delay"}
 NS = "cct-app"
 
 
@@ -59,11 +60,24 @@ def save(path, value):
 
 
 def kube(args, obj=None):
-    result = subprocess.run(KUBE + args, input=json.dumps(obj) if obj is not None else None,
-                            capture_output=True, text=True, timeout=8)
-    if result.returncode:
-        raise RuntimeError(result.stderr.strip() or "Kubernetes request failed")
-    return result.stdout
+    read_only = 'get' in args[:3] and obj is None
+    for attempt in range(2 if read_only else 1):
+        try:
+            result = subprocess.run(KUBE + args, input=json.dumps(obj) if obj is not None else None,
+                                    capture_output=True, text=True, timeout=8)
+        except subprocess.TimeoutExpired:
+            if not read_only or attempt:
+                raise
+            print('Retrying read-only Kubernetes GET after transport timeout', flush=True)
+            continue
+        if result.returncode:
+            message = result.stderr.strip() or "Kubernetes request failed"
+            transient = 'context deadline exceeded' in message or 'Client.Timeout exceeded' in message
+            if read_only and not attempt and transient:
+                print('Retrying read-only Kubernetes GET after transport timeout', flush=True)
+                continue
+            raise RuntimeError(message)
+        return result.stdout
 
 
 def kjson(args, obj=None):
@@ -71,8 +85,15 @@ def kjson(args, obj=None):
 
 
 def http(base, path):
-    with request.urlopen(base + path, timeout=3) as response:
-        return json.load(response)
+    # Remote port-forwards can lose a single read during otherwise healthy
+    # warm-up. A second bounded GET preserves the sensor; two failures stop it.
+    for attempt in range(2):
+        try:
+            with request.urlopen(base + path, timeout=3) as response:
+                return json.load(response)
+        except (OSError, ValueError):
+            if attempt:
+                raise
 
 
 def stream_command(args):
@@ -82,13 +103,13 @@ def stream_command(args):
     return [a for a in KUBE if not a.startswith("--request-timeout=")] + ["--request-timeout=0"] + args
 
 
-def fault_manifest(run, target="productcatalogservice"):
-    if target not in ("productcatalogservice","shippingservice"):raise ValueError("Unsupported bounded delay target")
-    name="cct-shipping-delay" if target=="shippingservice" else FAULT
+def fault_manifest(run, target_service="productcatalogservice"):
+    if target_service not in FAULT_TARGETS:
+        raise ValueError("Unsupported fault target")
     return {"apiVersion": "chaos-mesh.org/v1alpha1", "kind": "NetworkChaos",
-            "metadata": {"name": name, "namespace": NS, "annotations": {"cct.run_id": run}},
+            "metadata": {"name": FAULT_TARGETS[target_service], "namespace": NS, "annotations": {"cct.run_id": run}},
             "spec": {"action": "delay", "mode": "one", "direction": "to",
-                     "selector": {"namespaces": [NS], "labelSelectors": {"app": target}},
+                     "selector": {"namespaces": [NS], "labelSelectors": {"app": target_service}},
                      "delay": {"latency": "100ms", "jitter": "10ms", "correlation": "0"}, "duration": "30s"}}
 
 
@@ -164,7 +185,9 @@ class Archive:
 
     def run(self):
         schedule, active = [], {}
-        with gzip.open(self.directory / "jaeger-observations.jsonl.gz", "wt") as out, ThreadPoolExecutor(max_workers=6) as pool:
+        # Four reads per request at fifteen requests/s need more concurrency
+        # across the remote access route. Query cadence and deadlines are unchanged.
+        with gzip.open(self.directory / "jaeger-observations.jsonl.gz", "wt") as out, ThreadPoolExecutor(max_workers=16) as pool:
             while not self.stop.is_set() or schedule or active or not self.pending.empty():
                 while not self.pending.empty():
                     event = self.pending.get()
@@ -233,7 +256,7 @@ def forward(service, port, directory, processes):
 
 
 def manifests(run, profile="original", mode="fault", workers=12):
-    if workers not in (12,32):raise ValueError("Unsupported capture worker allowance")
+    if workers not in (12,24,32):raise ValueError("Unsupported capture worker allowance")
     if profile not in ("original","balanced") or mode not in ("healthy","fault") or (profile=="original" and mode!="fault"):
         raise ValueError("unsupported pilot profile/mode")
     filename="balanced_capture.py" if profile=="balanced" else "fault_pilot_locust.py"
@@ -367,8 +390,12 @@ def review_reference(directory,run,archive,requests,reference,measured_start,mea
     return result
 
 
-def run_protocol(run, directory=None, profile="original", mode="fault", reference=None, observer=None, target="productcatalogservice", workers=12):
-    fault_name=fault_manifest(run,target)["metadata"]["name"]
+def run_protocol(run, directory=None, profile="original", mode="fault", reference=None, observer=None,
+                 target_service="productcatalogservice",workers=24):
+    if workers not in (12,24,32):raise ValueError("Unsupported capture worker allowance")
+    if target_service not in FAULT_TARGETS:
+        raise ValueError("Unsupported fault target")
+    fault_name=FAULT_TARGETS[target_service]
     if not re.fullmatch(r"cct-probe-[a-z0-9-]{1,45}", run):
         raise ValueError("Use a unique cct-probe-* DNS label")
     directory = Path(directory) if directory is not None else ROOT / "outputs/experiments" / run
@@ -377,7 +404,7 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
                "actor": "owner-assisted controlled pilot", "passed": False, "fault": {}, "cleanup_errors": [],
                "protocol": {"users":5,"spawn_rate":1,"seed":42,"think_seconds":[1,10],"warmup_seconds":120,
                             "healthy_seconds":120,"fault_seconds":30,"recovery_seconds":120}}
-    receipt.update(profile=profile,mode=mode,fault_target=target)
+    receipt.update(profile=profile,mode=mode,target_service=target_service if mode=="fault" else None)
     if profile=="balanced":
         receipt["protocol"]={"workers":workers,"seed":42,"target_journeys_per_second":5,"warmup_seconds":120,
             "arrival_schedule":"25 journeys over 2.8s per epoch-aligned 5s interval, then drain",
@@ -418,7 +445,7 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
             raise RuntimeError("Monitoring targets must both be up before starting")
         if not http(jaeger, "/api/services").get("data"):
             raise RuntimeError("Jaeger has no service data")
-        manifest = fault_manifest(run,target)
+        manifest = fault_manifest(run,target_service)
         if mode=="fault":
             save(directory / "fault.request.json", manifest)
             kube(["create", "--dry-run=server", "-f", "-"], manifest)
@@ -530,6 +557,8 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
                         raise RuntimeError("Node resource headroom/health stop condition")
                     next_resources = time.monotonic()+10
                 if mode=="fault" and measured_start is not None and time.time() >= measured_start+120 and not fault_attempted:
+                    if observer and len(observer.frames)<3:
+                        raise RuntimeError("Fewer than three verified baseline frames; refusing fault injection")
                     # Check the cluster again immediately before injection.
                     if kjson(["get","networkchaos","-A","-o","json"])["items"]:
                         raise RuntimeError("Another fault appeared before injection")
@@ -548,7 +577,7 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
                     receipt["fault"]["uid"] = created["metadata"]["uid"]
                     receipt["fault"]["request_completed_ms"] = ms()
                     save(directory/"fault.created.json",created)
-                    print("Fault requested: "+target+" outgoing 100ms ±10ms, 30s",flush=True)
+                    print("Fault requested: "+target_service+" outgoing 100ms ±10ms, 30s",flush=True)
                 if fault_attempted and not recovered.is_set():
                     obj = kjson(["-n",NS,"get","networkchaos",fault_name,"-o","json"])
                     faultout.write(json.dumps({"observed_ms":ms(),"object":obj})+"\n")
@@ -659,8 +688,9 @@ def main():
     parser.add_argument("--run-id",required=True)
     parser.add_argument("--profile",choices=("original","balanced"),default="original")
     parser.add_argument("--mode",choices=("fault","healthy"),default="fault")
+    parser.add_argument("--target-service",choices=tuple(FAULT_TARGETS),default="productcatalogservice")
     args=parser.parse_args()
-    result=run_protocol(args.run_id,profile=args.profile,mode=args.mode)
+    result=run_protocol(args.run_id,profile=args.profile,mode=args.mode,target_service=args.target_service)
     return 0 if result["passed"] else 1
 
 

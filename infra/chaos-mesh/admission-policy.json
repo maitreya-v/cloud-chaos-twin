@@ -50,8 +50,8 @@
             "message": "Select only the cct-app namespace."
           },
           {
-            "expression": "has(object.spec.selector.labelSelectors) && object.spec.selector.labelSelectors.size() == 1 && 'app' in object.spec.selector.labelSelectors && ((object.metadata.name == 'cct-productcatalog-delay' && object.spec.selector.labelSelectors.app == 'productcatalogservice') || (object.metadata.name == 'cct-runtime-check' && object.spec.selector.labelSelectors.app == 'cct-chaos-canary'))",
-            "message": "Use the approved productcatalog pilot name/selector or isolated runtime canary."
+            "expression": "has(object.spec.selector.labelSelectors) && object.spec.selector.labelSelectors.size() == 1 && 'app' in object.spec.selector.labelSelectors && ((object.metadata.name == 'cct-productcatalog-delay' && object.spec.selector.labelSelectors.app == 'productcatalogservice') || (object.metadata.name == 'cct-shipping-delay' && object.spec.selector.labelSelectors.app == 'shippingservice') || (object.metadata.name == 'cct-runtime-check' && object.spec.selector.labelSelectors.app == 'cct-chaos-canary'))",
+            "message": "Use the approved catalog or shipping pilot name/selector, or isolated runtime canary."
           },
           {
             "expression": "!has(object.spec.selector.pods) || object.spec.selector.pods.size() == 0",

@@ -1,0 +1,85 @@
+{
+  "artifact_sha256": {
+    "near-limit-plan.json": "0a4d76d0932bb3fd89c32bc435beafb65351431561c1426943fba186a9e67bcb",
+    "receipt.json": "a92ee282e1636d965ca472ae0d19b0b3343f0b4defe3b7168f67064abd8caa80",
+    "runs/cct-probe-cct10-test-20261128j-01/near-limit-evaluations.v2.json": "7b5bcfd35f2e7579f1ad7ece86a110e44d66db0f894a3f1aee72004e656982e9",
+    "runs/cct-probe-cct10-test-20261128j-01/near-limit-summary.v2.json": "ff07b65407f2d6e51b6efc80dd343e68e36cc5d377455eacb8aef682922e6c64",
+    "runs/cct-probe-cct10-test-20261128j-01/phase-latency.json": "955412833104a920659607d2ab4e2fb190c26516a18c5d7f43318643f7ea540f",
+    "runs/cct-probe-cct10-test-20261128j-01/receipt.json": "ee4b120c9277a89cba8777d8b16c7e58ae04bf9b66947929298425dae40598ae",
+    "runs/cct-probe-cct10-test-20261128j-02/receipt.json": "363f170bcf1b65726161df431d71592f4394972647b1011c0e70836aba868118"
+  },
+  "campaign": "cct-validation-20261128-near07",
+  "interrupted_test": {
+    "cleanup_errors": [],
+    "fault_injected": false,
+    "passed": false,
+    "reason": "Unable to connect to the server: context deadline exceeded",
+    "remaining_fault": false,
+    "remaining_workload": false,
+    "run_id": "cct-probe-cct10-test-20261128j-02"
+  },
+  "passed": false,
+  "reason": "Capture or independent coverage failed: cct-probe-cct10-test-20261128j-02; see its retained receipt",
+  "restoration_errors": [],
+  "valid_test": {
+    "effect_and_recovery_passed": true,
+    "near_limit_30s": {
+      "distance_weighted": {
+        "coverage_run_mean": 0.65,
+        "decisions_with_new_impact": 3,
+        "f1_run_mean": 0.0,
+        "fn": 9,
+        "fp": 0,
+        "tp": 0
+      },
+      "near_limit": {
+        "coverage_run_mean": 0.65,
+        "decisions_with_new_impact": 3,
+        "f1_run_mean": 0.0,
+        "fn": 9,
+        "fp": 3,
+        "tp": 0
+      },
+      "no_additional": {
+        "coverage_run_mean": 0.65,
+        "decisions_with_new_impact": 3,
+        "f1_run_mean": 0.0,
+        "fn": 9,
+        "fp": 0,
+        "tp": 0
+      },
+      "reverse_one_hop": {
+        "coverage_run_mean": 0.65,
+        "decisions_with_new_impact": 3,
+        "f1_run_mean": 0.0,
+        "fn": 9,
+        "fp": 0,
+        "tp": 0
+      },
+      "reverse_reachable": {
+        "coverage_run_mean": 0.65,
+        "decisions_with_new_impact": 3,
+        "f1_run_mean": 0.0,
+        "fn": 9,
+        "fp": 0,
+        "tp": 0
+      },
+      "temporal_risk": {
+        "coverage_run_mean": 0.65,
+        "decisions_with_new_impact": 3,
+        "f1_run_mean": 0.0,
+        "fn": 9,
+        "fp": 0,
+        "tp": 0
+      }
+    },
+    "passed": true,
+    "phase_latency_ms": {
+      "healthy": 0.274,
+      "injection_observed": 105.21549999999999,
+      "recovery": 0.283
+    },
+    "run_id": "cct-probe-cct10-test-20261128j-01",
+    "timely_decisions": 50
+  }
+}

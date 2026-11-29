@@ -1,0 +1,22 @@
+{
+  "artifact_sha256": {
+    "near-limit-plan.json": "00aa642a7224f492359887783aade4b56bdd072de05752dbd1cfe578eeece583",
+    "receipt.json": "7546691349c217d4029c7a0289161aee9e64ed733d73a833badd69d0bf63656c",
+    "runs/cct-probe-cct10-validation-20261128g-01/live-observation-summary.json": "0e4ace323af13a459974f0b2295ab6dfdf25a81089d7f0c448f30b3399c03b2f",
+    "runs/cct-probe-cct10-validation-20261128g-01/receipt.json": "4ee713f7a6d9af66c1d419d55ee51317b36e8b683a6cff301b634143dee5d675"
+  },
+  "automatic_recovery_observed": false,
+  "campaign": "cct-validation-20261128-near04",
+  "capture_error": "Pilot did not finish its full recovery protocol",
+  "cleanup_errors": [],
+  "fault_injected": true,
+  "max_recorded_start_lag_ms": 6.463797533797333,
+  "passed": false,
+  "restoration_errors": [],
+  "run_id": "cct-probe-cct10-validation-20261128g-01",
+  "used_for_forecast_scores": false,
+  "used_for_training": false,
+  "workload_failures": 0,
+  "workload_reason": "arrival backlog exceeds 500ms",
+  "workload_requests": 3282
+}

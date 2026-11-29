@@ -102,7 +102,7 @@ def slides():
     paragraph(doc,"What the team can demonstrate",48,442,875,36,"VeraB")
     for y, label, detail in [
         (365,"Telemetry &amp; service graph","Ten application services traced. All 15 required browse, cart and checkout relationships verified."),
-        (278,"Fault &amp; recovery","Three catalog-delay trials recovered. The final trial’s median catalog RPC time rose from 0.274 to 106.930 ms, then fell to 0.282 ms."),
+        (278,"Fault &amp; recovery","Three catalog-delay trials recovered. A separate shipping fault rose from 0.2115 to 108.8 ms and returned to 0.217 ms."),
         (182,"Ingestion &amp; replay","Recorded replay rebuilt 11 tables. Two live pod-gauge runs each persisted 660 metrics; observation-to-Parquet p95 was 5.43 and 4.02 s."),
         (99,"Health &amp; forecasts","The two channels agreed on 1,548 of 1,600 service-windows. The other 52 were unscorable. Five warning methods missed the final test.")]:
         bottom = paragraph(doc,label,48,y,275,19,"VeraB",ACCENT)
@@ -116,7 +116,7 @@ def slides():
     paragraph(doc,"Expected links on three synthetic journeys: direct server-parent join versus walking span ancestry.",48,255,395,20,"Vera",WHITE)
     paragraph(doc,"0.0 F1",500,334,395,40,"VeraB","#83D4BE")
     paragraph(doc,"Five methods at 30 seconds on one held-out delay trial. Mean scorable coverage was 86.7%.",500,255,395,20,"Vera",WHITE)
-    paragraph(doc,"The saved run connects a measured fault to its service graph and recovery. A new early-warning rule awaits fresh trials on the same cutoffs.",48,126,854,18,"Vera","#BEE7DD")
+    paragraph(doc,"One fresh verified test compared the new near-limit rule with all five baselines on 50 cutoffs. All scored F1 0.0; the candidate added three false positives.",48,126,854,18,"Vera","#BEE7DD")
     paragraph(doc,"Sources   ·   CCT-10 validation receipt   ·   CCT-11 saved-run demo   ·   observability.fixture",48,42,875,13,"Vera",WHITE)
     doc.showPage()
     doc.save()

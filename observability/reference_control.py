@@ -4,6 +4,7 @@ Construct only after paired.py finishes restoring tracing. Install is explicit.
 No call is made to the cluster merely by importing this module.
 """
 import copy
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
@@ -161,17 +162,22 @@ class ReferenceSession:
             thread=threading.Thread(target=reader,daemon=True);self.threads.append(thread);thread.start()
 
     def counters(self):
-        out={}
-        for service,base in self.admin.items():
+        # Each service keeps its own query/receipt times. Concurrent reads avoid
+        # spending the whole drain interval on ten remote round trips.
+        def read(item):
+            service,base=item
             started=time.time_ns()//1000000
             query="/stats?format=json&filter=%5E%28http%5C.cct_reference%5C.downstream_rq_%28total%7Ccompleted%7Cactive%29%24%7Cfilesystem%5C.%29"
             with request.urlopen(base+query,timeout=3) as response:raw=json.load(response)
             values={s["name"]:s["value"] for s in raw["stats"] if "name" in s and
                     (s["name"].startswith("http.cct_reference.") or s["name"].startswith("filesystem."))}
-            out[service]={"started_ms":started,"seen_ms":(time.time_ns()+999999)//1000000,
-                          "pod_uid_sha256":self.pods[service]["uid_sha256"],"counters":values,
-                          "received_log_records":self.log_counts[service],"received_events":dict(self.event_counts[service])}
-        return out
+            with self.log_lock:
+                row={"started_ms":started,"seen_ms":(time.time_ns()+999999)//1000000,
+                     "pod_uid_sha256":self.pods[service]["uid_sha256"],"counters":values,
+                     "received_log_records":self.log_counts[service],"received_events":dict(self.event_counts[service])}
+            return service,row
+        with ThreadPoolExecutor(max_workers=len(PORTS)) as pool:
+            return dict(pool.map(read,self.admin.items()))
 
     def clear_observations(self):
         with self.log_lock:self.observations.clear()

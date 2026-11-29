@@ -1,0 +1,14 @@
+{
+  "artifact_sha256": {
+    "near-limit-plan.json": "bdecd229b80e6dcc843ddacb16a5838aabb21f17346548ea291b72fad2ece66f",
+    "receipt.json": "8da934bf9e234ce5778ba04b1963fda0c1fb5d0e63f5ebf5e16090465717ed51",
+    "reference-restoration.json": "28d234ca4d3bee388b3326bbf537328e1e224568454d45e39d8056b216c1d951"
+  },
+  "campaign": "cct-validation-20261128-near05",
+  "error": "declare nonempty train, validation and test run lists",
+  "passed": false,
+  "restoration_errors": [],
+  "stage": "split validation before any workload or fault",
+  "used_for_forecast_scores": false,
+  "used_for_training": false
+}

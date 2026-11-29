@@ -1,0 +1,20 @@
+{
+  "campaign_artifacts_verified": 210,
+  "counts": {
+    "true_negative": 478,
+    "true_positive": 16,
+    "unknown_or_censored": 36
+  },
+  "heldout_label_file_sha256": "996b33aaf1ab3a97be23790572e529550f70e61e11e430d02e65b30276f6f025",
+  "mismatched_artifacts": 0,
+  "missing_artifacts": 0,
+  "public_outputs_sha256": {
+    "docs/demo-detail/index.html": "c900bc2d87ab3ee0473443950edef5c3d923870ab5e90fc4a24609792651f415",
+    "docs/demo-detail/summary.json": "7e5bbb8d2292c80f3713fc8f675305a017fb21d40c417b503eb940b26184d218"
+  },
+  "run_id": "cct-probe-cct10-test-20261128c-02",
+  "schema_version": "1.0",
+  "scope": "Original independent five-second labels verified against the published campaign hash; not forecasting accuracy or teammate personal sign-off.",
+  "timeline_rows": 53,
+  "verified_utc": "2026-11-28T21:23:37.530556+00:00"
+}

@@ -16,13 +16,19 @@ Open `outputs/cct11-demo/index.html`. Compare the two generated files with `docs
 
 ### Verified five-second service labels
 
-The exact [label file](../data/recorded/cct-validation-20261128-04/runs/cct-probe-cct10-test-20261128c-02/heldout-label-validation.json) is now included in this repository. Its original SHA-256 is `996b33aaf1ab3a97be23790572e529550f70e61e11e430d02e65b30276f6f025`, matching the already published campaign manifest. It contains all 53 five-second windows and ten services, with unknowns retained. The default demo command checks that hash and displays the detailed timeline, so teammates need no private archive.
+The original November 28 handoff has now been received on Mithil's PC. All 210
+campaign artifacts match the published hashes, including the final trial's
+label file. The [verified five-second demo](demo-detail/index.html) displays
+the exact independent labels. The [verification receipt](evidence/CCT-11-detail-verification-20261128.json)
+binds the original labels to the published detailed output.
+
+The public receipt omits the individual five-second label assignments. For the service-by-service timeline, use the extracted `cct-validation-20261128-04` folder from the November 28 handoff. The November 25 shopping outputs ZIP predates this campaign.
 
 ```sh
 python3 -m analytics.saved_run --output outputs/cct11-detail
 ```
 
-The label bundle root is `data/recorded/cct-validation-20261128-04`. An extracted original handoff remains supported with `--campaign-dir /path/to/cct-validation-20261128-04`; it must match the same hash. The public reproduction now covers the exact service labels as well as the fault, verified graph, phase/control timeline and recovery. This owner independently reproduced both generated files byte-for-byte; Merul's personal confirmation of the newly shared timeline is not implied.
+The command reads just `runs/cct-probe-cct10-test-20261128c-02/heldout-label-validation.json`, checks the SHA-256 against the published campaign manifest and displays the independent labels, including unknowns. A teammate can supply just that file under the same relative path. The default public reproduction covers the fault, verified graph, phase and control timeline, and recovery. Reproduction of the detailed label matrix with the original handoff is now verified on the shared PC; individual teammate sign-offs are not inferred.
 
 ### What the missed forecasts tell us
 
@@ -46,4 +52,3 @@ python3 -m observability.review_recorded --measured /path/to/measured
 ```
 
 Continuous ingestion delay belongs to Param's live validation. Additional fault types and targets belong to Komalika's experiments. Each teammate can reproduce the public demo from a fresh checkout and record their own result.
-
