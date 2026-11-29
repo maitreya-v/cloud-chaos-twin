@@ -1,0 +1,22 @@
+{
+  "session_id": "cct-loss-20261129-01",
+  "passed": false,
+  "excluded_from_forecast_scores": true,
+  "reason": "Packet-loss capture/independent coverage failed; preserve the negative attempt",
+  "restoration_errors": [],
+  "single_strict_timing_mismatch": {
+    "service": "frontend",
+    "native_minus_reference_start_us": -3954,
+    "allowed_tolerance_us": 2000
+  },
+  "diagnostic_only_identity_pair_count": 65124,
+  "workload_requests": 5427,
+  "workload_failures": 0,
+  "clock_check": {
+    "simultaneous_requests_with_wall_vs_monotonic_delta_over_2ms": 4,
+    "minimum_wall_minus_monotonic_ms": -5.257686389086302
+  },
+  "interpretation": "A transient backward wall-clock step is supported by independent workload wall and monotonic timestamps. Exact host cause is unconfirmed. No tolerance, health threshold, forecaster or scoring rule was relaxed.",
+  "receipt_sha256": "034be150fc202450ce896f3807f3932b094150e9eac31e05c726f6e87668b934",
+  "coverage_review_sha256": "ed889fcdc6430fc32d7711841f446060bcee93b8c15cecb4a39bddf7aee041e1"
+}

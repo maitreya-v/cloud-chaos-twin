@@ -81,7 +81,7 @@ Parquet and recomputed all 10,071 normalized identities/content hashes. There
 were 29 nonempty commits, including 24 while the shopping workload was active.
 The checkpoint restart left all committed files byte-identical. The final 267
 observed service windows were independently reconstructed from saved SERVER
-spans. Collector settings were restored exactly and the private broker stopped.
+spans; a separate ancestry walk also reproduced all 325 final edge windows. Collector settings were restored exactly and the private broker stopped.
 
 | Signal | Saved rows | Event → Parquet median | Event → Parquet p95 | Broker → Parquet p95 |
 | --- | ---: | ---: | ---: | ---: |

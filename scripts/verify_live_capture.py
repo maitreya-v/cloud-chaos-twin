@@ -65,11 +65,33 @@ def verify(directory):
         if (row['requests']!=len(spans) or row['errors']!=sum(r['error'] for r in spans)
             or row['p95_ms']!=values[math.ceil(.95*len(values))-1] or row['complete'] is not False):
             raise ValueError('Persisted service feature differs from source spans')
+    traces=defaultdict(dict);edge_groups=defaultdict(list)
+    for row in all_spans:traces[row['trace_id']][row['span_id']]=row
+    for trace in traces.values():
+        for row in trace.values():
+            end=(row['event_ns']//5000000000+1)*5000
+            if row['kind']!='SERVER' or end>last['feature_input_ms']:continue
+            parent=row['parent_span_id'];visited={row['span_id']}
+            while parent and parent in trace and parent not in visited:
+                visited.add(parent);ancestor=trace[parent]
+                if ancestor['kind']=='SERVER':
+                    if ancestor['service']!=row['service']:
+                        edge_groups[ancestor['service'],row['service'],end].append(row)
+                    break
+                parent=ancestor['parent_span_id']
+    edge_rows=pq.read_table(batches[-1].parent/'edge_windows').to_pylist()
+    if len(edge_rows)!=len(edge_groups):raise ValueError('Edge window roster mismatch')
+    for row in edge_rows:
+        spans=edge_groups[row['source'],row['target'],row['end_ms']]
+        values=sorted(r['duration_ms'] for r in spans)
+        if row['calls']!=len(spans) or row['errors']!=sum(r['error'] for r in spans) or row['p95_ms']!=values[math.ceil(.95*len(values))-1]:
+            raise ValueError('Persisted edge feature differs from independent ancestry walk')
     result={'run_id':receipt['run_id'],'passed':True,'raw_offsets_verified':len(offsets),
         'normalized_identities_verified':len(actual),'physical_content_hashes_recomputed':len(actual),
         'final_service_windows_recomputed':len(service_rows),
+        'final_edge_windows_recomputed':len(edge_rows),
         'source_receipt_sha256':hashlib.sha256((directory/'receipt.json').read_bytes()).hexdigest(),
-        'scope':'All isolated Kafka offsets and normalized values; final observed service-window counts/errors/p95. Does not certify SDK-to-Collector completeness or live forecast accuracy.'}
+        'scope':'All isolated Kafka offsets and normalized values; final observed service and edge windows, including independent ancestry traversal. Does not certify SDK-to-Collector completeness or live forecast accuracy.'}
     (directory/'independent-verification.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 

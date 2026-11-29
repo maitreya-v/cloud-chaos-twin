@@ -84,10 +84,11 @@
     "normalized_identities_verified": 10071,
     "physical_content_hashes_recomputed": 10071,
     "final_service_windows_recomputed": 267,
+    "final_edge_windows_recomputed": 325,
     "source_receipt_sha256": "543e87dc1650f97e5ad12d16beb8853ae6867c87f603fcd68a2442c5a3ce6a78",
-    "scope": "All isolated Kafka offsets and normalized values; final observed service-window counts/errors/p95. Does not certify SDK-to-Collector completeness or live forecast accuracy."
+    "scope": "All isolated Kafka offsets and normalized values; final observed service and edge windows, including independent ancestry traversal. Does not certify SDK-to-Collector completeness or live forecast accuracy."
   },
-  "verifier_sha256": "d0479cff79245344e77b40235a4fa75e390a51780d790f17bc758ef6d5ee3909",
+  "verifier_sha256": "771a5e931d4dc5355f4212e0d8c566784d24a2af36de2b7513a03d5249667ba5",
   "failed_attempts": [
     {
       "run_id": "cct-probe-live-20261129-01",

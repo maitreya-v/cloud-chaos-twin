@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Reconcile a restored packet-loss campaign and rebuild all six evaluations."""
 import gzip
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -21,7 +22,7 @@ def lines(path):
     with path.open() as source:return [json.loads(line) for line in source]
 
 
-def verify(directory):
+def verify(directory,training=None):
     directory=Path(directory);receipt=load(directory/'receipt.json');plan=load(directory/'plan.frozen.json')
     if not receipt['passed'] or receipt['restoration_errors']:raise ValueError('Campaign has not passed/restored')
     for name,expected in plan['implementation_sha256'].items():
@@ -30,6 +31,15 @@ def verify(directory):
     frozen=nanos(plan['frozen_at'])//1000000;calibration=load(directory/'calibration.frozen.json')
     result={'session_id':receipt['session_id'],'passed':True,'source_revision':plan['source_revision'],
             'plan':plan,'restoration_errors':receipt['restoration_errors'],'runs':{},'artifact_sha256':{}}
+    if training is not None:
+        from scripts.validate_cct10 import retained_training
+        original,retained=retained_training(Path(training),load(ROOT/'configs/reference.local.lock.json')['image'])
+        for channel in ('native','independent_reference'):
+            for key in ('latency_limits_ms','sample_counts','calibration_sha256'):
+                if calibration[channel][key]!=retained[channel][key]:raise ValueError('Healthy calibration input/threshold mismatch')
+        result['retained_healthy_training_reconciled']=True
+        result['retained_training_run_id']=original['run_id']
+        result['retained_training_receipt_sha256']=hashlib.sha256((Path(training)/'receipt.json').read_bytes()).hexdigest()
     for run in plan['runs']:
         folder=directory/'runs'/run;r=load(folder/'receipt.json')
         if not r['passed'] or not r['coverage_review']['verified'] or r['fault']['request_started_ms']<=frozen:
@@ -55,11 +65,27 @@ def verify(directory):
         if scores['partition']!='test':raise ValueError('Reserved packet-loss trial is not held out')
         effect=load(folder/'packet-loss-effect.json')
         if not effect['effect_and_recovery_passed']:raise ValueError('Effect/recovery gate did not pass')
+        by_cutoff={p['cutoff_ms']:p for p in predictions};warnings=[]
+        for evaluation in evaluations:
+            prediction=by_cutoff[evaluation['cutoff_ms']]
+            row=next(f for f in evaluation['forecasts'] if f['method']=='near_limit' and f['horizon_ms']==30000)
+            for service,lead in row['signed_warning_ms'].items():
+                warnings.append({'service':service,'cutoff_ms':prediction['cutoff_ms'],
+                    'emitted_at_ms':prediction['emitted_at_ms'],'confirmed_independent_onset_ms':row['onset_ms'][service],
+                    'signed_warning_ms':lead,'warning_preceded_fault_request':prediction['emitted_at_ms']<r['fault']['request_started_ms'],
+                    'fault_request_minus_emission_ms':r['fault']['request_started_ms']-prediction['emitted_at_ms']})
+        requests=lines(folder/'requests.jsonl')
+        clock=[(v['completed_epoch']-v['started_epoch'])*1000-v['latency_ms'] for v in requests]
         result['runs'][run]={'scores':scores,'effect':effect,'workload':r['workload_report'],
+            'execution_source_revision':r['source_revision'],
+            'matched_near_limit_warnings':warnings,
+            'clock_diagnostic':{'requests':len(clock),'wall_minus_monotonic_max_abs_ms':max(map(abs,clock)),
+                                'requests_with_abs_delta_over_2ms':sum(abs(v)>2 for v in clock)},
             'coverage':r['coverage_review'],'independent_server_calls_reconciled':len(pairs),
             'health_label_counts':agreement['counts'],'fault':r['fault']}
         for name in ('receipt.json','prospective-decisions.jsonl','near-limit-evaluations.v2.json',
-                'reference-service-windows.reviewed.json','heldout-label-validation.json','packet-loss-effect.json'):
+                'reference-service-windows.reviewed.json','service-windows.reviewed.json',
+                'heldout-label-validation.json','packet-loss-effect.json','live-frame-proofs.jsonl'):
             path=folder/name;result['artifact_sha256'][str(path.relative_to(directory))]=hashlib.sha256(path.read_bytes()).hexdigest()
     for name in ('plan.frozen.json','calibration.frozen.json','receipt.json','admission.restored.json','reference-restoration.json'):
         result['artifact_sha256'][name]=hashlib.sha256((directory/name).read_bytes()).hexdigest()
@@ -71,7 +97,9 @@ def verify(directory):
 
 
 if __name__=='__main__':
-    result=verify(Path(sys.argv[1]))
-    output=Path(sys.argv[2]) if len(sys.argv)>2 else Path(sys.argv[1])/'independent-verification.json'
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('campaign',type=Path)
+    p.add_argument('output',type=Path,nargs='?');p.add_argument('--training',type=Path);a=p.parse_args()
+    result=verify(a.campaign,a.training)
+    output=a.output or a.campaign/'independent-verification.json'
     output.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({'passed':result['passed'],'runs':{r:v['scores']['methods'] for r,v in result['runs'].items()}},indent=2))
