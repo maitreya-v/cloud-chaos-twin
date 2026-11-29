@@ -20,6 +20,11 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m cct demo
       - run: python -m analytics demo
+      - name: Reproduce the recorded demo and audit the published comparisons
+        run: |
+          python -m analytics.saved_run
+          diff -ru docs/demo outputs/cct11-demo
+          python scripts/audit_30s.py --output outputs/forecast-audit
   telemetry-config:
     runs-on: ubuntu-latest
     steps:

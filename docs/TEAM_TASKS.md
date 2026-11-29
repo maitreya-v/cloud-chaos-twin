@@ -1,5 +1,9 @@
 # Team task board
 
+## Submission snapshot
+
+The submission contains a three-slide presentation with timed notes, the technical report, and the offline demo. Merul independently verified every checksum in the November 28 replication packet and rebuilt the six-method evaluation for validation and both held-out tests. The measured frontend lead was 26.318 seconds in test k-02. A second failure mechanism, continuous application trace/log and feature latency, and repeatable warning performance remain research extensions. Dated entries below describe the state at each milestone. [Submission files](submission/) · [Reproduction receipt](evidence/CCT-10-submission-reproduction.json)
+
 ## Forecast comparison audit and owner replication - November 28, 2026
 
 - Rebuilt four archived valid evaluations from saved predictions and independent

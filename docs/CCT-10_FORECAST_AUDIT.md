@@ -2,6 +2,8 @@
 
 Merul checked the shared-PC catalog test against the other published catalog and shipping trials. No measured held-out run examined here showed a positive 30-second F1 for the fixed near-limit rule or any of the five baselines. The local replay reproduced two higher numbers with different meanings: retrospective health-label agreement, and graph forecasting on an invented cascade.
 
+The [subsequent unchanged-rule replication](CCT-10_FORECAST_REPLICATION.md) recorded one correctly warned frontend onset, with 26.318 seconds of lead. Its [independent packet reproduction](evidence/CCT-10-submission-reproduction.json) verifies both new tests and validation. The comparisons below describe the earlier campaigns.
+
 ## Held-out results
 
 Run IDs below have prefix `cct-probe-cct10-test-`. Counts are true positives / false positives / false negatives over service–cutoff pairs. The five baselines are no additional impact, reverse one-hop, reverse reachability, distance-weighted and temporal risk. Every baseline has the same counts within each row.
@@ -40,13 +42,10 @@ The public `e` campaign receipt hashes to `f13aeef0517976cfb8d89bf8cccfa55f24cd9
 
 ## Reproduce the audit
 
-From the repository root, fetch the shared-PC receipt revision if it is absent in the clone. The remaining commands run offline with Python 3.9+.
+From the repository root, audit the published receipts with Python 3.9 or later. All required inputs are included at the submission tag.
 
 ```sh
-git fetch origin refs/pull/22/head
-mkdir -p outputs/forecast-audit/published
-git show 54df21e5be6901da23681c37a25e6c3842902b53:docs/evidence/CCT-10-near07-partial-20261128.json > outputs/forecast-audit/published/CCT-10-near07-partial-20261128.json
-python3 scripts/audit_30s.py --shared-receipt outputs/forecast-audit/published/CCT-10-near07-partial-20261128.json --output outputs/forecast-audit
+python3 scripts/audit_30s.py --output outputs/forecast-audit
 ```
 
 `results.json` contains the measured arithmetic, label recount and both synthetic comparisons. The synthetic directory contains the actual replay prediction, calibration, invented windows and both evaluation files. Their emission times describe this offline execution. No model selection or new fault trial was part of this audit.

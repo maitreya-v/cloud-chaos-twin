@@ -37,4 +37,6 @@ The offline demo and its guide let a reviewer inspect the verified service graph
 
 Cloud Chaos Twin demonstrates an end-to-end method for reconstructing a distributed shopping request, introducing a controlled service fault, checking its impact against independent telemetry and presenting the recovery in a reproducible saved run. Its strongest result is the agreement between request-linked traces, independent measurements and five-second service-health observations across the recorded campaign.
 
+In a subsequent frozen replication, the near-limit candidate warned of one frontend impact 26.318 seconds ahead of the independently confirmed onset. It scored micro F1 0.105263 (1 TP, 3 FP, 14 FN) on that test and 0.0 on its paired held-out test. All five baselines scored 0.0 in both. The feature window had already crossed the warning threshold before the fault request. [Results and provenance](../CCT-10_FORECAST_REPLICATION.md) · [Independent packet reproduction](../evidence/CCT-10-submission-reproduction.json)
+
 **Evidence:** [full technical report](report.md) · [validation status](../CCT-10_STATUS.md) · [pipeline measurements](../CCT-06_LIVE_INGESTION.md) · [saved-run demo](../CCT-11_SAVED_RUN.md)

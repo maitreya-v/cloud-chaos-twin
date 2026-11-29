@@ -113,7 +113,8 @@ def fixture_comparison(directory):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--shared-receipt",type=Path,required=True)
+    p.add_argument("--shared-receipt", type=Path,
+                   default=ROOT / "docs/evidence/CCT-10-near07-partial-20261128.json")
     p.add_argument("--output",type=Path,required=True)
     args = p.parse_args()
     other = ROOT / "docs/evidence/CCT-near-limit-fresh-20261128.json"

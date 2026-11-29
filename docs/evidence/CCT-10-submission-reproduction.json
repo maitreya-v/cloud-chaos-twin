@@ -1,0 +1,52 @@
+{
+  "all_six_methods_reproduced_per_run": true,
+  "campaign": "cct-validation-forecast-rerun-20261128-01",
+  "checksum_entries_verified": 231,
+  "evaluation_sha256": {
+    "runs/cct-probe-cct10-test-20261128k-01/near-limit-evaluations.v2.json": "cf49b78582eabf90cc040dc258bdf6e273f1f650256401f049056b932f6c9c56",
+    "runs/cct-probe-cct10-test-20261128k-02/near-limit-evaluations.v2.json": "2e413c4240396e74861b77bf537e06a8c6ec810c100d141db6da7b00d7ae3ddf",
+    "runs/cct-probe-cct10-validation-20261128k-01/near-limit-evaluations.v2.json": "247bb404c59f426a2db15d96532fadde4fa5941e2bf8185b56489497e0715357"
+  },
+  "near_limit_by_run": [
+    {
+      "eligible_service_cutoffs": 512,
+      "fn": 15,
+      "fp": 1,
+      "mean_cutoff_f1": 0.0,
+      "micro_f1": 0.0,
+      "partition": "validation",
+      "run_id": "cct-probe-cct10-validation-20261128k-01",
+      "scorable_service_cutoffs": 452,
+      "signed_warning_ms": [],
+      "tp": 0
+    },
+    {
+      "eligible_service_cutoffs": 511,
+      "fn": 15,
+      "fp": 1,
+      "mean_cutoff_f1": 0.0,
+      "micro_f1": 0.0,
+      "partition": "test",
+      "run_id": "cct-probe-cct10-test-20261128k-01",
+      "scorable_service_cutoffs": 449,
+      "signed_warning_ms": [],
+      "tp": 0
+    },
+    {
+      "eligible_service_cutoffs": 490,
+      "fn": 14,
+      "fp": 3,
+      "mean_cutoff_f1": 0.07142857142857142,
+      "micro_f1": 0.10526315789473684,
+      "partition": "test",
+      "run_id": "cct-probe-cct10-test-20261128k-02",
+      "scorable_service_cutoffs": 440,
+      "signed_warning_ms": [
+        26318
+      ],
+      "tp": 1
+    }
+  ],
+  "packet_sha256": "5a687e3815e5d6ca797106eb9db19f9c3a88ce6ce25efb5791fd6d573f4fa7b3",
+  "source_commit": "a3f1acdb119ef8ab1315c8824bec3f0d33fee172"
+}

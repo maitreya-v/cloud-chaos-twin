@@ -6,13 +6,13 @@ Maitreya Vaghulade, Merul Shah, Param Shah, Komalika Acharya and Mithil Bavishi 
 
 ## Abstract
 
-When checkout slows down, an end-to-end timer tells the operator little about where the delay began or whether another service will become unhealthy. We instrumented Online Boutique, joined requests to service graphs and recorded bounded fault and recovery intervals. Three trials of a 100 ms catalog network delay passed the effect and recovery check. Native and independent health labels agreed on 1,548 scorable service-windows. The five forecasts all scored F1 0.0 at 30 seconds in the final supplementary held-out trial. The data support retrospective reconstruction. An improvement in advance warning remains unproven.
+Can a service trace explain a slow checkout and give warning before another service becomes affected? We instrumented Online Boutique, verified all 15 expected relationships across three shopping journeys, and recorded bounded delay and recovery on two service targets. In one catalog trial, median caller latency moved from 0.274 to 106.930 to 0.282 ms. Two channels agreed on all 1,548 scorable health windows in the original campaign. A frozen near-limit rule later warned of one frontend impact 26.318 seconds in advance. Its micro F1 was 0.1053 on that held-out test and 0.0 on the companion test. All five baselines scored 0.0 in both. The evidence supports request reconstruction and one prospective match; reliable prediction across runs remains open.
 
 ## Introduction and contributions
 
 When a payment RPC slows down, both checkout and the storefront can accumulate latency. A request timer measures what the shopper experienced. Diagnosing the cause requires evidence about which services called one another and when their behavior changed. A forecast has a further requirement. It must reach the operator before the service it names becomes affected.
 
-We contribute a trace verifier that preserves caller ancestry, a dataset with independently checked five-second health windows, and a saved-run demonstration linking the fault and its recovery to measured RPC latency. We compare graph and temporal forecasting baselines on information available at the original cutoff. The comparison exposes a practical limit: accurate retrospective labels can coexist with missed warnings.
+We contribute a trace verifier that preserves caller ancestry, a dataset with independently checked five-second health windows, and a saved-run demonstration linking the fault and its recovery to measured RPC latency. We compare graph and temporal forecasting baselines on information available at the original cutoff. Recording when a warning was emitted lets us measure advance notice independently of how well two channels agree after the fact.
 
 ---
 
@@ -80,13 +80,14 @@ The coverage campaign used twelve workers, seed 42 and five browse/cart/checkout
 
 One healthy run trained the rules. One validation run and two original test runs used the same bounded catalog delay. The supplementary outcome rule was fixed before the final test. The first two fault runs were exploratory for that rule. The single tracing-cost pair uses five closed-loop users and retains the monitoring stack and instrumented binaries.
 
-**Reproduction.** Use the Git revision containing this report and record git rev-parse HEAD. The versioned campaign inputs are frozen at 6499bd8cee286c6b485418a4f8091de2919de470 [10]. Run these commands from the repository root. The demo needs only Python 3.9+. The replay audit requires PyArrow.
+**Reproduction.** Check out the submission-2026-11-28 tag and record git rev-parse HEAD. The versioned campaign inputs are frozen at 6499bd8cee286c6b485418a4f8091de2919de470 [10]. Run these commands from the repository root. The demo needs only Python 3.9+. The Parquet audit uses PyArrow and the versioned healthy pipeline replay.
 
 ```sh
 python3 -m cct check
 python3 -m unittest discover -s tests
 python3 -m analytics.saved_run
 python3 -m observability.fixture
+python3 scripts/audit_30s.py --output outputs/forecast-audit
 python3 -m pip install -r processing/requirements-verify.txt
 python3 -m observability.review_recorded
 ```
@@ -113,7 +114,7 @@ A separate shipping-service trial passed its fault/recovery gate: median caller 
 
 Across the three reserved trials, native and independent rules agreed on 46 affected and 1,502 healthy service-windows. An additional 52 were unknown or censored. In the final supplementary test, each of five forecasting methods scored 0.0 mean F1 at 30 seconds with 86.7% mean scorable coverage. Of 53 decisions, 42 had empty predictions and outcomes under the no-additional baseline. The other 11 had a scorable new impact. The original conservative scoring policy censored pending first breaches and gave undefined F1 for this baseline [10].
 
-One fresh held-out test compared a frozen near-limit candidate with all five baselines on 50 timely cutoffs. Mean scorable coverage was 65%; nine service-onset instances occurred across three cutoffs. All six scored 30-second F1 0.0: the candidate added three false positives and missed all nine; each baseline missed all nine without false positives. A second attempt failed during warm-up and its replacement failed trace coverage; neither enters this score [13].
+Three earlier held-out tests (shared-PC catalog, owner catalog and shipping) returned zero correct warnings for all six methods. The candidate added 3, 1 and 6 false-positive service/cutoff pairs respectively. The owner catalog and shipping trials both passed coverage, effect and recovery. An interrupted shared-PC warm-up and an incomplete replacement capture are recorded separately [13, 15]. The next page gives the new replication.
 
 ## Tracing cost and graph ablation
 
@@ -121,11 +122,37 @@ In one matched pair, runtime tracing increased p95 from 21 to 32 ms (+52.38%). T
 
 ---
 
+# One warning before frontend impact
+
+## Frozen comparison against five baselines
+
+The replication used the same ten-service roster, training-only thresholds, 0.8 near-limit rule and 30-second horizon. Under observed-pending-v2, a service must be healthy at cutoff with scorable independent outcomes. A fully observed first breach can await confirmation. All six methods used the same eligible and scorable populations within each cutoff. At 24 worker slots and five scheduled journeys per second, all three reserved captures passed coverage, effect, recovery and restoration [16].
+
+| Partition / suffix | Near-limit TP / FP / FN | Near-limit micro F1 | Scorable / eligible |
+| --- | --- | --- | --- |
+| Validation / k-01 | 0 / 1 / 15 | 0.000000 | 452 / 512 |
+| Test / k-01 | 0 / 1 / 15 | 0.000000 | 449 / 511 |
+| Test / k-02 | 1 / 3 / 14 | 0.105263 | 440 / 490 |
+
+Table 2. Counts are service/cutoff pairs; overlapping horizons can count the same onset. Each of the five baselines had 0 / 0 / 15 in each row. These comprised no additional impact, reverse one-hop, reverse reachability, distance-weighted and temporal risk. The candidate’s mean cutoff F1 on the second test was 0.071429. Micro F1 pools counts within a run. Validation and the two held-out tests remain separate.
+
+## What triggered the warning?
+
+In test k-02, frontend served 75 requests in one complete five-second window, with zero errors and p95 of 37.551 ms. Its healthy-training latency limit was 44.886 ms. The ratio of 0.837 crossed the frozen 0.8 warning threshold while the service was still eligible. The independent channel confirmed onset 26.318 s after emission. The warning preceded the fault request by 16.621 s. Its temporal match earns forecast credit; these data cannot attribute the earlier signal to the later injection [16].
+
+**Reproduction.** Table 2 comes from campaign cct-validation-forecast-rerun-20261128-01. With the private packet, run the command below and compare the JSON with docs/evidence/CCT-10-submission-reproduction.json [17]. The checker hashes every listed file and rebuilds all six methods from saved predictions and independent service windows. The published run summaries and source hashes can be inspected directly without the packet.
+
+```sh
+python3 scripts/verify_forecast_packet.py /path/to/replication-audit.zip
+```
+
+---
+
 # Limits and next experiments
 
 ## Interpretation and threats to validity
 
-Three repetitions on one ARM64 host and one fault type constrain generalization. The intervention delayed outgoing catalog traffic. Recorded caller latency and the controller confirm effect and recovery; they do not identify the exact causal path of every health label. Native service spans and the independent proxy time different boundaries. Both use the same persistence rule, which limits what retrospective agreement can establish.
+The measurements cover a single Boutique deployment on one ARM64 host, two service targets and one failure mechanism. The original three repetitions delayed outgoing catalog traffic. Recorded caller latency and the controller confirm effect and recovery; they do not identify the exact causal path of every health label. Native service spans and the independent proxy time different boundaries. Both use the same persistence rule, which limits what retrospective agreement can establish.
 
 Seven final-run frame ends had a retry or miss because requests were in flight; six fell within the observed delay. A retry can later succeed. Aggregate counts cannot attribute individual forecast errors. Overlapping horizons may count the same onset repeatedly. One independent-reference control alarm occurred before the last injection. Short controls cannot estimate a long-run false-alarm rate.
 
@@ -133,7 +160,7 @@ The off/on pair is sequential and has no replication. Recorded fault replay pass
 
 ## Conclusion and next test
 
-The shared testbed can show a measured fault, its verified request paths, the latency change and recovery in one saved run. The 30-second baselines missed the scorable onsets in the original final test. A new prospective comparator warns when a still-healthy service reaches 80% of its latency or error limit, even if no graph neighbor is already affected. In one fresh verified test it did not improve F1 and introduced three false positives. Further tests should vary the target and fault type, preserve missing evidence, and record lead time and false alarms alongside F1.
+The recorded graph and timeline connect a known intervention to caller latency and recovery. In the final saved catalog trial, the independent rule marked frontend, checkout and recommendation affected during the run. Catalog itself had 52 healthy windows and one unknown. Service-local labels and caller timings answer different operational questions. In the fresh replication, one prospective warning matched independent frontend impact. Repeating with another failure mechanism, longer healthy controls and continuously published application features would test whether that lead recurs and at what false-alarm cost.
 
 ---
 
@@ -163,6 +190,13 @@ The shared testbed can show a measured fault, its verified request paths, the la
 
 12. [Group 1. Recorded Kafka/Spark fault replay, rebuild checks and versions](https://github.com/maitreya-v/cloud-chaos-twin/blob/6499bd8cee286c6b485418a4f8091de2919de470/docs/CCT-10_PIPELINE_REPLAY.md).
 
-13. [Group 1. Fresh near-limit comparison and excluded retry receipts](../CCT-10_VALIDATION.md#remote-collector-retry-november-28).
+13. [Group 1. Fresh near-limit comparison and excluded retry receipts](https://github.com/maitreya-v/cloud-chaos-twin/blob/d25aa095f10e318d25c85413cd9fa32d16f6d3ee/docs/CCT-10_VALIDATION.md#remote-collector-retry-november-28).
 
-14. [Group 1. Shipping-service fault and restoration receipt](../evidence/CCT-07-shipping-trial-20261128.json).
+14. [Group 1. Shipping-service fault and restoration receipt](https://github.com/maitreya-v/cloud-chaos-twin/blob/d25aa095f10e318d25c85413cd9fa32d16f6d3ee/docs/evidence/CCT-07-shipping-trial-20261128.json).
+
+
+15. [Group 1. Catalog and shipping near-limit comparison, validation and held-out tests](https://github.com/maitreya-v/cloud-chaos-twin/blob/d25aa095f10e318d25c85413cd9fa32d16f6d3ee/docs/CCT-10_FRESH_COMPARISON.md).
+
+16. [Group 1. Unchanged-rule forecast replication, complete run scores and file hashes](https://github.com/maitreya-v/cloud-chaos-twin/blob/a53d3c8/docs/CCT-10_FORECAST_REPLICATION.md).
+
+17. [Group 1. Independent submission reproduction of the replication packet](https://github.com/maitreya-v/cloud-chaos-twin/blob/submission-2026-11-28/docs/evidence/CCT-10-submission-reproduction.json).

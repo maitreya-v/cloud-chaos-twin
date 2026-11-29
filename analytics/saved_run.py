@@ -93,22 +93,50 @@ def graph_view(edges):
     return "<div class='graph' aria-label='Caller to callee dependencies'>" + "".join(cards) + "</div>"
 
 
+def health_timeline(frames):
+    """Render the independent service labels and keep every original timestamp accessible."""
+    services = sorted(frames[0]["independent_reference_labels"])
+    times = [datetime.fromtimestamp(f["end_ms"] / 1000, timezone.utc).strftime("%H:%M:%S")
+             for f in frames]
+    symbols = {"healthy": "·", "affected": "×", "unknown": "?"}
+    rows = []
+    for service in services:
+        cells = []
+        for stamp, frame in zip(times, frames):
+            state = frame["independent_reference_labels"][service]
+            label = escape(f"{service} at {stamp} UTC: {state}", quote=True)
+            cells.append(f'<span class="{state}" role="img" aria-label="{label}" title="{label}">{symbols[state]}</span>')
+        rows.append('<div class="strip"><strong>' + escape(service) + '</strong><div class="windows">'
+                    + ''.join(cells) + '</div></div>')
+    matrix = table(["Window end UTC"] + services, [
+        [stamp] + [f["independent_reference_labels"][s] for s in services]
+        for stamp, f in zip(times, frames)])
+    return ('<h3>Five-second service windows</h3><p>Each column is one window, ordered from '
+            + times[0] + ' to ' + times[-1] + ' UTC. Marks show the independent proxy label.</p>'
+            '<p class="key"><b>·</b> Healthy &nbsp; <b>×</b> Affected &nbsp; <b>?</b> Unknown</p>'
+            '<div class="timeline" tabindex="0" aria-label="Scrollable service timeline">'
+            + ''.join(rows) + '</div><details><summary>Read the exact labels by UTC window end</summary>'
+            + matrix + '</details>')
+
+
 def render(data):
     phases = data["phase_latency"]
     names = {"healthy":"Before injection","injection_observed":"Delay observed","recovery":"After recovery"}
-    sections = ["<h1>A catalog delay during checkout</h1><p>Recorded Online Boutique shopping run · "
-                + escape(data["run_id"]) + "</p><h2>Fault and recovery</h2>"
+    sections = ['<nav aria-label="Sections"><a href="#fault">Fault and recovery</a> · '
+                '<a href="#graph">Service graph</a> · <a href="#health">Health timeline</a> · '
+                '<a href="#forecast">Forecasts</a></nav><h1>A catalog delay during checkout</h1><p>Recorded Online Boutique shopping run · '
+                + escape(data["run_id"]) + "</p><h2 id='fault'>Fault and recovery</h2>"
                 "<p>One productcatalog replica experienced a 30-second outgoing delay of 100 ms with 10 ms jitter. "
                 "Phase medians use caller RPCs wholly inside the recorded intervals. Times below are UTC.</p>",
                 table(("Phase","Start","End","Calls","Median RPC latency"), [
                     (names[p["phase"]],p["start_utc"],p["end_utc"],p["n"],f'{p["median_ms"]:.3f} ms') for p in phases]),
                 table(("Controller event","Recorded UTC (one-second precision)"), [(e["operation"],e["timestamp"]) for e in data["controller_events"]]),
-                "<h2>Service graph</h2><p>Each row is a directed, verified caller-to-callee edge. "
+                "<h2 id='graph'>Service graph</h2><p>Each row is a directed, verified caller-to-callee edge. "
                 "The three recorded journey examples establish this subset of the run’s graph.</p>",
                 graph_view(data["edges"]),
                 "<details><summary>Journey evidence for each edge</summary>",
                 table(("Caller →","Callee","Journey"),[(e["caller"],e["callee"],", ".join(e["journeys"])) for e in data["edges"]]),
-                "</details><h2>Service health over time</h2><p>Independent-reference alarm starts in the two no-fault controls. "
+                "</details><h2 id='health'>Service health over time</h2><p>Independent-reference alarm starts in the two no-fault controls. "
                 "An unknown frame contributes no observed control time.</p>",
                 table(("Interval","UTC start","UTC end","Alarm starts","Unknown frames"),[
                     (key.replace("_"," "),datetime.fromtimestamp(v["start_ms"]/1000,timezone.utc).strftime("%H:%M:%S"),
@@ -119,12 +147,8 @@ def render(data):
         sections.append("<p>The public receipt gives phase measurements and control counts. "
                         "Supply the campaign handoff with <code>--campaign-dir</code> to display each service’s five-second labels.</p>")
     else:
-        frames = data["five_second_labels"]
-        services = sorted(frames[0]["independent_reference_labels"])
-        sections.append(table(["Window end UTC"] + services, [
-            [datetime.fromtimestamp(f["end_ms"]/1000,timezone.utc).strftime("%H:%M:%S")]
-            + [f["independent_reference_labels"][s] for s in services] for f in frames]))
-    sections += ["<h2>Could the system warn 30 seconds ahead?</h2>",
+        sections.append(health_timeline(data["five_second_labels"]))
+    sections += ["<h2 id='forecast'>Could the system warn 30 seconds ahead?</h2>",
                  table(("Forecast method","Mean F1","Mean scorable coverage","Empty / empty cutoffs"), [
                      (r["method"],r["f1_run_mean"],f'{100*r["coverage_run_mean"]:.1f}%',r["empty_empty"]) for r in data["forecasts"]]),
                  f'<p>{data["nonempty_no_additional_cutoffs"]} of {data["decisions"]} cutoffs had at least one scorable new impact '
@@ -136,6 +160,15 @@ def render(data):
     style += (".graph{display:flex;gap:2rem;flex-wrap:wrap}.fan{display:flex;align-items:center}.fan strong{padding:.45rem;"
               "background:#154e43;color:white}.fan ul{list-style:none;border-left:2px solid #19816b;margin:0;padding:0}"
               ".fan li{padding:.18rem .35rem}.fan li::before{content:'→ ';color:#186251}.fan strong::after{content:' →'}")
+    style += (".timeline{overflow-x:auto;margin:1rem 0}.strip{display:flex;align-items:center;min-width:max-content}"
+              ".strip strong{font-size:.86rem;width:11rem}.windows{display:flex}.windows span{width:.86rem;"
+              "height:1.1rem;line-height:1.1rem;text-align:center;margin:1px;font-weight:bold}"
+              ".healthy{background:#dceee8;color:#286657}.affected{background:#993d20;color:white}"
+              ".unknown{background:#e0e2ea;color:#3f4556}.key b{padding:.12rem .35rem;border:1px solid #9faaa6}"
+              "nav{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}a{color:#12624e}"
+              "details{margin:1rem 0}summary{cursor:pointer;color:#185747;font-weight:600}"
+              "h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin-bottom:.5rem}"
+              "h2{border-top:1px solid #c3d5ce;padding-top:.8rem}")
     return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>Cloud Chaos Twin · saved fault run</title><style>'+style+'</style><main>'+"".join(sections)+'</main></html>\n')
 
