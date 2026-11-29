@@ -1,2 +1,6 @@
 # Preserve byte-identical recorded evidence across platforms.
 data/recorded/** -text
+
+# Generated submission artifacts must retain their exact bytes.
+*.pdf binary
+*.pptx binary

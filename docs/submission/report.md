@@ -4,6 +4,10 @@
 
 Maitreya Vaghulade, Merul Shah, Param Shah, Komalika Acharya and Mithil Bavishi · November 28, 2026
 
+**Code and reproduction:** [https://github.com/maitreya-v/cloud-chaos-twin](https://github.com/maitreya-v/cloud-chaos-twin)
+
+**Submission snapshot:** [submission-2026-11-28-v2](https://github.com/maitreya-v/cloud-chaos-twin/tree/submission-2026-11-28-v2)
+
 ## Abstract
 
 Can a service trace explain a slow checkout and give warning before another service becomes affected? We instrumented Online Boutique, verified all 15 expected relationships across three shopping journeys, and recorded bounded delay and recovery on two service targets. In one catalog trial, median caller latency moved from 0.274 to 106.930 to 0.282 ms. Two channels agreed on all 1,548 scorable health windows in the original campaign. A frozen near-limit rule later warned of one frontend impact 26.318 seconds in advance. Its micro F1 was 0.1053 on that held-out test and 0.0 on the companion test. All five baselines scored 0.0 in both. The evidence supports request reconstruction and one prospective match; reliable prediction across runs remains open.
@@ -80,9 +84,12 @@ The coverage campaign used twelve workers, seed 42 and five browse/cart/checkout
 
 One healthy run trained the rules. One validation run and two original test runs used the same bounded catalog delay. The supplementary outcome rule was fixed before the final test. The first two fault runs were exploratory for that rule. The single tracing-cost pair uses five closed-loop users and retains the monitoring stack and instrumented binaries.
 
-**Reproduction.** Check out the submission-2026-11-28 tag and record git rev-parse HEAD. The versioned campaign inputs are frozen at 6499bd8cee286c6b485418a4f8091de2919de470 [10]. Run these commands from the repository root. The demo needs only Python 3.9+. The Parquet audit uses PyArrow and the versioned healthy pipeline replay.
+**Reproduction.** Clone [the project repository](https://github.com/maitreya-v/cloud-chaos-twin) at the corrected submission snapshot below and record its commit. The original campaign inputs remain frozen at 6499bd8cee286c6b485418a4f8091de2919de470 [10]. The demo needs Python 3.9+. The Parquet audit uses PyArrow and the versioned healthy pipeline replay.
 
 ```sh
+git clone --branch submission-2026-11-28-v2 https://github.com/maitreya-v/cloud-chaos-twin.git
+cd cloud-chaos-twin
+git rev-parse HEAD
 python3 -m cct check
 python3 -m unittest discover -s tests
 python3 -m analytics.saved_run
