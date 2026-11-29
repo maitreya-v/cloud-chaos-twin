@@ -49,6 +49,14 @@ def check_run(run, *attributes):
         raise ValueError('run identity mismatch')
 
 
+def repeated(container, field):
+    # ProtoJSON omits empty repeated fields (and accepts null as unset).
+    values=container.get(field)
+    if values is None:return []
+    if not isinstance(values,list):raise ValueError('expected repeated OTLP field: '+field)
+    return values
+
+
 def normalize(e, broker_ms, topic):
     """Return (table, row) pairs. Fail on malformed/unsupported data, never silently drop it."""
     validate(e)
@@ -70,10 +78,10 @@ def normalize(e, broker_ms, topic):
         resource = attrs(group.get('resource', {}).get('attributes', []))
         service = ident(resource.get('service.name'), 'service.name')
         check_run(run, resource)
-        for scope in group[scope_key]:
+        for scope in repeated(group,scope_key):
             scope_identity = canonical({'scope': scope.get('scope', {}), 'schemaUrl': scope.get('schemaUrl'),
                                         'resourceSchemaUrl': group.get('schemaUrl')})
-            for item in scope[item_key]:
+            for item in repeated(scope,item_key):
                 a = attrs(item.get('attributes', []))
                 check_run(run, a)
                 if signal == 'traces':
@@ -119,7 +127,7 @@ def normalize(e, broker_ms, topic):
                     temporality = {'0':'UNSPECIFIED','1':'DELTA','2':'CUMULATIVE'}.get(temporality, temporality)
                     if typ != 'gauge' and temporality not in ('DELTA','CUMULATIVE'):
                         raise ValueError('metric temporality required')
-                    for point in block['dataPoints']:
+                    for point in repeated(block,'dataPoints'):
                         pa = attrs(point.get('attributes', [])); check_run(run, pa)
                         stamp = ns(point['timeUnixNano'])
                         start = ns(point['startTimeUnixNano']) if point.get('startTimeUnixNano') else None

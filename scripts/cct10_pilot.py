@@ -103,9 +103,17 @@ def stream_command(args):
     return [a for a in KUBE if not a.startswith("--request-timeout=")] + ["--request-timeout=0"] + args
 
 
-def fault_manifest(run, target_service="productcatalogservice"):
+def fault_manifest(run, target_service="productcatalogservice", mechanism="delay"):
     if target_service not in FAULT_TARGETS:
         raise ValueError("Unsupported fault target")
+    if mechanism not in ('delay','loss') or (mechanism=='loss' and target_service!='productcatalogservice'):
+        raise ValueError('Unsupported bounded fault mechanism/target')
+    if mechanism=='loss':
+        return {"apiVersion":"chaos-mesh.org/v1alpha1","kind":"NetworkChaos",
+                "metadata":{"name":"cct-productcatalog-loss","namespace":NS,"annotations":{"cct.run_id":run}},
+                "spec":{"action":"loss","mode":"one","direction":"to",
+                        "selector":{"namespaces":[NS],"labelSelectors":{"app":target_service}},
+                        "loss":{"loss":"10","correlation":"0"},"duration":"30s"}}
     return {"apiVersion": "chaos-mesh.org/v1alpha1", "kind": "NetworkChaos",
             "metadata": {"name": FAULT_TARGETS[target_service], "namespace": NS, "annotations": {"cct.run_id": run}},
             "spec": {"action": "delay", "mode": "one", "direction": "to",
@@ -391,11 +399,12 @@ def review_reference(directory,run,archive,requests,reference,measured_start,mea
 
 
 def run_protocol(run, directory=None, profile="original", mode="fault", reference=None, observer=None,
-                 target_service="productcatalogservice",workers=24):
+                 target_service="productcatalogservice",workers=24,mechanism="delay"):
     if workers not in (12,24,32):raise ValueError("Unsupported capture worker allowance")
     if target_service not in FAULT_TARGETS:
         raise ValueError("Unsupported fault target")
-    fault_name=FAULT_TARGETS[target_service]
+    manifest=fault_manifest(run,target_service,mechanism)
+    fault_name=manifest['metadata']['name']
     if not re.fullmatch(r"cct-probe-[a-z0-9-]{1,45}", run):
         raise ValueError("Use a unique cct-probe-* DNS label")
     directory = Path(directory) if directory is not None else ROOT / "outputs/experiments" / run
@@ -404,7 +413,8 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
                "actor": "owner-assisted controlled pilot", "passed": False, "fault": {}, "cleanup_errors": [],
                "protocol": {"users":5,"spawn_rate":1,"seed":42,"think_seconds":[1,10],"warmup_seconds":120,
                             "healthy_seconds":120,"fault_seconds":30,"recovery_seconds":120}}
-    receipt.update(profile=profile,mode=mode,target_service=target_service if mode=="fault" else None)
+    receipt.update(profile=profile,mode=mode,target_service=target_service if mode=="fault" else None,
+                   fault_mechanism=mechanism if mode=='fault' else None)
     if profile=="balanced":
         receipt["protocol"]={"workers":workers,"seed":42,"target_journeys_per_second":5,"warmup_seconds":120,
             "arrival_schedule":"25 journeys over 2.8s per epoch-aligned 5s interval, then drain",
@@ -445,7 +455,6 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
             raise RuntimeError("Monitoring targets must both be up before starting")
         if not http(jaeger, "/api/services").get("data"):
             raise RuntimeError("Jaeger has no service data")
-        manifest = fault_manifest(run,target_service)
         if mode=="fault":
             save(directory / "fault.request.json", manifest)
             kube(["create", "--dry-run=server", "-f", "-"], manifest)
@@ -577,7 +586,7 @@ def run_protocol(run, directory=None, profile="original", mode="fault", referenc
                     receipt["fault"]["uid"] = created["metadata"]["uid"]
                     receipt["fault"]["request_completed_ms"] = ms()
                     save(directory/"fault.created.json",created)
-                    print("Fault requested: "+target_service+" outgoing 100ms ±10ms, 30s",flush=True)
+                    print("Fault requested: "+json.dumps(manifest['spec'],sort_keys=True),flush=True)
                 if fault_attempted and not recovered.is_set():
                     obj = kjson(["-n",NS,"get","networkchaos",fault_name,"-o","json"])
                     faultout.write(json.dumps({"observed_ms":ms(),"object":obj})+"\n")
