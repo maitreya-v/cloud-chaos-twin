@@ -1,0 +1,203 @@
+{
+  "record_type": "Documentation of the saved November 29 timing follow-up",
+  "source_commit": "cbf214797ef9c22399e1634afdbcaafe0edea9e1",
+  "source_pr": "https://github.com/maitreya-v/cloud-chaos-twin/pull/28",
+  "session": "cct-eta-20261129a",
+  "horizon_ms": 30000,
+  "outcome_policy": "observed-pending-v2",
+  "tabulation": "Counts summed from saved evaluations; no predictor, label generation, project test or experiment was executed for this documentation revision.",
+  "recorded_campaign_receipt": {
+    "boutique_ready": true,
+    "finished_at": "2026-11-29T16:53:07.219708Z",
+    "passed": true,
+    "plan_sha256": "b97f7bf2386895da573eb77258021d8a11a0cdf6608f9113d59fd593c30afacc",
+    "restoration_errors": [],
+    "runs": {
+      "cct-probe-eta-20261129a-01": {
+        "capture_error": null,
+        "capture_passed": true,
+        "coverage": {
+          "available_ms": 1795970605717,
+          "complete_windows": 540,
+          "independent_event_records": 129816,
+          "matched_completions": 64908,
+          "measured_windows": 540,
+          "reference_input_sha256": "987db64031b6f05a172deb449907ace35bfa0273e79082b3c09ca5712657348e",
+          "reviewer": "owner-assisted automated reconciliation",
+          "scope": "fully contained measured windows; independent untraced Envoy start/end logs and HCM counters",
+          "source_pairs_sha256": "e52347292889f82d8dff7bb9a8095e1d480608b7fa59b5d99c55d428d640f00a",
+          "teammate_signoff_recorded": false,
+          "timing_start_tolerance_us": 2000,
+          "verified": true
+        },
+        "decisions": 53,
+        "mode": "fault"
+      },
+      "cct-probe-eta-20261129a-02": {
+        "capture_error": null,
+        "capture_passed": true,
+        "coverage": {
+          "available_ms": 1795971051790,
+          "complete_windows": 530,
+          "independent_event_records": 130176,
+          "matched_completions": 65088,
+          "measured_windows": 530,
+          "reference_input_sha256": "502e4338547ea271384519a47c4f5a3025b9d1403e412e755c46c427d52694a5",
+          "reviewer": "owner-assisted automated reconciliation",
+          "scope": "fully contained measured windows; independent untraced Envoy start/end logs and HCM counters",
+          "source_pairs_sha256": "5110fd37ca68b9c8378194ac576e6df8c9969f2c8298041d7462ab7056595296",
+          "teammate_signoff_recorded": false,
+          "timing_start_tolerance_us": 2000,
+          "verified": true
+        },
+        "decisions": 53,
+        "mode": "fault"
+      },
+      "cct-probe-eta-20261129a-control": {
+        "capture_error": null,
+        "capture_passed": true,
+        "coverage": {
+          "available_ms": 1795970158350,
+          "complete_windows": 590,
+          "independent_event_records": 140400,
+          "matched_completions": 70200,
+          "measured_windows": 590,
+          "reference_input_sha256": "a7d51bbfe63d705d2159eeaad2dd8f525ed223a0bd1ac0af36b2c4573f1d0461",
+          "reviewer": "owner-assisted automated reconciliation",
+          "scope": "fully contained measured windows; independent untraced Envoy start/end logs and HCM counters",
+          "source_pairs_sha256": "ff74ad3182b5a95cb32f41fea3bd398a8e720d8cffafeabee3507c290992a5d6",
+          "teammate_signoff_recorded": false,
+          "timing_start_tolerance_us": 2000,
+          "verified": true
+        },
+        "decisions": 58,
+        "mode": "healthy"
+      }
+    },
+    "session": "cct-eta-20261129a"
+  },
+  "original_sha256": {
+    "receipt.json": "cfbd508d1fb59c0d2493051e767e1104a4faf3f27beafd789b03f46a33cbb406",
+    "plan.frozen.json": "b97f7bf2386895da573eb77258021d8a11a0cdf6608f9113d59fd593c30afacc",
+    "model.frozen.json": "f17eea8e5dad5501fb1362081723d43a1fd6dc426812b017a1fe536aa13829b9",
+    "calibration.frozen.json": "a0ffc6d7e995830b3bf6a8287624ede1139cd2e5db15f8dfd8e5057a1d02ee57"
+  },
+  "runs": {
+    "cct-probe-eta-20261129a-01": {
+      "mode": "fault",
+      "method": "trend_eta",
+      "decisions": 53,
+      "tp": 1,
+      "fp": 46,
+      "fn": 14,
+      "micro_f1": 0.03225806451612903,
+      "scorable": 456,
+      "eligible": 507,
+      "signed_warning_ms": [
+        5538
+      ],
+      "timing_error_ms": [
+        10000
+      ],
+      "capture_passed_recorded": true,
+      "independent_coverage_recorded": {
+        "available_ms": 1795970605717,
+        "complete_windows": 540,
+        "independent_event_records": 129816,
+        "matched_completions": 64908,
+        "measured_windows": 540,
+        "reference_input_sha256": "987db64031b6f05a172deb449907ace35bfa0273e79082b3c09ca5712657348e",
+        "reviewer": "owner-assisted automated reconciliation",
+        "scope": "fully contained measured windows; independent untraced Envoy start/end logs and HCM counters",
+        "source_pairs_sha256": "e52347292889f82d8dff7bb9a8095e1d480608b7fa59b5d99c55d428d640f00a",
+        "teammate_signoff_recorded": false,
+        "timing_start_tolerance_us": 2000,
+        "verified": true
+      },
+      "original_sha256": {
+        "receipt.json": "7a2c9d485c3a6584192a26843e277168474bdacf27c520d1b2ff694b4c897a16",
+        "prospective-decisions.jsonl": "91a4a71ca328e3d58746414a559b6b635b939e584e5e1be42408ad9382953b9f",
+        "evaluations.json": "2e13fc7314ee9a38dc91f181e26ea03a29e1240e9134c110f714d613ca2751d1",
+        "reference-service-windows.reviewed.json": "90b8215123cc1dbb247f3374d939de2ce015d6a574d61474ced22650ec0be509",
+        "heldout-label-validation.json": "51149010f382d6463c377f2de144f7cef242625ed67d557ae485d6756253a35b"
+      },
+      "original_capture_location": "Private original campaign packet; public hashes identify the saved artifacts."
+    },
+    "cct-probe-eta-20261129a-02": {
+      "mode": "fault",
+      "method": "trend_eta",
+      "decisions": 53,
+      "tp": 1,
+      "fp": 50,
+      "fn": 14,
+      "micro_f1": 0.030303030303030304,
+      "scorable": 437,
+      "eligible": 501,
+      "signed_warning_ms": [
+        21357
+      ],
+      "timing_error_ms": [
+        5000
+      ],
+      "capture_passed_recorded": true,
+      "independent_coverage_recorded": {
+        "available_ms": 1795971051790,
+        "complete_windows": 530,
+        "independent_event_records": 130176,
+        "matched_completions": 65088,
+        "measured_windows": 530,
+        "reference_input_sha256": "502e4338547ea271384519a47c4f5a3025b9d1403e412e755c46c427d52694a5",
+        "reviewer": "owner-assisted automated reconciliation",
+        "scope": "fully contained measured windows; independent untraced Envoy start/end logs and HCM counters",
+        "source_pairs_sha256": "5110fd37ca68b9c8378194ac576e6df8c9969f2c8298041d7462ab7056595296",
+        "teammate_signoff_recorded": false,
+        "timing_start_tolerance_us": 2000,
+        "verified": true
+      },
+      "original_sha256": {
+        "receipt.json": "218aba8bd802cf5db348d0c0108cc577f0f41653447e499a2551ec9c74921991",
+        "prospective-decisions.jsonl": "7f2ab0caee806186a1cf95cf09e79be428bdd58efec47c4fe51c74497d609cbe",
+        "evaluations.json": "549ceb440d10ad1d7bca9cdf6432b8ecab617cc676f069750da1ca95a523b178",
+        "reference-service-windows.reviewed.json": "c9f14ee6ecd062903502e3866afdb91deb517dab69816e7a5a8e57c0d5d48c55",
+        "heldout-label-validation.json": "742bd657cf3dd13f11e04d9a2ace05d2aa19bf731e1b2069cca00732db7985ad"
+      },
+      "original_capture_location": "Private original campaign packet; public hashes identify the saved artifacts."
+    },
+    "cct-probe-eta-20261129a-control": {
+      "mode": "healthy",
+      "method": "trend_eta",
+      "decisions": 58,
+      "tp": 0,
+      "fp": 66,
+      "fn": 0,
+      "micro_f1": 0.0,
+      "scorable": 519,
+      "eligible": 564,
+      "signed_warning_ms": [],
+      "timing_error_ms": [],
+      "capture_passed_recorded": true,
+      "independent_coverage_recorded": {
+        "available_ms": 1795970158350,
+        "complete_windows": 590,
+        "independent_event_records": 140400,
+        "matched_completions": 70200,
+        "measured_windows": 590,
+        "reference_input_sha256": "a7d51bbfe63d705d2159eeaad2dd8f525ed223a0bd1ac0af36b2c4573f1d0461",
+        "reviewer": "owner-assisted automated reconciliation",
+        "scope": "fully contained measured windows; independent untraced Envoy start/end logs and HCM counters",
+        "source_pairs_sha256": "ff74ad3182b5a95cb32f41fea3bd398a8e720d8cffafeabee3507c290992a5d6",
+        "teammate_signoff_recorded": false,
+        "timing_start_tolerance_us": 2000,
+        "verified": true
+      },
+      "original_sha256": {
+        "receipt.json": "af0f70b50b1420147c1989d5f95b640cbf7da115d9a94034847e0680b0e4c7cd",
+        "prospective-decisions.jsonl": "91d7423d5d63be564132551799fad93b0e3ced3f61afdc66acf6e9763056d296",
+        "evaluations.json": "eace15a879903d21c7bebd060f8964c451548ccdbccfe2d5a9e808c74926f858",
+        "reference-service-windows.reviewed.json": "9bb7843b2fdeb9277e2bd6de7b4be771eb1f0c5a6626c53ec948a62153d8bf09",
+        "heldout-label-validation.json": "c2752614947e6390acd2ece18b39b6aa25eef4b67e171a36f7c6d1bb08eb940b"
+      },
+      "original_capture_location": "Private original campaign packet; public hashes identify the saved artifacts."
+    }
+  }
+}

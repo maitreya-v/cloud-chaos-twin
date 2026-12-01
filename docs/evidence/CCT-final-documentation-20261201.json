@@ -1,0 +1,102 @@
+{
+  "documentation_date": "2026-12-01",
+  "documentation_base_commit": "711e41b09192c388bf67bfc66474ab575fdfa8ba",
+  "primary_frozen_source": {
+    "tag": "technical-completion-2026-11-29",
+    "commit": "2d812bb970c0df3417fdd900a5e489374033d041"
+  },
+  "execution_for_this_revision": {
+    "application_runs": 0,
+    "experiments": 0,
+    "project_tests": 0,
+    "measurement_or_threshold_changes": 0,
+    "scope": "Reading stored artifacts, editing documentation, rendering the report PDF and statically checking links/content."
+  },
+  "slide_sources": {
+    "docs/submission/Cloud-Chaos-Twin-Slides.pdf": "e22aeacf5730ba6bbe5da818a9a97146740d5b1712b260c6fca1467d3de6fbf0",
+    "docs/submission/Cloud-Chaos-Twin-Slides.pptx": "6514801e02f712505693c8b7f0d15b725fd6430dad60a23a8b3ad564e490c367"
+  },
+  "recorded_evidence_sha256": {
+    "docs/evidence/CCT-02-maitreya.json": "4dc5bac7107296f5c6a48f5ae932096bf5c3964d712759b4c9df6436d2e78fb6",
+    "docs/evidence/CCT-03-tracing-rollout.json": "2467461c0a7b812c6cd7322b7aca86e3aa6775febb8080a31308c5b76cfb89d0",
+    "docs/evidence/CCT-05-06-benchmark.json": "92b492bcde831819b731365db3c61c6b4e01c88edb845143689d47a68800041e",
+    "docs/evidence/CCT-10-validation-20261128.json": "c93f64c14eda68259229a748eb349aba62893c1a15f84dafc5c558e494c77109",
+    "docs/evidence/CCT-10-forecast-replication-20261128.json": "aa1bd79082b45eb3684c267db5142b99df1107b7dfe2984892bb845eb1dfb962",
+    "docs/evidence/CCT-10-pipeline-replay-20261127.json": "d196808d8b55278c55b1bbcc5ff8633bd4b298de78e08e25dda958088ac3e385",
+    "docs/evidence/CCT-live-application-pipeline-20261129.json": "1b3047ed4030ca9124d124bab7250c9921145ba45ce8856debbfc6bda98d4115",
+    "docs/evidence/CCT-packet-loss-validation-20261129.json": "a1773c264c5e43228e2c02c67c35f4a0af7aff2453ce4afa8abaa695cf704518",
+    "docs/evidence/CCT-04-paired-overhead-20261128.json": "600ef62d67cdb04b58195f31b4866910b27a032234ccb64b18545ec7e3656d77",
+    "docs/evidence/CCT-timing-heldout-20261129.json": "21dbcf3dd1a97b4560bb9c24219206851cfcd740f8f084d835af7b0bc819491b"
+  },
+  "slide_claims": [
+    {
+      "slide": 2,
+      "claim": "Ten application services and Redis; 1000 successful baseline requests",
+      "source": "docs/evidence/CCT-02-maitreya.json"
+    },
+    {
+      "slide": 2,
+      "claim": "15/15 expected journey relationships; 4 browse, 2 cart, 9 checkout",
+      "source": "docs/evidence/CCT-03-tracing-rollout.json"
+    },
+    {
+      "slide": 2,
+      "claim": "11 tables and 3683 fault-replay messages",
+      "source": "docs/evidence/CCT-10-pipeline-replay-20261127.json"
+    },
+    {
+      "slide": 2,
+      "claim": "Catalog median caller latency 0.274 / 106.930 / 0.282 ms",
+      "source": "docs/demo/summary.json"
+    },
+    {
+      "slide": 2,
+      "claim": "10071 normalized live records; 24 commits during shopping",
+      "source": "docs/evidence/CCT-live-application-pipeline-20261129.json"
+    },
+    {
+      "slide": 3,
+      "claim": "Fixture ablation 0/15 direct server-parent links, 15/15 ancestry links",
+      "source": "observability/fixture.py"
+    },
+    {
+      "slide": 3,
+      "claim": "1.5891704247825051 / 15.449126126724023 / 139.44648582894945 messages per replay second",
+      "source": "docs/evidence/CCT-05-06-benchmark.json",
+      "interpretation": "Three local synthetic batch sizes, including startup. The slide headline 87.8x is approximate; full-rate ratio is 87.74797444901743."
+    },
+    {
+      "slide": 3,
+      "claim": "1900 unique spans at largest synthetic scale; restart checks passed",
+      "source": "docs/evidence/CCT-05-06-benchmark.json"
+    },
+    {
+      "slide": 3,
+      "claim": "1548/1548 scorable health windows agreed; 52 of 1600 remained unknown/censored",
+      "source": "docs/evidence/CCT-10-validation-20261128.json"
+    },
+    {
+      "slide": 3,
+      "claim": "26.318-second warning before independent onset; warning preceded fault request",
+      "source": "docs/evidence/CCT-10-forecast-replication-20261128.json"
+    },
+    {
+      "slide": 3,
+      "claim": "Six methods in primary delay and loss comparisons",
+      "source": [
+        "docs/evidence/CCT-10-forecast-replication-20261128.json",
+        "docs/evidence/CCT-packet-loss-validation-20261129.json"
+      ]
+    }
+  ],
+  "professor_question_sources": [
+    "observability/health.py",
+    "analytics/health.py",
+    "analytics/forecast.py",
+    "analytics/evaluate.py",
+    "processing/normalize.py",
+    "observability/coverage.py"
+  ],
+  "separate_timing_followup": "docs/evidence/CCT-timing-heldout-20261129.json",
+  "private_data": "Raw campaign captures require the original private packet. Public receipts and selected labels are stored in this repository."
+}
